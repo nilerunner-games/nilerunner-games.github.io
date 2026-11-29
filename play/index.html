@@ -19,7 +19,7 @@ canvas{display:block;position:absolute;left:0;right:0;top:0;bottom:0;margin:auto
 <script>
 (function(){
 "use strict";
-var Wq=location.search;
+var Wq=location.search;setInterval(function(){try{document.getElementById("adw").style.visibility=(state==="win"||state==="over")?"visible":"hidden"}catch(e){}},400);
 function QS(n){return new RegExp('[?&]'+n+'(=([^&]*))?(&|$)').test(Wq);}
 function QV(n,d){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(Wq);return m?decodeURIComponent(m[1]):d;}
 var W=960,H=540,TS=48,R=11,GR=9;
