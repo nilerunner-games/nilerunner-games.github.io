@@ -1,16 +1,17 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.4",
   "released": "2026-11-30",
-  "notes_ar": "إصلاح: شريط التحديث بقى مخفي لحد ما تنزل نسخة جديدة فعلاً (قبل كده كان ظاهر على طول).",
+  "notes_ar": "تحديث 1.0.4: زرار «🔄 التحديثات» ظاهر في الشريط العلوي — بيوريك الإصدار الحالي، وبعد الضغط يقولك «إنت على آخر إصدار» أو يطلع شريط النسخة الجديدة بزرار تحميل للجهاز المناسب.",
   "page": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Mac-Intel-1.0.2.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Mac-AppleSilicon-1.0.2.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Windows-1.0.2.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.4/PDF-Toolkit-Mac-Intel-1.0.4.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.4/PDF-Toolkit-Mac-AppleSilicon-1.0.4.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.4/PDF-Toolkit-Windows-1.0.4.zip",
     "android": "https://nilerunner-games.github.io/apps/pdf-tool/",
+    "ios": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.2"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.4"
 }
