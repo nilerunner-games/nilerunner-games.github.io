@@ -168,9 +168,9 @@
 
 <div class="dlrow">
   <span class="dllabel">نزّل البرنامج على جهازك:</span>
-  <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Mac-Intel-1.0.1.zip">ماك Intel</a>
-  <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Mac-AppleSilicon-1.0.1.zip">ماك Apple Silicon</a>
-  <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Windows-1.0.1.zip">ويندوز</a>
+  <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Mac-Intel-1.0.2.zip">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Mac-AppleSilicon-1.0.2.zip">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Windows-1.0.2.zip">ويندوز</a>
   <a class="dl" href="https://nilerunner-games.github.io/apps/crm/" id="dlMobile">أندرويد / آيفون (ثبّت من المتصفح)</a>
 </div>
 
@@ -189,12 +189,22 @@
       <div><label for="fPassport">رقم الجواز / البطاقة</label><input id="fPassport" type="text"></div>
       <div><label for="fDest">الوجهة</label><input id="fDest" type="text" placeholder="روسيا / بيلاروسيا"></div>
       <div><label for="fService">الخدمة</label><input id="fService" type="text" placeholder="تأشيرة / تشغيل / سياحة"></div>
-      <div><label for="fStart">تاريخ السفر</label><input id="fStart" type="date"></div>
-      <div><label for="fEnd">تاريخ الرجوع</label><input id="fEnd" type="date"></div>
+      <div>
+        <label for="fStart">تاريخ السفر</label>
+        <div class="dateRow"><input id="fStart" type="date"><label class="chk"><input type="checkbox" id="fStartOn"> محدد</label></div>
+      </div>
+      <div>
+        <label for="fEnd">تاريخ الرجوع</label>
+        <div class="dateRow"><input id="fEnd" type="date"><label class="chk"><input type="checkbox" id="fEndOn"> محدد</label></div>
+      </div>
       <div><label for="fTotal">الإجمالي</label><input id="fTotal" type="number" min="0" step="50" value="0"></div>
       <div><label for="fDeposit">المقدم المدفوع</label><input id="fDeposit" type="number" min="0" step="50" value="0"></div>
       <div><label for="fStatus">الحالة</label><select id="fStatus"></select></div>
       <div><label for="fDue">موعد الدفعة الجاية</label><input id="fDue" type="date"></div>
+      <div class="wide cancelBox">
+        <label class="chk"><input type="checkbox" id="fCancelled"> الحجز ملغي</label>
+        <input id="fCancelReason" type="text" placeholder="سبب الإلغاء (اختياري)">
+      </div>
     </div>
     <div class="row end"><button class="primary" id="saveClient" type="button">حفظ</button></div>
   </div>
