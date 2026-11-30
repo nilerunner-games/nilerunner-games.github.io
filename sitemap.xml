@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.w3.org/2000/sitemap/0.9">
-<url><loc>https://nilerunner-games.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://nilerunner-games.github.io/nile-quest/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://nilerunner-games.github.io/play/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://nilerunner-games.github.io/apps/pdf-tool/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://nilerunner-games.github.io/nile-quest/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://nilerunner-games.github.io/play/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/games/skyhop/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/apps/island/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/apps/pdf-tool/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/apps/img-compress/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/apps/qr-maker/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://nilerunner-games.github.io/apps/invoice-maker/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
