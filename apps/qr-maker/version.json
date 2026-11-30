@@ -4,6 +4,13 @@
   "notes_ar": "أول إصدار: أكواد QR للنصوص والروابط والواي فاي وبطاقات الاتصال، بعربي صح ومن غير علامة مائية، وتنزيل PNG وSVG.",
   "page": "https://nilerunner-games.github.io/apps/qr-maker/",
   "web": "https://nilerunner-games.github.io/apps/qr-maker/",
-  "downloads": {},
-  "credit": "Designed by Mohamed Elaidy · 01099606525"
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Windows-1.0.0.zip",
+    "android": "https://nilerunner-games.github.io/apps/qr-maker/",
+    "web": "https://nilerunner-games.github.io/apps/qr-maker/"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.0"
 }
