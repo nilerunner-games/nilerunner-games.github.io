@@ -4,6 +4,13 @@
   "notes_ar": "أول إصدار: اضغط صور JPG وPNG وWebP على جهازك، حدد أقصى حجم بالكيلوبايت أو الجودة، تصغير أبعاد، وتنزيل الكل في ملف ZIP.",
   "page": "https://nilerunner-games.github.io/apps/img-compress/",
   "web": "https://nilerunner-games.github.io/apps/img-compress/",
-  "downloads": {},
-  "credit": "Designed by Mohamed Elaidy · 01099606525"
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Windows-1.0.0.zip",
+    "android": "https://nilerunner-games.github.io/apps/img-compress/",
+    "web": "https://nilerunner-games.github.io/apps/img-compress/"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.0"
 }
