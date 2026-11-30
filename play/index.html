@@ -899,6 +899,12 @@ function drawHUD(){drawProg();var ar=S.lang==='ar';ctx.fillStyle='rgba(20,10,40,
 function overlay(a){ctx.fillStyle='rgba(15,8,30,'+(a||.6)+')';ctx.fillRect(0,0,W,H);}
 function panelTitle(s,y,col){text(s,W/2,y,44,col||'#ffe27a','center','#3a1a08');}
 function drawMenuBG(time){var pl=PALS[0];curBG=1;drawBG(pl,time*40,time);ctx.fillStyle=pl.body;ctx.fillRect(0,GR*TS+8,W,H);ctx.fillStyle=pl.top;ctx.fillRect(0,GR*TS+8,W,12);ctx.fillStyle=pl.line;for(var x=0;x<W;x+=48)ctx.fillRect(x,GR*TS+40,48,2);}
+var APPV="0.2.0",updS={st:'idle',v:null};
+function chkUpd(manual){updS.st='checking';fetch('https://nilerunner-games.github.io/play/version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){updS.v=j.version;updS.st=(j.version&&j.version!==APPV)?'new':'ok';if(updS.st==='new')toast(Q('New version ','نسخة جديدة ')+j.version,'#7CFFB2');else if(manual)toast(Q('You are on the latest version','أنت على آخر إصدار'),'#7CFFB2');}).catch(function(){updS.st='err';if(manual)toast(Q('Could not check. Are you online?','تعذّر التحقق. تأكد من الإنترنت'),'#ffb3b3');});}
+function doUpd(){if(location.protocol.indexOf('http')===0&&/github\.io$/.test(location.hostname)){var p=[];try{p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));}catch(e){}Promise.all(p).catch(function(){}).then(function(){location.reload()});}else{window.open('https://nilerunner-games.github.io/nile-quest/','_blank');}}
+function updLabel(){return updS.st==='new'?Q('Update now to v','حدّث الآن إلى v')+updS.v:Q('Check for updates','تحقق من التحديثات');}
+function updStatus(){return 'v'+APPV+' - '+(updS.st==='ok'?Q('you are on the latest version','أنت على آخر إصدار'):updS.st==='new'?Q('new version available: v','نسخة جديدة متاحة: v')+updS.v:updS.st==='checking'?Q('checking...','جاري التحقق...'):updS.st==='err'?Q('could not check (offline?)','تعذّر التحقق (أوفلاين؟)'):Q('not checked yet','لم يتم التحقق بعد'));}
+setTimeout(function(){chkUpd(false)},2500);
 function langBtn(){button(W-96,12,84,38,S.lang==='ar'?'English':'عربي',function(){S.lang=S.lang==='ar'?'en':'ar';save();},'#3a7ca5',17);}
 function drawMenu(time){drawMenuBG(time);btns=[];var hx=W*.5+((time*60)%(W+160))-W*.5-80;
  var wob=Math.sin(time*2)*3;text(Q('NILE QUEST','رحلة النيل'),W/2,92+wob,S.lang==='ar'?64:70,'#ffe27a','center','#4a1d08');
@@ -909,7 +915,7 @@ function drawMenu(time){drawMenuBG(time);btns=[];var hx=W*.5+((time*60)%(W+160))
  button(bx,by+126,bw,48,Q('Settings','الإعدادات'),function(){state='settings';},'#3a7ca5',22);
  button(bx,by+184,bw,48,Q('How to play','طريقة اللعب'),function(){state='howto';},'#2f8a5a',22);
  button(bx,by+242,bw,48,Q('Heroes shop','متجر الأبطال')+'  ('+(S.wallet||0)+')',function(){state='shop';},'#8a3fb5',22);
- langBtn();
+ langBtn();button(12,12,200,38,'\u2B07 '+Q('Check for updates','تحقق من التحديثات'),function(){state='settings';chkUpd(true);},'#2f8a5a',15);
  var hero={x:Math.min(W-90,hx>W?hx-W-160:hx),y:GR*TS+8,vx:200,dir:1,anim:time*9,atk:0,vy:0};if(hero.x<60)hero.x=60;heroBody(hero.x,hero.y,1,hero.anim,true,false,0,time,hero);
  ctx.fillStyle='rgba(30,12,50,.6)';rrect(W/2-170,H-70,340,30,15);ctx.fill();ctx.strokeStyle='#e0a82e';ctx.lineWidth=2;ctx.stroke();
  text(Q('Game by Mohamed Elaidy · محمد العايدي','صانع اللعبة: محمد العايدي'),W/2,H-55,17,'#ffe27a','center','#2a1040');
@@ -947,8 +953,10 @@ function drawSettings(time){drawMenuBG(time);overlay(.45);btns=[];panelTitle(Q('
   [Q('Music: ','الموسيقى: ')+(S.nomus?Q('OFF','مقفولة'):Q('ON','شغالة')),function(){S.nomus=!S.nomus;}],
   [Q('Sound: ','الصوت: ')+(S.muted?Q('OFF','مقفول'):Q('ON','شغال')),function(){S.muted=!S.muted;}],
   [Q('Controls: ','التحكم: ')+(S.easy?Q('Easy (big buttons)','سهل (أزرار كبيرة)'):Q('Classic','كلاسيك')),function(){S.easy=!S.easy;}],
-  [Q('Touch buttons: ','أزرار اللمس: ')+(showCtrl?Q('ON','شغالة'):Q('OFF','مقفولة')),function(){showCtrl=!showCtrl;}]];
+  [Q('Touch buttons: ','أزرار اللمس: ')+(showCtrl?Q('ON','شغالة'):Q('OFF','مقفولة')),function(){showCtrl=!showCtrl;}],
+  ['\u2B07 '+updLabel(),function(){if(updS.st==='new')doUpd();else chkUpd(true);}]];
  for(var i=0;i<rows.length;i++)(function(i){button(W/2-210,92+i*58,420,44,rows[i][0],function(){rows[i][1]();save();},'#8a5be0',20);})(i);
+ text(updStatus(),W/2,H-82,17,'#fff3c4','center','#3a1a08');
  button(W/2-90,H-62,180,46,Q('Back','رجوع'),function(){state='menu';},'#3a7ca5',22);}
 function drawHowto(time){drawMenuBG(time);overlay(.55);btns=[];panelTitle(Q('How to play','طريقة اللعب'),44);
  var L=S.lang==='ar'?['الأسهم أو A / D: تحرك يمين ويسار','مسطرة المسافة أو السهم لأعلى: قفز (اضغط أطول لتقفز أعلى)','X: هجوم بالخنجر، أو ارمِ البوميرانج لو معك','اقفز على الأعداء لتدوس عليهم','اضرب الصناديق بالرأس من تحت: قرص رع يكبّرك وتتصغر لو اتضربت','الحجارة الحمراء: الكبير يكسرها، والصغير بيخبطها بس. الصغير قفزته أقصر: الأسوار العالية (٣ حجارة) تحتاج قرص رع','درع: يحميك من ضربة. شبح: تعدّى الأعداء. بوميرانج: هجوم من بعيد','اوصل للمسلة الذهبية. 100 عملة = حياة إضافية']
