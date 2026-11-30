@@ -114,6 +114,79 @@
   }
 
   /* ------------------------------ الترخيص ------------------------------ */
+  /* ---------- تفعيل أونلاين (أكواد قصيرة) + تحقق أوفلاين من التوكن ---------- */
+  const ACTIVATE_URL = 'https://script.google.com/macros/s/AKfycbxMfiXhQwpM0PnvZc3J7EXlEc80MyTgwcSj_6dXWRzeZBYmtkdiIySXryVQTTqq8EwH1g/exec';
+  const LICENSE_KEYS = [
+    'MCowBQYDK2VwAyEA+broSRbBdTgQpNRtTmu09xX3/1KTED9gOVFdAgtFXUE=',
+    'MCowBQYDK2VwAyEA+tnXYMLPiKGfEb85Qu0mLeKdnwWZHOxh3LmiwUCnRDw='
+  ];
+  const SHORT_CODE = /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+  function deviceId() {
+    let id = '';
+    try { id = localStorage.getItem('device.id') || ''; } catch (e) {}
+    if (!id) {
+      const rnd = (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '') : String(Math.random()).slice(2) + Date.now().toString(36);
+      id = 'd' + rnd.slice(0, 24);
+      try { localStorage.setItem('device.id', id); } catch (e) {}
+    }
+    return id;
+  }
+
+  function normCode(v) {
+    return String(v || '').replace(/[\s"'`]+/g, '').toUpperCase();
+  }
+
+  async function verifyToken(token) {
+    const parts = String(token || '').trim().split('.');
+    if (parts.length !== 2) return { ok: false, reason: 'format' };
+    const payloadBytes = b64urlToBytes(parts[0]);
+    const sig = b64urlToBytes(parts[1]);
+    let good = false;
+    for (const k of LICENSE_KEYS) {
+      try {
+        const key = await crypto.subtle.importKey('spki', b64ToBytes(k), { name: 'Ed25519' }, false, ['verify']);
+        if (await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, payloadBytes)) { good = true; break; }
+      } catch (e) {}
+    }
+    if (!good) return { ok: false, reason: 'signature' };
+    let data;
+    try { data = JSON.parse(new TextDecoder().decode(payloadBytes)); } catch (e) { return { ok: false, reason: 'format' }; }
+    if (data.p !== PRODUCT_ID) return { ok: false, reason: 'product' };
+    const exp = data.e ? data.e * 1000 : 0;
+    if (exp && Date.now() > exp) return { ok: false, reason: 'expired', expires: exp };
+    if (data.d && data.d !== '*' && data.d !== deviceId()) return { ok: false, reason: 'device' };
+    return { ok: true, name: data.n || '', expires: exp || null, plan: data.plan || '' };
+  }
+
+  async function activateOnline(code) {
+    const url = ACTIVATE_URL + '?a=activate&code=' + encodeURIComponent(code) + '&d=' + encodeURIComponent(deviceId()) + '&p=' + encodeURIComponent(PRODUCT_ID);
+    let res;
+    try {
+      const r = await fetch(url, { method: 'GET', cache: 'no-store' });
+      res = await r.json();
+    } catch (e) {
+      return { ok: false, reason: 'network', msg: lang === 'ar' ? 'مش قادر أوصل لسيرفر التفعيل — اتأكد من النت وجرّب تاني.' : 'Cannot reach the activation server — check your connection.' };
+    }
+    if (!res || res.ok !== true) {
+      const reason = (res && res.reason) || 'invalid';
+      const msgs = {
+        used: ['الكود ده مستخدم قبل كده على جهاز تاني.', 'This code has already been used on another device.'],
+        product: ['الكود ده مش للبرنامج ده.', 'This code is not for this app.'],
+        invalid: ['الكود مش صحيح — راجع الحروف والأرقام.', 'Invalid code — check the characters.'],
+        args: ['بيانات ناقصة — جرّب تاني.', 'Missing details — try again.']
+      };
+      const m = msgs[reason] || msgs.invalid;
+      return { ok: false, reason, msg: lang === 'ar' ? m[0] : m[1] };
+    }
+    const v = await verifyToken(res.token);
+    if (!v.ok) {
+      const bad = lang === 'ar' ? 'التوكن مش صحيح أو منتهي أو مش للجهاز ده.' : 'The token is invalid, expired, or for another device.';
+      return { ok: false, reason: v.reason, msg: bad };
+    }
+    return { ok: true, name: v.name, expires: v.expires, token: res.token, plan: res.plan || v.plan };
+  }
+
   function b64ToBytes(b64) { const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
   function b64urlToBytes(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return b64ToBytes(s); }
 
@@ -637,14 +710,20 @@
 
     $('licBtn').addEventListener('click', async () => {
       cleanLicInput($('licCode'));
-      const code = $('licCode').value.trim();
+      const code = normCode($('licCode').value);
       const name = $('licName').value.trim();
-      const res = await verifyLicense(code);
+      let res;
+      if (SHORT_CODE.test(code)) {
+        $('licMsg').textContent = lang === 'ar' ? 'بفعّل الكود على النت…' : 'Activating…';
+        res = await activateOnline(code);
+      } else {
+        res = await verifyLicense(code);
+      }
       if (!res.ok) { $('licMsg').textContent = res.msg; return; }
       if (name && res.name && name.toLowerCase() !== String(res.name).toLowerCase()) {
         $('licMsg').textContent = 'الكود مسجل باسم "' + res.name + '" — اكتب نفس الاسم.'; return;
       }
-      DB.license = { name: res.name || name, code, active: true, expires: res.expires || null };
+      DB.license = { name: res.name || name, code, active: true, expires: res.expires || null, token: res.token || '' };
       save(); $('licMsg').textContent = res.msg; renderSettings(); updateLicUI();
     });
 
@@ -675,10 +754,22 @@
     save();
   }
 
+  async function recheckLicense() {
+    if (!DB.license || !DB.license.token) return;
+    const v = await verifyToken(DB.license.token);
+    if (!v.ok) { DB.license.active = false; save(); }
+    else {
+      DB.license.active = true;
+      DB.license.name = v.name || DB.license.name;
+      DB.license.expires = v.expires || null;
+      save();
+    }
+  }
+
   function init() {
     seedIfEmpty();
     wire();
-    applyLang();
+    recheckLicense().finally(() => applyLang());
     show('pos');
   }
   window.__kashed = { DB: () => DB, save, show, addToCart };
