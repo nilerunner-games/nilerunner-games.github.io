@@ -1,5 +1,7 @@
-/* شريط التحديث: لما تتنزّل نسخة جديدة بيظهر زرار «تحديث» بالعربي */
-const VERSION = '1.0.2';
+/* شريط التحديث: بيظهر زرار «تحديث» بالعربي لما تتنزّل نسخة جديدة،
+   وكمان بيسأل موقع البرنامج لو فيه إصدار أحدث وبيوَدّي على التحميل المناسب للجهاز. */
+const VERSION = '1.0.3';
+const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/crm/version.json';
 
 (function () {
   const bar = document.getElementById('updBar');
@@ -10,18 +12,60 @@ const VERSION = '1.0.2';
   let waiting = null;
   let refreshing = false;
 
-  function showBar(worker) {
-    waiting = worker;
+  function showBar(worker, text, downloadUrl) {
+    waiting = worker || null;
+    if (text) {
+      const span = bar && bar.querySelector('span');
+      if (span) span.textContent = text;
+    }
+    if (downloadUrl && btn) {
+      btn.textContent = 'تحميل';
+      btn.onclick = () => window.open(downloadUrl, '_blank');
+    }
     if (bar) bar.hidden = false;
   }
 
   if (btn) btn.addEventListener('click', () => {
+    if (btn.onclick) return;
     if (!waiting) { location.reload(); return; }
     refreshing = true;
     waiting.postMessage({ type: 'SKIP_WAITING' });
     setTimeout(() => location.reload(), 1200);
   });
 
+  /* ---- فحص الإصدار من الموقع (بيشتغل في المتصفح وفي نسخة سطح المكتب) ---- */
+  function pickDownload(d) {
+    if (!d) return '';
+    const ua = navigator.userAgent || '';
+    if (/Win/i.test(ua)) return d.windows || '';
+    if (/Mac/i.test(ua)) {
+      const arm = /arm64|aarch64/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.architecture === 'arm');
+      return arm ? (d.mac_arm || '') : (d.mac_intel || d.mac_arm || '');
+    }
+    return d.windows || d.mac_intel || '';
+  }
+  function newer(remote, local) {
+    const a = String(remote).split('.').map(Number), b = String(local).split('.').map(Number);
+    for (let i = 0; i < 3; i++) { if ((a[i] || 0) > (b[i] || 0)) return true; if ((a[i] || 0) < (b[i] || 0)) return false; }
+    return false;
+  }
+  function checkFeed() {
+    if (refreshing || !window.fetch) return;
+    fetch(UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !j.version) return;
+        if (!newer(j.version, VERSION)) return;
+        const dl = pickDownload(j.downloads || {});
+        if (dl) showBar(null, 'فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', dl);
+        else showBar(null, 'فيه نسخة جديدة (' + j.version + ').');
+      })
+      .catch(() => {});
+  }
+  setTimeout(checkFeed, 2500);
+  setInterval(checkFeed, 6 * 60 * 60 * 1000);
+
+  /* ---- تحديث الـ PWA نفسه ---- */
   if (!('serviceWorker' in navigator)) return;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
