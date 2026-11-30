@@ -1,0 +1,15 @@
+{
+  "name": "أدوات PDF — FreeZone",
+  "short_name": "أدوات PDF",
+  "description": "دمج وتقسيم وتدوير PDF وتحويل الصور، كل ده على جهازك بدون رفع.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b10",
+  "theme_color": "#0b0b10",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
