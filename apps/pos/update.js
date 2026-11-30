@@ -1,6 +1,6 @@
 /* شريط التحديث: بيظهر زرار «تحديث» بالعربي لما تتنزّل نسخة جديدة،
    وكمان بيسأل موقع البرنامج لو فيه إصدار أحدث وبيوَدّي على التحميل المناسب للجهاز. */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
 
 (function () {
@@ -66,33 +66,7 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
   setInterval(checkFeed, 6 * 60 * 60 * 1000);
 
   /* ---- تحديث الـ PWA نفسه ---- */
-  if (!('serviceWorker' in navigator)) return;
-
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) location.reload();
-  });
-
-  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-    function check(r) {
-      if (r.waiting && navigator.serviceWorker.controller) showBar(r.waiting);
-      r.addEventListener('updatefound', () => {
-        const nw = r.installing;
-        if (!nw) return;
-        nw.addEventListener('statechange', () => {
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) showBar(nw);
-        });
-      });
-    }
-    check(reg);
-    reg.update().catch(() => {});
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') reg.update().catch(() => {});
-    });
-    setInterval(() => reg.update().catch(() => {}), 6 * 60 * 60 * 1000);
-  }).catch(() => {});
-})();
-
-/* ---- زرار «تحقق من التحديثات» ظاهر دايماً ---- */
+  /* ---- زرار «تحقق من التحديثات» ظاهر دايماً ---- */
 window.APP_VERSION = VERSION;
 async function __doCheck() {
   try {
@@ -126,3 +100,29 @@ function __wireCheck() {
   });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __wireCheck); else __wireCheck();
+})();
+
+  if (!('serviceWorker' in navigator)) return;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) location.reload();
+  });
+
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    function check(r) {
+      if (r.waiting && navigator.serviceWorker.controller) showBar(r.waiting);
+      r.addEventListener('updatefound', () => {
+        const nw = r.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showBar(nw);
+        });
+      });
+    }
+    check(reg);
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+    setInterval(() => reg.update().catch(() => {}), 6 * 60 * 60 * 1000);
+  }).catch(() => {});
