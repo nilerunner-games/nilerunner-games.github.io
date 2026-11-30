@@ -143,9 +143,11 @@
     const payloadBytes = b64urlToBytes(parts[0]);
     const sig = b64urlToBytes(parts[1]);
     let good = false;
+    const signedStr = new TextEncoder().encode(parts[0]);
     for (const k of LICENSE_KEYS) {
       try {
         const key = await crypto.subtle.importKey('spki', b64ToBytes(k), { name: 'Ed25519' }, false, ['verify']);
+        if (await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, signedStr)) { good = true; break; }
         if (await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, payloadBytes)) { good = true; break; }
       } catch (e) {}
     }
