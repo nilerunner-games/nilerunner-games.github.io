@@ -1,17 +1,17 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.2",
   "released": "2026-11-30",
-  "notes_ar": "أول إصدار: مواقيت الصلاة بالطريقة المصرية الرسمية، قبلة ببوصلة الجهاز، تاريخ هجري، جدول شهري، وتنبيه لكل صلاة — بدون إعلانات وبدون حساب، وتشتغل أوفلاين.",
+  "notes_ar": "تحديث 1.0.2: زرار «🔄 التحديثات» ظاهر في الشريط العلوي — بيوريك الإصدار الحالي، وبعد الضغط يقولك «إنت على آخر إصدار» أو يطلع شريط النسخة الجديدة بزرار تحميل للجهاز المناسب.",
   "page": "https://nilerunner-games.github.io/apps/prayer/",
   "web": "https://nilerunner-games.github.io/apps/prayer/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Mac-Intel-1.0.0.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Mac-AppleSilicon-1.0.0.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Windows-1.0.0.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.2/Mawaqit-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.2/Mawaqit-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.2/Mawaqit-Windows-1.0.2.zip",
     "android": "https://nilerunner-games.github.io/apps/prayer/",
     "ios": "https://nilerunner-games.github.io/apps/prayer/",
     "web": "https://nilerunner-games.github.io/apps/prayer/"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/prayer-v1.0.0"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/prayer-v1.0.2"
 }
