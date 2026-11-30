@@ -1,5 +1,5 @@
-const CACHE = 'pdf-tool-v1';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './vendor/pdf-lib.min.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'pdf-tool-v2';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './vendor/pdf-lib.min.js', ' ./manifest.webmanifest', './icon.svg', './update.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -16,4 +16,8 @@ self.addEventListener('fetch', (e) => {
     caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
     return res;
   }).catch(() => caches.match('./index.html'))));
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
