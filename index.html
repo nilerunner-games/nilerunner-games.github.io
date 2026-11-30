@@ -416,9 +416,9 @@ function renderPage(a){
  if(a.shots&&a.shots.length)h+='<div class="shots">'+a.shots.map(function(s){return '<img src="'+s+'" alt="">'}).join("")+'</div>';
  else h+='<div class="pg-cover">'+coverOf(a,"")+'</div>';
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"الوصف":"About")+'</h2><p>'+esc(T(a.desc))+'</p></div>';
- if(a.features)h+='<div class="pg-sec"><div class="feat">'+a.features[L].map(function(f){return '<div>'+esc(f)+'</div>'}).join("")+'</div>'+(K==="game"&&a.web?'<p class="webl"><a href="'+a.web+'">'+(L==="ar"?"أو جرّب في المتصفح":"or try it in the browser")+'</a></p>':'')+'</div>';
+ if(a.features)h+='<div class="pg-sec"><div class="feat">'+a.features[L].map(function(f){return '<div>'+esc(f)+'</div>'}).join("")+'</div></div>';
  if(a.status==="live")h+=adFrame();
- h+='<div class="pg-sec"><h2>'+(L==="ar"?"التحميل":"Download")+'</h2><div class="dl">'+a.downloads.map(function(x){return '<a class="btn '+(x.primary?"gold":"ghost")+'" href="'+x.href+'"><span class="ic">'+x.ic+'</span><span class="t"><b>'+esc(T(x.label))+'</b><small>'+esc(T(x.sub))+'</small></span></a>'}).join("")+'</div></div>';
+ h+='<div class="pg-sec"><h2>'+(L==="ar"?"التحميل":"Download")+'</h2><div class="dl">'+a.downloads.map(function(x){return '<a class="btn '+(x.primary?"gold":"ghost")+'" href="'+x.href+'"><span class="ic">'+x.ic+'</span><span class="t"><b>'+esc(T(x.label))+'</b><small>'+esc(T(x.sub))+'</small></span></a>'}).join("")+'</div>'+(K==="game"&&a.web?'<p class="webl"><a href="'+a.web+'">'+(L==="ar"?"أو جرّب في المتصفح":"or try it in the browser")+'</a></p>':'')+'</div>';
  if(a.status==="live")h+=adFrame();
  var soon=PLATS.filter(function(p){var x=a.platforms&&a.platforms[p.id];return x&&x.s!=="ready"});
  if(soon.length)h+='<p class="notes">'+soon.map(function(p){return esc(T(p.name))+": "+esc(T(a.platforms[p.id].note))}).join(" &middot; ")+'</p>';
