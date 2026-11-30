@@ -28,7 +28,7 @@ const VERSION = '1.0.0';
     if (refreshing) location.reload();
   });
 
-  navigator.serviceWorker.register('sw.js').then((reg) => {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
     function check(r) {
       if (r.waiting && navigator.serviceWorker.controller) showBar(r.waiting);
       r.addEventListener('updatefound', () => {
