@@ -1,6 +1,6 @@
 /* شريط التحديث: بيظهر زرار «تحديث» بالعربي لما تتنزّل نسخة جديدة،
    وكمان بيسأل موقع البرنامج لو فيه إصدار أحدث وبيوَدّي على التحميل المناسب للجهاز. */
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/crm/version.json';
 
 (function () {
@@ -91,3 +91,38 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/crm/version.json';
     setInterval(() => reg.update().catch(() => {}), 6 * 60 * 60 * 1000);
   }).catch(() => {});
 })();
+
+/* ---- زرار «تحقق من التحديثات» ظاهر دايماً ---- */
+window.APP_VERSION = VERSION;
+async function __doCheck() {
+  try {
+    const r = await fetch(UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return { status: 'error', remote: '' };
+    const j = await r.json();
+    if (!j || !j.version) return { status: 'error', remote: '' };
+    if (newer(j.version, VERSION)) {
+      const dl = pickDownload(j.downloads || {});
+      if (dl) showBar(null, 'فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', dl);
+      return { status: 'update', remote: j.version };
+    }
+    return { status: 'latest', remote: j.version };
+  } catch (e) { return { status: 'error', remote: '' }; }
+}
+window.checkForUpdates = __doCheck;
+function __wireCheck() {
+  const status = document.getElementById('updStatus');
+  const cur = document.getElementById('curVer');
+  if (cur) cur.textContent = 'الإصدار الحالي ' + VERSION;
+  [document.getElementById('checkUpdBtn'), document.getElementById('checkUpdBtn2')].filter(Boolean).forEach((b) => {
+    b.addEventListener('click', async () => {
+      if (status) status.textContent = 'بتحقق من الموقع…';
+      const r = await __doCheck();
+      if (status) {
+        status.textContent = r.status === 'latest' ? 'إنت على آخر إصدار (' + VERSION + ').'
+          : r.status === 'update' ? 'فيه نسخة جديدة ' + r.remote + ' — شوف الشريط اللي فوق.'
+          : 'مش قادر أوصل للموقع — اتأكد من النت وجرّب تاني.';
+      }
+    });
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __wireCheck); else __wireCheck();
