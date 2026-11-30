@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>قفزة الجعران | Scarab Leap – FreeZone</title>
+<meta name="description" content="لعبة قفز عمودي مصرية مجانية: اقفز بين الأحجار، اجمع الكومبو واصعد أعلى. Free Egyptian vertical jumping game.">
+<meta name="theme-color" content="#0a0920">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#07061a;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;max-height:100vh;background:#0a0920}
+canvas{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(7,6,26,.82);text-align:center;padding:20px}
+.ov.hide{display:none}
+h1{margin:0;font-size:clamp(28px,9vw,44px);color:#f6c453;text-shadow:0 3px 0 #7a4a0c}
+.sub{opacity:.85;font-size:15px;line-height:1.6;max-width:300px}
+.btn{background:linear-gradient(#f6c453,#d98e1f);color:#2a1604;border:0;border-radius:14px;padding:14px 34px;font-size:20px;font-weight:800;box-shadow:0 5px 0 #8a560c;cursor:pointer;touch-action:manipulation}
+.btn.g{background:#1d1b3f;color:#fff;box-shadow:0 4px 0 #0d0c24;font-size:15px;padding:9px 20px}
+.pad{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:10px;pointer-events:none}
+.pad div{width:64px;height:64px;border-radius:50%;background:rgba(246,196,83,.18);border:2px solid rgba(246,196,83,.5);display:flex;align-items:center;justify-content:center;font-size:28px;pointer-events:auto;color:#f6c453}
+.pad div.on{background:rgba(246,196,83,.5)}
+#pl{left:12px}#pr{right:12px}
+.cred{font-size:12px;opacity:.7}
+#top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+#top button{pointer-events:auto}
+.big{font-size:40px;font-weight:900;color:#f6c453}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="c" width="360" height="640"></canvas>
+<div id="top"><span></span><button class="btn g" id="lg" style="padding:6px 14px">EN</button></div>
+<div class="pad" id="pl"><div id="bl">◀</div><div id="br">▶</div></div>
+<div class="pad" id="pr"><div id="bj" style="width:84px;height:84px;font-size:18px;font-weight:800">▲</div></div>
+<div class="ov" id="menu"><h1 id="t1"></h1><div class="sub" id="d1"></div><button class="btn" id="go"></button><div class="sub" id="best"></div><div class="cred">Designed by Mohamed Elaidy · 01099606525</div></div>
+<div class="ov hide" id="over"><div id="t2" style="font-size:26px;font-weight:800"></div><div class="big" id="sc"></div><div class="sub" id="sd"></div><button class="btn" id="re"></button><button class="btn g" id="mn"></button></div>
+</div></div>
+<script>
+(()=>{
+const T={ar:{title:"قفزة الجعران",desc:"اقفز من حجر لحجر وإنت طالع المعبد. كل ما تتخطى أدوار أكتر في قفزة واحدة الكومبو يزيد. إوعى تقع!",play:"العب",best:"أفضل نتيجة: ",over:"وقعت!",floor:"الدور ",again:"العب تاني",menu:"القائمة",combo:"كومبو ×",ctrl:"الأسهم أو A/D للحركة، مسافة للقفز. الجري بسرعة يعني قفزة أعلى.",score:"النقاط ",new:"رقم قياسي جديد!"},
+en:{title:"Scarab Leap",desc:"Hop up the temple, stone by stone. Skip several floors in one jump to build combos. Don't fall!",play:"Play",best:"Best: ",over:"You fell!",floor:"Floor ",again:"Play again",menu:"Menu",combo:"Combo ×",ctrl:"Arrows or A/D to move, Space to jump. Run faster to jump higher.",score:"Score ",new:"New record!"}};
+let lang=localStorage.getItem('sl_lang')||((navigator.language||'').startsWith('ar')?'ar':'en');
+const $=i=>document.getElementById(i);
+function setL(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';const t=T[lang];$('t1').textContent=t.title;$('d1').innerHTML=t.desc+'<br><small>'+t.ctrl+'</small>';$('go').textContent=t.play;$('re').textContent=t.again;$('mn').textContent=t.menu;$('t2').textContent=t.over;$('lg').textContent=lang=='ar'?'EN':'عربي';$('best').textContent=t.best+best;localStorage.setItem('sl_lang',lang)}
+let best=+localStorage.getItem('sl_best')||0;
+$('lg').onclick=()=>{lang=lang=='ar'?'en':'ar';setL()};
+const cv=$('c'),x=cv.getContext('2d'),W=360,H=640,WL=36,WR=W-36,PW=WR-WL;
+let trail=0,hurry=0,st='menu',P,plats,cam,speed,score,floorMax,combo,comboT,comboBest,parts,shake,t=0,seed;
+const K={l:0,r:0,j:0};
+let AC;function snd(f,d,ty,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function mk(n){const w=n%100==0?PW:Math.max(50,rnd(70,150)-n*.4);const xx=n%100==0?WL:rnd(WL,WR-w);return{n,x:xx,w,y:H-30-n*70}}
+function start(){trail=0;hurry=0;P={last:0,x:W/2-12,y:H-64,vx:0,vy:0,g:true,face:1,sq:0,spin:0};plats=[];for(let i=0;i<=12;i++)plats.push(mk(i));plats[0]={n:0,x:WL,w:PW,y:H-30};cam=0;speed=0;score=0;floorMax=0;combo=0;comboT=0;comboBest=0;parts=[];shake=0;st='play';['menu','over'].forEach(i=>$(i).classList.add('hide'))}
+function end(){st='over';snd(120,.5,'sawtooth',.08);const nb=floorMax>best;if(nb){best=floorMax;localStorage.setItem('sl_best',best)}const tt=T[lang];$('sc').textContent=tt.floor+floorMax;$('sd').textContent=(comboBest>1?tt.combo+comboBest+' · ':'')+tt.score+score+' · '+(nb?tt.new:tt.best+best);$('over').classList.remove('hide');setL()}
+function jump(){if(!P.g||st!='play')return;const m=Math.abs(P.vx);P.vy=-(11.5+m*.85);P.g=false;P.sq=1;if(m>6)P.spin=1;snd(420+m*30,.12,'square',.04)}
+function step(){t++;if(st!='play')return;
+const a=.75,fr=P.g?.86:.97;if(K.l){P.vx-=a;P.face=-1}if(K.r){P.vx+=a;P.face=1}P.vx*=fr;P.vx=Math.max(-12,Math.min(12,P.vx));
+if(K.j)jump();
+P.x+=P.vx;if(P.x<WL){P.x=WL;P.vx=Math.abs(P.vx)*.98;snd(200,.05,'triangle')}if(P.x>WR-24){P.x=WR-24;P.vx=-Math.abs(P.vx)*.98;snd(200,.05,'triangle')}
+const py=P.y;P.vy+=.55;P.y+=P.vy;P.sq*=.85;P.spin=Math.max(0,P.spin-.03);
+const was=P.g;let hit=null;if(P.vy>=0){for(const p of plats){if(py+34<=p.y+3&&P.y+34>=p.y&&P.x+20>p.x&&P.x+4<p.x+p.w){hit=p;break}}}
+if(hit){P.y=hit.y-34;P.vy=0;P.g=true;if(!was)land(hit)}else P.g=false;
+if(comboT>0){comboT--;if(comboT==0&&combo>0){bonus();combo=0}}if(hurry>0)hurry--;if(trail>0&&t%2==0)trail--;if(combo>=2&&!P.g&&t%2==0)parts.push({x:P.x+12,y:P.y+10,vx:rnd(-1,1),vy:rnd(-1,1),l:30,c:'#fff3b0',star:1});
+const ns=floorMax<5?0:Math.min(3.4,.45+Math.floor(floorMax/10)*.18);if(ns>speed+.01){speed=ns;hurry=90}else speed=Math.max(speed,ns);
+const target=P.y-H*.42;if(target<cam)cam+=(target-cam)*.12;
+cam-=speed;
+if(P.y>cam+H+40)end();
+while(plats[plats.length-1].y>cam-200)plats.push(mk(plats[plats.length-1].n+1));
+plats=plats.filter(p=>p.y<cam+H+100);
+shake*=.8;for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vy+=.15;q.l--}parts=parts.filter(q=>q.l>0)}
+function bonus(){score+=combo*combo*10;snd(880,.25,'triangle',.07)}
+function land(p){const gap=p.n-(P.last==null?0:P.last);P.last=p.n;
+if(gap>=2){combo+=gap;comboBest=Math.max(comboBest,combo);comboT=150;snd(520+Math.min(combo,30)*25,.2,'triangle',.06);shake=4;burst(P.x+12,P.y+34,14);trail=40}
+else if(combo>0){bonus();combo=0;comboT=0}
+if(p.n>floorMax){floorMax=p.n;score+=10;if(floorMax%10==0&&floorMax>0)snd(660,.15,'triangle',.05)}
+snd(160,.06,'triangle');burst(P.x+12,P.y+34,4)}
+function burst(a,b,n){for(let i=0;i<n;i++)parts.push({x:a,y:b,vx:rnd(-2,2),vy:rnd(-3,0),l:25,c:Math.random()<.5?'#f6c453':'#e8b96a'})}
+function draw(){const sy=-cam+(shake?rnd(-shake,shake):0);
+const TH=[['#0a0920','#3a1f4a'],['#10304a','#2a6a7a'],['#3a0f1a','#a8502a'],['#1a1038','#6a2a8a'],['#0c2a1a','#2f7a4a']];const th=TH[Math.floor(floorMax/100)%TH.length];let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+// stars + moon
+x.fillStyle='#fff';for(let i=0;i<40;i++){const sx=(i*97)%W,sy2=((i*53)%H);x.globalAlpha=.3+.4*Math.abs(Math.sin(t*.02+i));x.fillRect(sx,(sy2-cam*.1%H+H)%H,2,2)}x.globalAlpha=1;
+x.fillStyle='#f3e2a9';x.beginPath();x.arc(290,110,28,0,7);x.fill();x.fillStyle='#d6c07a';x.beginPath();x.arc(282,104,6,0,7);x.fill();
+// pyramids
+x.fillStyle='#2b1a3d';x.beginPath();x.moveTo(-20,H);x.lineTo(110,H-230+(cam*.05%40));x.lineTo(240,H);x.fill();x.beginPath();x.moveTo(150,H);x.lineTo(280,H-170);x.lineTo(400,H);x.fill();
+// walls
+for(const sd of[0,1]){const wx=sd?WR:0;x.fillStyle='#8a6a3a';x.fillRect(wx,0,WL,H);for(let y=(sy%48)-48;y<H;y+=48){x.fillStyle=((y-sy)/48|0)%2?'#a37f45':'#96723d';x.fillRect(wx,y,WL,46);x.fillStyle='#5a3f1c';x.fillRect(wx+10,y+12,16,4);x.fillRect(wx+16,y+12,4,22);x.beginPath();x.arc(wx+18,y+30,4,0,7);x.fill()}x.fillStyle='rgba(0,0,0,.25)';x.fillRect(sd?wx:wx+WL-5,0,5,H)}
+// platforms
+for(const p of plats){const y=p.y+sy;if(y<-30||y>H+10)continue;x.fillStyle='#e0b668';x.fillRect(p.x,y,p.w,16);x.fillStyle='#f4d58f';x.fillRect(p.x,y,p.w,4);x.fillStyle='#a8793a';x.fillRect(p.x,y+12,p.w,4);x.strokeStyle='#8a5f28';x.lineWidth=1;for(let bx=p.x+30;bx<p.x+p.w-4;bx+=30){x.beginPath();x.moveTo(bx,y+4);x.lineTo(bx,y+12);x.stroke()}
+if(p.n%10==0&&p.n>0&&p.w>40){x.fillStyle='#5a3a10';x.font='bold 12px system-ui';x.textAlign='center';x.fillText(p.n,p.x+p.w/2,y+13);}}
+if(P)hero(sy);
+for(const q of parts){x.fillStyle=q.c;if(q.star){x.font='14px system-ui';x.textAlign='center';x.fillText('✦',q.x,q.y+sy)}else x.fillRect(q.x,q.y+sy,3,3)}if(hurry>0&&st=='play'){x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#b4451f';x.lineWidth=5;x.font='900 30px system-ui';const h=lang=='ar'?'أسرع!':'Hurry up!';x.strokeText(h,W/2,230);x.fillText(h,W/2,230)}
+// HUD
+if(st=='play'){x.textAlign='left';x.fillStyle='rgba(0,0,0,.4)';x.fillRect(8,8,110,44);x.fillStyle='#f6c453';x.font='bold 22px system-ui';x.fillText(T[lang].floor.replace(/ $/,'')+' '+floorMax,16,36);
+if(combo>=2){const s=1+Math.sin(t*.3)*.05;x.save();x.translate(W/2,150);x.scale(s,s);x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#b4451f';x.lineWidth=5;x.font='900 34px system-ui';const tx=T[lang].combo+combo;x.strokeText(tx,0,0);x.fillText(tx,0,0);x.fillStyle='#f6c453';x.fillRect(-60,12,120*comboT/70,6);x.restore()}}}
+function hero(sy){const y=P.y+sy,cx=P.x+12;x.save();x.translate(cx,y+34);const q=P.sq;x.scale(1+q*.15,1-q*.15);if(P.spin>0)x.rotate(P.spin*(P.face)*Math.PI*2*(1-P.spin));x.scale(P.face,1);
+x.fillStyle='#d9a066';x.fillRect(-9,-14,18,12);x.fillStyle='#fff';x.fillRect(-10,-16,20,8);x.fillStyle='#f6c453';x.fillRect(-10,-12,20,3);// kilt
+x.fillStyle='#c98a50';x.fillRect(-8,-8,6,8+Math.sin(t*.4)*(P.g&&Math.abs(P.vx)>1?2:0));x.fillRect(2,-8,6,8-Math.sin(t*.4)*(P.g&&Math.abs(P.vx)>1?2:0));
+x.fillStyle='#e0aa70';x.fillRect(-9,-30,18,16);// head
+x.fillStyle='#1b3a8a';x.beginPath();x.moveTo(-12,-28);x.lineTo(12,-28);x.lineTo(12,-18);x.lineTo(8,-8);x.lineTo(-8,-8);x.lineTo(-12,-18);x.fill();x.fillStyle='#e0aa70';x.fillRect(-7,-26,14,12);
+x.fillStyle='#f6c453';x.fillRect(-12,-31,24,3);x.fillStyle='#1b3a8a';x.fillRect(-12,-34,24,4);
+x.fillStyle='#111';x.fillRect(2,-22,3,3);x.fillRect(-4,-22,3,3);x.fillStyle='#f6c453';x.fillRect(-12,-31,24,2);
+x.restore()}
+let last=0,acc=0;function loop(ts){const d=Math.min(50,ts-last);last=ts;acc+=d;while(acc>=16.67){step();acc-=16.67}draw();requestAnimationFrame(loop)}
+function fit(){}
+const kmap={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',' ':'j',ArrowUp:'j',w:'j',W:'j'};
+addEventListener('keydown',e=>{const k=kmap[e.key];if(k){K[k]=1;e.preventDefault();if(st!='play'&&k=='j'){if(!$('menu').classList.contains('hide')||!$('over').classList.contains('hide'))start()}}});
+addEventListener('keyup',e=>{const k=kmap[e.key];if(k)K[k]=0});
+function hold(id,k){const e=$(id);const on=v=>ev=>{ev.preventDefault();K[k]=v;e.classList.toggle('on',!!v)};e.addEventListener('pointerdown',on(1));['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,on(0)))}
+hold('bl','l');hold('br','r');hold('bj','j');
+$('go').onclick=start;$('re').onclick=start;$('mn').onclick=()=>{$('over').classList.add('hide');$('menu').classList.remove('hide');setL()};
+setL();P=null;start();st='menu';$('menu').classList.remove('hide');
+requestAnimationFrame(loop);
+})();
+</script></body></html>
