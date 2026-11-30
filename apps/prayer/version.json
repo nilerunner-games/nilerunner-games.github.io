@@ -5,7 +5,11 @@
   "page": "https://nilerunner-games.github.io/apps/prayer/",
   "web": "https://nilerunner-games.github.io/apps/prayer/",
   "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.0/Mawaqit-Windows-1.0.0.zip",
     "android": "https://nilerunner-games.github.io/apps/prayer/",
+    "ios": "https://nilerunner-games.github.io/apps/prayer/",
     "web": "https://nilerunner-games.github.io/apps/prayer/"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
