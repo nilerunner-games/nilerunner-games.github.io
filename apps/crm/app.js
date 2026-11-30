@@ -55,6 +55,12 @@
     return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
   };
   const statusOf = (id) => STATUSES.find((s) => s.id === id) || STATUSES[0];
+  const isActive = (c) => c.active !== false;
+  const activeClients = () => DB.clients.filter(isActive);
+  function addNote(c, text) {
+    const line = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date()) + ': ' + text;
+    c.notes = (c.notes ? c.notes + '\n' : '') + line;
+  }
   const daysTo = (iso) => {
     if (!iso) return null;
     const d = new Date(iso + 'T00:00:00');
@@ -63,7 +69,12 @@
     return Math.round((d - t) / 86400000);
   };
   const trialLimit = 8;
-  const isLicensed = () => !!(DB.license && DB.license.active);
+  const isLicensed = () => {
+    const l = DB.license || {};
+    if (!l.active) return false;
+    if (l.expires && Date.now() > new Date(l.expires).getTime()) return false;
+    return true;
+  };
 
   /* ---------------------------- الرسم ---------------------------- */
   function show(name) {
@@ -87,18 +98,20 @@
   }
 
   function renderDash() {
-    const total = DB.clients.reduce((s, c) => s + (Number(c.total) || 0), 0);
-    const paid = DB.clients.reduce((s, c) => s + paidOf(c), 0);
-    const due = DB.clients.reduce((s, c) => s + balanceOf(c), 0);
+    const total = activeClients().reduce((s, c) => s + (Number(c.total) || 0), 0);
+    const paid = activeClients().reduce((s, c) => s + paidOf(c), 0);
+    const due = activeClients().reduce((s, c) => s + balanceOf(c), 0);
     const missingDocs = DB.clients.filter((c) => DOCS.some((d) => !(c.docs || {})[d])).length;
+    const cancelled = DB.clients.filter((c) => !isActive(c)).length;
     $('stats').innerHTML =
       statCard('إجمالي العقود', money(total)) +
       statCard('المحصّل', money(paid), 'ok') +
       statCard('المستحق', money(due), 'gold') +
-      statCard('عملاء', String(DB.clients.length)) +
-      statCard('ملفات ناقصة المستندات', String(missingDocs), missingDocs ? 'bad' : '');
+      statCard('عملاء', String(activeClients().length)) +
+      statCard('ملفات ناقصة المستندات', String(missingDocs), missingDocs ? 'bad' : '') +
+      (cancelled ? statCard('حجوزات ملغاة', String(cancelled), 'bad') : '');
 
-    const dues = DB.clients
+    const dues = activeClients()
       .filter((c) => balanceOf(c) > 0 && c.due)
       .map((c) => ({ c: c, d: daysTo(c.due) }))
       .sort((a, b) => a.d - b.d)
@@ -158,7 +171,8 @@
       const st = statusOf(c.status);
       const bal = balanceOf(c);
       const li = document.createElement('li');
-      li.innerHTML = '<div><div class="name">' + esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span></div>' +
+      li.innerHTML = '<div><div class="name">' + esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>' +
+        (isActive(c) ? '' : ' <span class="tag" style="color:#fca5a5;border-color:#7f2b2b">ملغي</span>') + '</div>' +
         '<div class="meta"><span>' + esc(c.phone || '—') + '</span><span>' + esc(c.dest || '—') + '</span>' +
         (c.start ? '<span>' + fmtDate(c.start) + '</span>' : '') + '</div></div>' +
         '<div class="amt ' + (bal > 0 ? '' : 'ok') + '">' + (bal > 0 ? money(bal) : 'مسدد') + '</div>';
@@ -176,7 +190,9 @@
     const c = DB.clients.find((x) => x.id === currentId);
     if (!c) { show('clients'); return; }
     const st = statusOf(c.status);
-    $('cName').innerHTML = esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>';
+    $('cName').innerHTML = esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>' +
+      (isActive(c) ? '' : ' <span class="tag" style="color:#fca5a5;border-color:#7f2b2b">ملغي</span>');
+    $('bookState').textContent = isActive(c) ? 'الحجز شغّال' : ('الحجز ملغي' + (c.cancelReason ? ' — ' + c.cancelReason : ''));
     $('cInfo').innerHTML =
       kv('التليفون', c.phone) + kv('رقم الجواز/البطاقة', c.passport) + kv('الوجهة', c.dest) +
       kv('الخدمة', c.service) + kv('السفر', fmtDate(c.start)) + kv('الرجوع', fmtDate(c.end)) +
@@ -299,9 +315,13 @@
     $('officeAddr').value = s.officeAddr || '';
     $('currency').value = s.currency || 'ج.م';
     $('licName').value = DB.license.name || '';
+    const exp = DB.license && DB.license.expires ? new Date(DB.license.expires) : null;
+    const expired = exp && Date.now() > exp.getTime();
     $('licState').textContent = isLicensed()
-      ? 'الترخيص مفعّل لـ ' + (DB.license.name || '—')
-      : 'نسخة مجانية: تقدر تضيف لحد ' + trialLimit + ' عملاء. بعدها فعّل الترخيص من الموقع وتفضل بياناتك زي ما هي.';
+      ? 'الترخيص مفعّل لـ ' + (DB.license.name || '—') + (exp ? ' — ينتهي في ' + exp.toLocaleDateString('ar-EG') : ' — بدون تاريخ انتهاء')
+      : expired
+        ? 'الترخيص انتهى في ' + exp.toLocaleDateString('ar-EG') + ' — جدد من الموقع، وبياناتك زي ما هي.'
+        : 'نسخة مجانية: تقدر تضيف لحد ' + trialLimit + ' عملاء. بعدها فعّل الترخيص من الموقع وتفضل بياناتك زي ما هي.';
   }
 
   /* ---------------------------- طباعة ---------------------------- */
@@ -389,7 +409,12 @@
       if (!good) return { ok: false, reason: 'signature', msg: 'الكود مش صحيح. راجع إنك نسخته كامل.' };
       const data = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
       if (data.p !== PRODUCT_ID) return { ok: false, reason: 'product', msg: 'الكود ده مش لبرنامج رحّال.' };
-      return { ok: true, name: data.n || '', msg: 'تم تفعيل الترخيص لـ ' + (data.n || '') };
+      if (data.e) {
+        const expires = data.e * 1000;
+        if (Date.now() > expires) return { ok: false, reason: 'expired', name: data.n, expires, msg: 'الترخيص انتهى في ' + new Date(expires).toLocaleDateString('ar-EG') + ' — جدد من الموقع.' };
+        return { ok: true, name: data.n || '', expires, msg: 'تم تفعيل الترخيص لـ ' + (data.n || '') + ' لحد ' + new Date(expires).toLocaleDateString('ar-EG') };
+      }
+      return { ok: true, name: data.n || '', expires: null, msg: 'تم تفعيل الترخيص لـ ' + (data.n || '') };
     } catch (e) { return { ok: false, reason: 'error', msg: 'مش قادر أقرأ الكود — تأكد إنه متنسخش صح.' }; }
   }
 
@@ -437,7 +462,12 @@
     };
     if (editingId) {
       const c = DB.clients.find((x) => x.id === editingId);
+      const changes = [];
+      if ((c.start || '') !== (data.start || '')) changes.push('تاريخ السفر اتغير من ' + (c.start || '—') + ' إلى ' + (data.start || '—'));
+      if ((c.end || '') !== (data.end || '')) changes.push('تاريخ الرجوع اتغير من ' + (c.end || '—') + ' إلى ' + (data.end || '—'));
+      if ((c.total || 0) !== (data.total || 0)) changes.push('الإجمالي اتغير من ' + (c.total || 0) + ' إلى ' + (data.total || 0));
       Object.assign(c, data);
+      changes.forEach((t) => addNote(c, t));
       save(); closeModal('clientModal'); render();
     } else {
       if (!isLicensed() && DB.clients.length >= trialLimit) {
@@ -490,6 +520,16 @@
       $('saveNotes').textContent = 'اتحفظ ✓';
       setTimeout(() => { $('saveNotes').textContent = 'حفظ'; }, 1500);
     });
+    $('cancelBookBtn').addEventListener('click', () => {
+      const c = DB.clients.find((x) => x.id === currentId);
+      if (!c) return;
+      if (!isActive(c)) { addNote(c, 'إعادة تنشيط الحجز'); c.active = true; c.cancelReason = ''; save(); renderClient(); return; }
+      const reason = prompt('سبب إلغاء الحجز؟ (مثلاً: رفض الفيزا، العميل غيّر رأيه)');
+      if (reason === null) return;
+      c.active = false; c.cancelReason = reason || ''; c.cancelledAt = new Date().toISOString();
+      addNote(c, 'الحجز اتلغى' + (reason ? ' — السبب: ' + reason : ''));
+      save(); renderClient();
+    });
     $('receiptBtn').addEventListener('click', () => {
       const c = DB.clients.find((x) => x.id === currentId);
       if (c) printHTML(receiptHTML(c));
@@ -538,7 +578,7 @@
         $('licMsg').textContent = 'الكود مسجل باسم "' + res.name + '" — اكتب نفس الاسم.';
         return;
       }
-      DB.license = { name: res.name || name, code: code, active: true, trial: false };
+      DB.license = { name: res.name || name, code: code, active: true, trial: false, expires: res.expires || null };
       save(); $('licMsg').textContent = res.msg; renderSettings();
     });
 
