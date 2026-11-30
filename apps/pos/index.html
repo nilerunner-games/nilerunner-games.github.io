@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كاشير — نقطة بيع وإدارة متجر</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="كاشير: نقطة بيع كاملة بالعربي — فواتير، مخزون، مرتجعات، تقارير، وضع مطعم، طباعة 80مم، وشغل بدون إنترنت.">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span>فيه نسخة جديدة من البرنامج.</span><button id="updBtn" type="button">تحديث</button></div>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="40" height="40">
+    <div><h1>كاشير</h1><p id="brandSub">نقطة بيع وإدارة متجر</p></div>
+  </div>
+  <div class="topActions">
+    <button class="lang" id="langBtn" type="button">EN</button>
+    <button class="lang" id="checkUpdBtn" type="button">🔄 التحديثات</button>
+    <button class="licTop" id="licTopBtn" type="button"><span class="key">🔑</span> <span id="licTopText">أدخل كود الترخيص</span></button>
+  </div>
+</header>
+<div class="licbar" id="licBar" hidden>
+  <span id="licBarText">نسخة تجريبية — 50 فاتورة / 20 منتج، أدخل الكود</span>
+  <button id="licBarBtn" type="button">أدخل الكود</button>
+</div>
+
+<main>
+  <!-- ============ الكاشير ============ -->
+  <section class="view active" id="view-pos">
+    <div class="posWrap">
+      <div class="posLeft">
+        <div class="posBar">
+          <input id="posSearch" type="search" placeholder="ابحث بالاسم أو الباركود…" autocomplete="off">
+          <select id="posCat"></select>
+        </div>
+        <div class="prodGrid" id="prodGrid"></div>
+      </div>
+      <aside class="cart">
+        <div class="cartHead"><h2>الفاتورة</h2><span class="badge" id="cartCount">0</span></div>
+        <div class="cartLines" id="cartLines"></div>
+        <div class="cartFoot">
+          <div class="tot"><span>الإجمالي</span><b id="cartTotal">0</b></div>
+          <div class="tot sub"><span id="taxLabel">ضريبة</span><b id="cartTax">0</b></div>
+          <div class="tot sub"><span>خصم</span><input id="cartDisc" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+          <div class="tot big"><span>المطلوب</span><b id="cartDue">0</b></div>
+          <div class="payRow">
+            <select id="payMethod">
+              <option value="cash">كاش</option>
+              <option value="card">كارت</option>
+              <option value="wallet">محفظة</option>
+              <option value="instapay">إنستاباي</option>
+            </select>
+            <input id="paidAmt" type="number" min="0" step="0.01" placeholder="المدفوع" inputmode="decimal">
+          </div>
+          <div class="tot sub" id="changeRow" hidden><span>الباقي</span><b id="cartChange">0</b></div>
+          <div class="cartBtns">
+            <button class="ghost" id="holdBtn" type="button">تعليق</button>
+            <button class="ghost" id="clearCart" type="button">إلغاء</button>
+            <button class="primary" id="payBtn" type="button">دفع وطبع</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ المنتجات ============ -->
+  <section class="view" id="view-products">
+    <div class="cardHead">
+      <h2>المنتجات والمخزون</h2>
+      <div class="row"><button class="primary" id="newProductBtn" type="button">+ منتج</button></div>
+    </div>
+    <div class="row filters">
+      <input id="prodSearch" type="search" placeholder="بحث…">
+      <label class="chk"><input type="checkbox" id="lowOnly"> اللي قرب يخلص بس</label>
+    </div>
+    <div class="tableWrap"><table class="tbl" id="prodTable"></table></div>
+  </section>
+
+  <!-- ============ الفواتير ============ -->
+  <section class="view" id="view-invoices">
+    <div class="cardHead"><h2>الفواتير</h2><span class="mini" id="invNote"></span></div>
+    <div class="row filters">
+      <input id="invSearch" type="search" placeholder="رقم الفاتورة أو اسم العميل…">
+      <input id="invFrom" type="date"><input id="invTo" type="date">
+    </div>
+    <div class="tableWrap"><table class="tbl" id="invTable"></table></div>
+  </section>
+
+  <!-- ============ المطعم ============ -->
+  <section class="view" id="view-tables">
+    <div class="cardHead"><h2>وضع المطعم — الطرابيزات</h2>
+      <div class="row"><button class="primary" id="newTableBtn" type="button">+ طربيزة</button></div>
+    </div>
+    <p class="mini">كل طربيزة ليها طلب مفتوح؛ اضغط عليها تحط أصناف، وبعدين «الحساب» يطلع فاتورة.</p>
+    <div class="tablesGrid" id="tablesGrid"></div>
+  </section>
+
+  <!-- ============ التقارير ============ -->
+  <section class="view" id="view-reports">
+    <div class="cardHead"><h2>التقارير</h2>
+      <div class="row">
+        <select id="repRange">
+          <option value="today">النهارده</option>
+          <option value="week">آخر 7 أيام</option>
+          <option value="month" selected>الشهر ده</option>
+          <option value="all">الكل</option>
+        </select>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h3>المبيعات يوم بيوم</h3>
+      <canvas id="chart" height="180"></canvas>
+      <p class="mini" id="chartNote"></p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>الأكثر مبيعاً</h3><div id="topProds"></div></div>
+      <div class="card"><h3>طرق الدفع</h3><div id="payMix"></div></div>
+    </div>
+    <div class="card"><h3>المرتجعات</h3><div id="returnsBox"></div></div>
+  </section>
+
+  <!-- ============ الإعدادات ============ -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2>بيانات المتجر</h2>
+      <div class="grid">
+        <div class="wide"><label for="shopName">اسم المتجر</label><input id="shopName" type="text"></div>
+        <div><label for="shopPhone">تليفون</label><input id="shopPhone" type="text"></div>
+        <div><label for="currency">العملة</label><input id="currency" type="text" placeholder="ج.م"></div>
+        <div class="wide"><label for="shopAddr">العنوان</label><input id="shopAddr" type="text"></div>
+        <div class="wide"><label for="receiptFoot">سطر آخر الإيصال</label><input id="receiptFoot" type="text" placeholder="شكراً لزيارتكم"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>الضريبة</h2>
+      <div class="grid">
+        <div><label class="chk"><input type="checkbox" id="taxOn"> تفعيل الضريبة</label></div>
+        <div><label for="taxRate">النسبة %</label><input id="taxRate" type="number" min="0" step="0.1" value="14"></div>
+        <div><label class="chk"><input type="checkbox" id="taxInclusive"> السعر شامل الضريبة</label></div>
+      </div>
+      <p class="mini">لو الضريبة مقفولة، الفواتير بتتحسب من غيرها خالص.</p>
+    </div>
+    <div class="card">
+      <h2>النسخ الاحتياطي</h2>
+      <div class="row">
+        <button class="primary" id="backupBtn" type="button">⬇️ نزّل نسخة احتياطية</button>
+        <label class="fileBtn ghost">⬆️ استرجاع نسخة<input id="restoreFile" type="file" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="mini" id="backupMsg"></p>
+    </div>
+    <div class="card" id="updCard">
+      <h2>التحديثات</h2>
+      <p class="hint" id="curVer">الإصدار الحالي</p>
+      <div class="row"><button class="primary" id="checkUpdBtn2" type="button">🔄 تحقق من التحديثات</button></div>
+      <p class="mini" id="updStatus"></p>
+      <p class="mini">لو فيه نسخة أحدث بيظهر شريط فوق فيه زرار تحميل للملف المناسب لجهازك.</p>
+    </div>
+    <div class="card" id="licCard">
+      <h2>الترخيص</h2>
+      <p class="hint" id="licState"></p>
+      <div class="grid">
+        <div class="wide"><label for="licName">الاسم المسجل في الترخيص</label><input id="licName" type="text" placeholder="اسم المتجر أو صاحب الترخيص"></div>
+        <div class="wide"><label for="licCode">كود الترخيص</label><input id="licCode" type="text" placeholder="XXXX-XXXX-XXXX-XXXX"></div>
+        <div class="wide"><button class="primary" id="licBtn" type="button">تفعيل</button></div>
+      </div>
+      <p class="mini" id="licMsg"></p>
+      <p class="hint"><a id="buyLink" href="https://nilerunner-games.github.io/buy/" target="_blank" rel="noopener">شراء ترخيص — السعر على الموقع</a></p>
+    </div>
+    <div class="card">
+      <div class="row"><button class="ghost danger" id="resetAll" type="button">مسح كل البيانات</button></div>
+      <p class="mini">بياناتك محفوظة على جهازك بس. اعمل نسخة احتياطية قبل المسح.</p>
+    </div>
+  </section>
+
+  <!-- ============ ملف الطلب/الفاتورة ============ -->
+  <section class="view" id="view-order">
+    <div class="cardHead"><button class="linkBtn" data-view="pos" type="button">→ رجوع للكاشير</button>
+      <h2 id="orderTitle">طلب</h2></div>
+    <div id="orderBody"></div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" data-view="pos" type="button"><span>🧾</span><b>الكاشير</b></button>
+  <button class="tab" data-view="products" type="button"><span>📦</span><b>المنتجات</b></button>
+  <button class="tab" data-view="invoices" type="button"><span>📄</span><b>الفواتير</b></button>
+  <button class="tab" data-view="tables" type="button"><span>🍽️</span><b>المطعم</b></button>
+  <button class="tab" data-view="reports" type="button"><span>📈</span><b>التقارير</b></button>
+  <button class="tab" data-view="settings" type="button"><span>⚙️</span><b>الإعدادات</b></button>
+</nav>
+
+<footer class="siteFoot">
+  <p>بياناتك على جهازك · <span id="verTag">الإصدار 1.0.0</span></p>
+  <div class="dls">
+    <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Mac-Intel-1.0.0.zip">ماك Intel</a>
+    <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Mac-AppleSilicon-1.0.0.zip">ماك Apple Silicon</a>
+    <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Windows-1.0.0.zip">ويندوز</a>
+    <a class="dl" id="dlApk" href="#">أندرويد (APK)</a>
+    <a class="dl" id="dlIos" href="#">آيفون (خطوات التثبيت)</a>
+  </div>
+  <p class="mini">Designed by Mohamed Elaidy · 01099606525</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <div class="sheetHead"><h2 id="mTitle"></h2><button class="x" id="mClose" type="button">✕</button></div>
+    <div class="sheetBody" id="mBody"></div>
+    <div class="sheetFoot" id="mFoot"></div>
+  </div>
+</div>
+<div id="printArea"></div>
+<script src="update.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
