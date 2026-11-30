@@ -8,9 +8,10 @@
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Mac-Intel-1.0.6.zip",
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Mac-AppleSilicon-1.0.6.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Windows-1.0.6.zip",
-    "android": "https://nilerunner-games.github.io/apps/crm/",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Android-1.0.6.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
-    "web": "https://nilerunner-games.github.io/apps/crm/"
+    "web": "https://nilerunner-games.github.io/apps/crm/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.6",
