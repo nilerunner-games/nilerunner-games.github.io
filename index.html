@@ -11,12 +11,12 @@
 <link rel="canonical" href="https://nilerunner-games.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FreeZone"><meta property="og:title" content="FreeZone | فري زون">
 <meta property="og:description" content="ألعاب وتطبيقات مجانية: Nile Quest وغيرها. حمّل لأندرويد وآيفون وويندوز وماك. / Free games and apps for Android, iPhone, Windows and Mac.">
-<meta property="og:url" content="https://nilerunner-games.github.io/"><meta property="og:image" content="https://nilerunner-games.github.io/shots/nq-14.jpg">
+<meta property="og:url" content="https://nilerunner-games.github.io/"><meta property="og:image" content="https://nilerunner-games.github.io/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"FreeZone","alternateName":"فري زون","url":"https://nilerunner-games.github.io/","inLanguage":["ar","en"]},{"@type":"VideoGame","name":"Nile Quest","description":"Free ancient Egypt platformer with 60 levels in 5 worlds. لعبة منصات مصرية مجانية، ٦٠ مرحلة.","url":"https://nilerunner-games.github.io/nile-quest/","image":"https://nilerunner-games.github.io/shots/nq-14.jpg","gamePlatform":["Android","iOS","Windows","macOS","Web"],"applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohamed Elaidy"}}]}</script>
 <meta name="theme-color" content="#0a0920">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="brand/freezone-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch.png">
 <style>
 :root{--bg:#0a0920;--card:#171447;--line:#ffffff1f;--gold:#ffcf5c;--teal:#2dd4bf;--txt:#f6efdb;--mut:#b4aed6;--ok:#5ee49a;--r:22px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -129,11 +129,20 @@ footer .fb em{font-style:normal;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px;text-align:center}.hero p.lead{margin-inline:auto}.cta,.stats{justify-content:center}.stage{height:330px;order:2}nav a.l{display:none}}
 @media(max-width:480px){.stage{height:260px}.detail{padding:18px}.shots img{height:170px}.grid{grid-template-columns:1fr}.stats{gap:20px}}
+
+.orb{position:absolute;inset:0;display:grid;place-items:center}
+.bigmark{width:min(46%,210px);border-radius:26%;box-shadow:0 30px 80px #000a,0 0 60px #ffb23e40;position:relative;z-index:2;animation:fl1 7s ease-in-out infinite}
+.ring{position:absolute;border:1px dashed #ffffff2e;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ring.r1{width:66%;aspect-ratio:1}.ring.r2{width:96%;aspect-ratio:1;border-color:#ffffff18}
+.chip{position:absolute;z-index:3;padding:8px 14px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(8px);font-weight:700;font-size:.85rem;white-space:nowrap;animation:fl2 8s ease-in-out infinite}
+.chip.c1{top:8%;inset-inline-start:10%}.chip.c2{top:20%;inset-inline-end:2%;animation-delay:-2s}.chip.c3{bottom:14%;inset-inline-start:2%;animation-delay:-4s}.chip.c4{bottom:6%;inset-inline-end:14%;animation-delay:-1s}
+.chip.c5{top:50%;inset-inline-start:50%;transform:translate(-50%,0);margin-top:92px;background:#ffb23e22;border-color:#ffb23e66;color:#ffd98a;display:none}
+@media(max-width:480px){.chip{font-size:.72rem;padding:6px 10px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="#top"><img src="icon-192.png" alt="FreeZone"><span><em><span data-l="ar">فري زون</span><span data-l="en">FreeZone</span></em></span></a>
+<a class="brand" href="#top"><img src="brand/freezone-mark.svg" alt="FreeZone" width="36" height="36"><span><em><span data-l="ar">فري زون</span><span data-l="en">FreeZone</span></em></span></a>
 <nav><a class="l" href="#apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></a><a class="l" href="#platforms"><span data-l="ar">المنصات</span><span data-l="en">Platforms</span></a><a class="l" href="#nq">Nile Quest</a><button class="lang" id="lang" aria-label="language">English</button></nav>
 </div></header>
 <main class="wrap" id="top">
@@ -142,11 +151,13 @@ footer .fb em{font-style:normal;color:var(--gold)}
 <span class="eyebrow"><i></i><span data-l="ar">ألعاب وتطبيقات مجانية 100%</span><span data-l="en">100% free games and apps</span></span>
 <h1><span data-l="ar">عالمك المجاني<br><span class="g">من الألعاب والتطبيقات</span></span><span data-l="en">Your free zone<br><span class="g">of games and apps</span></span></h1>
 <p class="lead"><span data-l="ar">تصميم وبرمجة محمد العايدي. حمّل على أندرويد وآيفون وويندوز وماك، من غير حساب ومن غير دفع.</span><span data-l="en">Designed and built by Mohamed Elaidy. Download for Android, iPhone, Windows and Mac. No account, no payment.</span></p>
-<div class="cta"><a class="btn gold" href="play/"><span data-l="ar">العب Nile Quest الآن</span><span data-l="en">Play Nile Quest now</span></a><a class="btn ghost" href="#apps"><span data-l="ar">كل التطبيقات</span><span data-l="en">All apps</span></a></div>
-<div class="stats"><div><b>60</b><span data-l="ar">مرحلة</span><span data-l="en">levels</span></div><div><b>5</b><span data-l="ar">عوالم</span><span data-l="en">worlds</span></div><div><b>4</b><span data-l="ar">منصات</span><span data-l="en">platforms</span></div><div><b>0</b><span data-l="ar">جنيه</span><span data-l="en">cost</span></div></div>
+<div class="cta"><a class="btn gold" href="play/"><span data-l="ar">شوف التطبيقات</span><span data-l="en">Browse apps</span></a><a class="btn ghost" href="play/">Nile Quest</a><a class="btn ghost" href="#platforms" style="display:none"><span data-l="ar">كل التطبيقات</span><span data-l="en">All apps</span></a></div>
+<div class="stats"><div><b>4</b><span data-l="ar">منصات</span><span data-l="en">platforms</span></div><div><b>0</b><span data-l="ar">جنيه</span><span data-l="en">cost</span></div></div>
 </div>
-<div class="stage rv"><div class="glow"></div><div class="pill"><i></i><span data-l="ar">متاح الآن</span><span data-l="en">Available now</span></div>
-<div class="shot a"><img src="shots/nq-14.jpg" alt="Nile Quest gameplay"></div><div class="shot b"><img src="shots/nq-menu.jpg" alt="Nile Quest menu"></div></div>
+<div class="stage rv" aria-hidden="true"><div class="glow"></div>
+<div class="orb"><div class="ring r1"></div><div class="ring r2"></div><img class="bigmark" src="brand/freezone-mark.svg" alt="">
+<span class="chip c1">Android</span><span class="chip c2">iPhone</span><span class="chip c3">Windows</span><span class="chip c4">Mac</span>
+<span class="chip c5">+ <span data-l="ar">تطبيقات جديدة</span><span data-l="en">more apps soon</span></span></div></div>
 </section>
 <div class="plats rv" id="pbar"></div>
 <h2 class="sec rv" id="apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></h2>
@@ -158,7 +169,7 @@ footer .fb em{font-style:normal;color:var(--gold)}
 <p class="secsub rv"><span data-l="ar">كل منصة ليها تطبيقاتها وطريقة تثبيتها، ومكتوب بصراحة اللي لسه مش متاح.</span><span data-l="en">Each platform has its apps and install steps. Anything not available yet is labeled honestly.</span></p>
 <div class="tabs" id="tabs"></div><div id="panel"></div>
 <noscript><p>FreeZone: Nile Quest, free ancient Egypt platformer. <a href="play/">Play</a> | <a href="downloads/NileQuest.apk">Android APK</a> | <a href="downloads/NileQuest-Windows.zip">Windows</a> | <a href="downloads/NileQuest-Mac.zip">Mac</a></p></noscript>
-<footer><div class="fb">Free<em>Zone</em></div>
+<footer><div class="fb"><img src="brand/freezone-mark.svg" alt="" width="28" height="28" style="vertical-align:middle;margin-inline-end:8px;border-radius:8px">Free<em>Zone</em></div>
 <div><span data-l="ar">تصميم محمد العايدي</span><span data-l="en">Designed by Mohamed Elaidy</span> &middot; <a href="tel:+201099606525" dir="ltr">01099606525</a></div>
 <div style="margin-top:6px"><a href="https://nilerunner-games.itch.io/nile-runner">itch.io</a> &middot; <a href="https://gamejolt.com/games/nile-quest/1124122">Game Jolt</a></div></footer>
 </main>
@@ -186,15 +197,15 @@ var APPS=[
 },
 {id:"island",name:{ar:"Island",en:"Island"},
  tagline:{ar:"جزيرة ديناميكية لشريط الماك وويندوز",en:"A Dynamic Island for Mac and Windows"},
- desc:{ar:"تطبيق بواجهة عربية يحوّل أعلى الشاشة إلى جزيرة ذكية: الموسيقى، المؤقت، مواعيد الصلاة، الطقس، التقويم، سجل النسخ، ملاحظات سريعة وغيرها. نسخة الماك 1.1.0. نسخة ويندوز تجريبية (beta): الموسيقى والتقويم غير متاحين فيها.",en:"An Arabic-UI app that turns the top of your screen into a smart island: music, timer, prayer times, weather, calendar, clipboard history, quick notes and more. Mac version 1.1.0. The Windows version is a beta: music and calendar are not available on Windows."},
- platforms:{iphone:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},android:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},mac:{s:"ready",items:[{href:"https://gofile.io/d/mICxLD3M",label:{ar:"Apple Silicon (M1/M2/M3)",en:"Apple Silicon (M1/M2/M3)"}},{href:"https://gofile.io/d/X9nGXJsG",label:{ar:"Intel",en:"Intel"}}]},windows:{s:"ready",beta:true,href:"https://gofile.io/d/aZ2heE0p",label:{ar:"تحميل (تجريبي beta)",en:"Download (beta)"}}},
+ desc:{ar:"تطبيق بواجهة عربية يحوّل أعلى الشاشة إلى جزيرة ذكية: الموسيقى، المؤقت، مواعيد الصلاة، الطقس، التقويم، سجل النسخ، ملاحظات سريعة وغيرها. نسخة الماك 1.2.0. نسخة ويندوز تجريبية (beta): الموسيقى والتقويم غير متاحين فيها.",en:"An Arabic-UI app that turns the top of your screen into a smart island: music, timer, prayer times, weather, calendar, clipboard history, quick notes and more. Mac version 1.2.0. The Windows version is a beta: music and calendar are not available on Windows."},
+ platforms:{iphone:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},android:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},mac:{s:"ready",items:[{href:"https://gofile.io/d/x7SqlXDC",label:{ar:"Apple Silicon (M1/M2/M3)",en:"Apple Silicon (M1/M2/M3)"}},{href:"https://gofile.io/d/9QWk3v4A",label:{ar:"Intel",en:"Intel"}}]},windows:{s:"ready",beta:true,href:"https://gofile.io/d/8Yj7cN1E",label:{ar:"تحميل (تجريبي beta)",en:"Download (beta)"}}},
  status:"live",icon:null,emoji:"I",cover:"island",
  chips:["Mac Apple Silicon","Mac Intel","Windows beta"],shots:[],
  features:{ar:["الموسيقى الحالية (ماك)","مؤقت وبومودورو","مواعيد الصلاة","الطقس","أقرب موعد (ماك)","سجل النسخ","ملاحظات سريعة","إعدادات لكل جزء"],en:["Now playing (Mac)","Timer and Pomodoro","Prayer times","Weather","Next calendar event (Mac)","Clipboard history","Quick notes","Per-module settings"]},
  downloads:[
-  {ic:"M",label:{ar:"ماك: Apple Silicon (v1.1.0)",en:"Mac: Apple Silicon (v1.1.0)"},sub:{ar:"M1 / M2 / M3. كليك يمين > فتح لو ماك منع",en:"M1 / M2 / M3. Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/mICxLD3M"},
-  {ic:"Intel",label:{ar:"ماك: Intel (v1.1.0)",en:"Mac: Intel (v1.1.0)"},sub:{ar:"كليك يمين > فتح لو ماك منع",en:"Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/X9nGXJsG"},
-  {ic:"Win",label:{ar:"ويندوز (تجريبي beta)",en:"Windows (beta)"},sub:{ar:"شغّل Island.exe. لو ظهر SmartScreen: مزيد من المعلومات > تشغيل. الموسيقى والتقويم غير متاحين",en:"Run Island.exe. If SmartScreen appears: More info > Run anyway. No music or calendar"},href:"https://gofile.io/d/aZ2heE0p"}
+  {ic:"M",label:{ar:"ماك: Apple Silicon (v1.2.0)",en:"Mac: Apple Silicon (v1.2.0)"},sub:{ar:"M1 / M2 / M3. كليك يمين > فتح لو ماك منع",en:"M1 / M2 / M3. Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/x7SqlXDC"},
+  {ic:"Intel",label:{ar:"ماك: Intel (v1.2.0)",en:"Mac: Intel (v1.2.0)"},sub:{ar:"كليك يمين > فتح لو ماك منع",en:"Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/9QWk3v4A"},
+  {ic:"Win",label:{ar:"ويندوز (تجريبي beta)",en:"Windows (beta)"},sub:{ar:"شغّل Island.exe. لو ظهر SmartScreen: مزيد من المعلومات > تشغيل. الموسيقى والتقويم غير متاحين",en:"Run Island.exe. If SmartScreen appears: More info > Run anyway. No music or calendar"},href:"https://gofile.io/d/8Yj7cN1E"}
  ],
  more:[]
 },
