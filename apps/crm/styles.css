@@ -143,3 +143,10 @@ canvas{width:100%;display:block}
 .chk input{width:auto;accent-color:var(--gold);transform:scale(1.15)}
 input[type=date]:disabled{opacity:.45}
 .cancelBox{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:#151f33;border:1px solid var(--line);border-radius:12px;padding:10px}
+
+.licTop{display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#f5c76a,#c9971f);color:#1a1206;border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 6px 18px rgba(245,199,106,.25)}
+.licTop .key{font-size:1rem}
+.licTop.done{background:#1d2c46;color:#cfe0f7;box-shadow:none;border:1px solid var(--line)}
+.licbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#3a2a08;border-bottom:1px solid #6b5218;color:#f7dfa5;padding:10px 14px;font-size:.86rem}
+.licbar button{background:#f5c76a;color:#1a1206;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:560px){.licTop span#licTopText{font-size:.78rem}.topActions{gap:6px}}
