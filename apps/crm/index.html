@@ -21,9 +21,14 @@
     <div><h1>رحّال</h1><p>إدارة عملاء مكتب السفر والتوظيف</p></div>
   </div>
   <div class="topActions">
+    <button class="licTop" id="licTopBtn" type="button"><span class="key">🔑</span> <span id="licTopText">أدخل كود الترخيص</span></button>
     <button class="ghost sm" id="newClientBtn" type="button">+ عميل جديد</button>
   </div>
 </header>
+<div class="licbar" id="licBar" hidden>
+  <span id="licBarText">نسخة تجريبية — 8 عملاء، أدخل الكود</span>
+  <button id="licBarBtn" type="button">أدخل الكود</button>
+</div>
 
 <main>
   <!-- لوحة التحكم -->
@@ -142,7 +147,7 @@
       </div>
       <p class="mini" id="backupMsg"></p>
     </div>
-    <div class="card">
+    <div class="card" id="licCard">
       <h2>الترخيص</h2>
       <p class="hint" id="licState"></p>
       <div class="grid">
@@ -168,9 +173,9 @@
 
 <div class="dlrow">
   <span class="dllabel">نزّل البرنامج على جهازك:</span>
-  <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Mac-Intel-1.0.2.zip">ماك Intel</a>
-  <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Mac-AppleSilicon-1.0.2.zip">ماك Apple Silicon</a>
-  <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.2/Rahhal-Windows-1.0.2.zip">ويندوز</a>
+  <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.3/Rahhal-Mac-Intel-1.0.3.zip">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.3/Rahhal-Mac-AppleSilicon-1.0.3.zip">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.3/Rahhal-Windows-1.0.3.zip">ويندوز</a>
   <a class="dl" href="https://nilerunner-games.github.io/apps/crm/" id="dlMobile">أندرويد / آيفون (ثبّت من المتصفح)</a>
 </div>
 
