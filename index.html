@@ -163,6 +163,8 @@ h2.sec,.detail{scroll-margin-top:80px}
 .pg-cover .cover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 #page .shots img{height:400px}@media(max-width:480px){#page .shots img{height:320px}}
 .adslot .adl{display:block;font-size:11px;opacity:.5;margin-bottom:6px}.adslot iframe{display:block;margin:0 auto;max-width:100%}
+
+.srch{margin:34px 0 -30px}.srch input{width:100%;max-width:520px;display:block;margin:0 auto;padding:14px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:600 16px inherit;outline:0}.srch input:focus{border-color:#ffb11f}#qmsg{text-align:center;opacity:.8;margin-top:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -186,6 +188,7 @@ h2.sec,.detail{scroll-margin-top:80px}
 <span class="hchip c5">+ <span data-l="ar">تطبيقات جديدة</span><span data-l="en">more apps soon</span></span></div></div>
 </section>
 <div class="plats rv" id="pbar"></div>
+<div class="srch"><input id="q" type="search" autocomplete="off" aria-label="search"><div id="qmsg"></div></div>
 <h2 class="sec rv" id="games"><span data-l="ar">الألعاب</span><span data-l="en">Games</span></h2>
 <p class="secsub rv"><span data-l="ar">ألعاب مجانية. اختار لعبة وحمّلها لمنصتك.</span><span data-l="en">Free games. Pick a game and download it for your platform.</span></p>
 <div class="grid" id="grid-game"></div>
@@ -267,6 +270,20 @@ var APPS=[
  downloads:[{ic:"Web",primary:true,label:{ar:"افتح التطبيق",en:"Open the app"},sub:{ar:"يشتغل في المتصفح، وتضيفه للشاشة الرئيسية",en:"Runs in the browser; add it to your home screen"},href:"https://nilerunner-games.github.io/apps/pdf-tool/"}],
  more:[]
 },
+{id:"img-compress",kind:"program",name:{ar:"ضاغط الصور",en:"Image Compressor"},
+ tagline:{ar:"صغّر صورك من غير ما تطلع من جهازك",en:"Shrink your photos without uploading them"},
+ desc:{ar:"اضغط صور JPG وPNG وWebP على جهازك: حدد الجودة أو أقصى حجم بالكيلوبايت، صغّر الأبعاد، ونزّل الكل في ملف ZIP. مفيش أي صورة بتتبعت لسيرفر.",en:"Compress JPG, PNG and WebP images on your device: set the quality or a max size in KB, resize, and download everything as a ZIP. No image is ever uploaded."},
+ platforms:{iphone:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/img-compress/",label:{ar:"آيفون (PWA)",en:"iPhone (PWA)"}}]},android:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/img-compress/",label:{ar:"أندرويد (PWA)",en:"Android (PWA)"}}]},mac:{s:"ready",items:[{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-AppleSilicon-1.0.0.zip",label:{ar:"ماك Apple Silicon (حوالي 100 ميجا)",en:"Mac Apple Silicon (about 100 MB)"}},{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-Intel-1.0.0.zip",label:{ar:"ماك Intel (حوالي 105 ميجا)",en:"Mac Intel (about 105 MB)"}}]},windows:{s:"ready",items:[{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Windows-1.0.0.zip",label:{ar:"ويندوز (حوالي 115 ميجا)",en:"Windows (about 115 MB)"}}]}},
+ version:"1.0.0",released:"2026-11-30",
+ notes:{ar:["1.0.0: أول إصدار. ضغط بالجودة أو بالحجم، تصغير الأبعاد، وتنزيل ZIP."],en:["1.0.0: first release. Compress by quality or size, resize, ZIP download."]},
+ reqs:{ar:["أي متصفح حديث على الموبايل أو الكمبيوتر","ماك وويندوز: نزّل ملف zip وفكه"],en:["Any modern browser on phone or computer","Mac and Windows: download the zip and unzip it"]},
+ steps:{iphone:{ar:["افتح الرابط في Safari.","اضغط زر المشاركة.","اختار إضافة إلى الشاشة الرئيسية."],en:["Open the link in Safari.","Tap the Share button.","Choose Add to Home Screen."]},android:{ar:["افتح الرابط في Chrome.","اضغط قائمة الثلاث نقط.","اختار تثبيت التطبيق أو إضافة للشاشة الرئيسية."],en:["Open the link in Chrome.","Tap the three-dot menu.","Choose Install app or Add to Home screen."]}},
+ openApp:"https://nilerunner-games.github.io/apps/img-compress/",status:"live",icon:"apps/img-compress/icon-192.png",emoji:"IMG",cover:"shots/img-compress-1.png",
+ chips:["iPhone PWA","Android PWA","Mac","Windows","Web"],shots:["shots/img-compress-1.png"],
+ features:{ar:["ضغط بالجودة أو بالحجم المطلوب","JPG وPNG وWebP","تصغير الأبعاد","تنزيل الكل ZIP","كله على جهازك بدون رفع"],en:["Compress by quality or target size","JPG, PNG and WebP","Resize dimensions","Download all as ZIP","All on-device, no upload"]},
+ downloads:[{ic:"Web",primary:true,label:{ar:"افتح التطبيق",en:"Open the app"},sub:{ar:"يشتغل في المتصفح، وتضيفه للشاشة الرئيسية",en:"Runs in the browser; add it to your home screen"},href:"https://nilerunner-games.github.io/apps/img-compress/"},{ic:"Mac",label:{ar:"ماك Apple Silicon",en:"Mac Apple Silicon"},sub:{ar:"ملف zip حوالي 100 ميجا",en:"zip, about 100 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-AppleSilicon-1.0.0.zip"},{ic:"Mac",label:{ar:"ماك Intel",en:"Mac Intel"},sub:{ar:"ملف zip حوالي 105 ميجا",en:"zip, about 105 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-Intel-1.0.0.zip"},{ic:"Win",label:{ar:"ويندوز",en:"Windows"},sub:{ar:"ملف zip حوالي 115 ميجا",en:"zip, about 115 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Windows-1.0.0.zip"}],
+ more:[]
+},
 {id:"next-game",kind:"game",name:{ar:"لعبة جديدة",en:"Next game"},
  tagline:{ar:"المزيد جاي قريب",en:"More coming soon"},
  desc:{ar:"كل لعبة جديدة هنعمله هتتضاف هنا تلقائيًا مع صور وزر تحميل.",en:"Every new game we build will be added here with screenshots and a download button."},
@@ -306,7 +323,7 @@ function render(){
   var act="";
   if(a.status==="live")act='<a class="btn gold" href="#app/'+a.id+'">'+(L==="ar"?"تفاصيل وتحميل":"Details & download")+'</a>'+(a.kind==="game"?'<a class="btn ghost" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن":"Play now")+'</a>':(a.openApp?'<a class="btn ghost" href="'+a.openApp+'">'+(L==="ar"?"افتح التطبيق":"Open the app")+'</a>':''));
   else if(a.status==="soon")act='<a class="btn ghost" href="#app/'+a.id+'">'+(L==="ar"?"التفاصيل":"Details")+'</a>';
-  var cardEl=el('<article class="card rv '+(a.status==="placeholder"?"soon-card":"")+'">'+coverOf(a,badge)+'<div class="body"><div class="ctitle">'+ico+'<div><h3>'+esc(T(a.name))+'</h3><span>'+esc(T(a.tagline))+'</span></div></div><div class="chips">'+a.chips.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div><div class="acts">'+act+'</div></div></article>');if(a.status!=="placeholder")cardEl.onclick=function(ev){if(!ev.target.closest("a"))location.hash="#app/"+a.id};g.appendChild(cardEl);
+  var cardEl=el('<article data-id="'+a.id+'" class="card rv '+(a.status==="placeholder"?"soon-card":"")+'">'+coverOf(a,badge)+'<div class="body"><div class="ctitle">'+ico+'<div><h3>'+esc(T(a.name))+'</h3><span>'+esc(T(a.tagline))+'</span></div></div><div class="chips">'+a.chips.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div><div class="acts">'+act+'</div></div></article>');if(a.status!=="placeholder")cardEl.onclick=function(ev){if(!ev.target.closest("a"))location.hash="#app/"+a.id};g.appendChild(cardEl);
 
  });
  });
@@ -355,6 +372,7 @@ function renderPage(a){
  if(K==="game"&&a.downloads.length)h+='<div class="pg-play"><a class="btn gold" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن في المتصفح":"Play now in browser")+'</a></div>';
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"الوصف":"About")+'</h2><p>'+esc(T(a.desc))+'</p></div>';
  if(a.features)h+='<div class="pg-sec"><div class="feat">'+a.features[L].map(function(f){return '<div>'+esc(f)+'</div>'}).join("")+'</div></div>';
+ if(a.status==="live")h+=adFrame();
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"التحميل":"Download")+'</h2><div class="dl">'+a.downloads.map(function(x){return '<a class="btn '+(x.primary?"gold":"ghost")+'" href="'+x.href+'"><span class="ic">'+x.ic+'</span><span class="t"><b>'+esc(T(x.label))+'</b><small>'+esc(T(x.sub))+'</small></span></a>'}).join("")+'</div></div>';
  if(a.status==="live")h+=adFrame();
  var soon=PLATS.filter(function(p){var x=a.platforms&&a.platforms[p.id];return x&&x.s!=="ready"});
@@ -380,6 +398,11 @@ function route(){
 var DOCT=document.title;
 window.addEventListener("hashchange",route);
 if(PT.indexOf(CUR)>-1)TAB=CUR;
+function hay(a){return [a.id,a.name.ar,a.name.en,a.tagline.ar,a.tagline.en,(a.desc&&a.desc.ar)||"",(a.desc&&a.desc.en)||"",(a.chips||[]).join(" "),Object.keys(a.platforms||{}).map(function(k){return {iphone:"ايفون آيفون ios iphone",android:"اندرويد أندرويد android apk",mac:"ماك mac macos",windows:"ويندوز windows pc"}[k]||k}).join(" "),a.kind==="game"?"لعبة العاب ألعاب game games":"تطبيق تطبيقات app apps program pdf"].join(" ").toLowerCase()}
+function norm(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
+function applySearch(){var q=document.getElementById("q");if(!q)return;var v=norm(q.value.trim()),n=0;[].forEach.call(document.querySelectorAll(".card[data-id]"),function(c){var a=appById(c.getAttribute("data-id")),ok=!v||(a&&norm(hay(a)).indexOf(v)>-1);c.style.display=ok?"":"none";if(ok&&a&&a.status!=="placeholder")n++;});var m=document.getElementById("qmsg");if(m)m.textContent=v?(n?"":(L==="ar"?"مفيش نتائج. جرّب كلمة تانية.":"No results. Try another word.")):"";}
+(function(){document.addEventListener("input",function(e){if(e.target&&e.target.id==="q")applySearch()});var o=render;render=function(){o.apply(this,arguments);var q2=document.getElementById("q");if(q2){q2.placeholder=L==="ar"?"ابحث عن لعبة أو تطبيق":"Search games and apps";}applySearch();};})();
+
 render();route();
 
 try{var _aa=document.getElementById('ad-apps');if(_aa){_aa.outerHTML=adFrame();}}catch(e){}
