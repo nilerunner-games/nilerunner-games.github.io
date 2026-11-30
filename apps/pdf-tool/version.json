@@ -6,11 +6,11 @@
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.1/PDF-Toolkit-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.1/PDF-Toolkit-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.1/PDF-Toolkit-Windows-1.0.1.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.2/PDF-Toolkit-Windows-1.0.2.zip",
     "android": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.1"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.2"
 }
