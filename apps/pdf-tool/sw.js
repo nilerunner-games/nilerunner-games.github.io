@@ -1,4 +1,4 @@
-const CACHE = 'pdf-tool-v2';
+const CACHE = 'pdf-tool-v3';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './vendor/pdf-lib.min.js', ' ./manifest.webmanifest', './icon.svg', './update.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
