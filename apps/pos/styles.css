@@ -153,3 +153,5 @@ canvas{width:100%;height:auto;display:block}
   .licTop span#licTopText{font-size:.76rem}
   .tabs b{font-size:.62rem}
 }
+
+svg.ic{width:1em;height:1em;min-width:1em;vertical-align:-0.15em;display:inline-block;flex:0 0 auto}
