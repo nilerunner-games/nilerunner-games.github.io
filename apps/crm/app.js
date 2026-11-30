@@ -1,5 +1,6 @@
 /* رحّال — إدارة عملاء مكتب السفر والتوظيف: كل البيانات على الجهاز، بدون إنترنت */
 (function () {
+  const ICON = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   'use strict';
   const KEY = 'rahhal.db.v1';
   const STATUSES = [
@@ -92,7 +93,7 @@
     if (topBtn) {
       topBtn.classList.toggle('done', ok);
       const t = $('licTopText');
-      if (t) t.textContent = ok ? 'الترخيص مفعّل ✓' : 'أدخل كود الترخيص';
+      if (t) t.textContent = ok ? 'الترخيص مفعّل' : 'أدخل كود الترخيص';
     }
     const bt = $('licBarText');
     if (bt && !ok) {
@@ -661,7 +662,7 @@
       if (!c) return;
       c.notes = $('cNotes').value;
       save();
-      $('saveNotes').textContent = 'اتحفظ ✓';
+      $('saveNotes').textContent = 'اتحفظ';
       setTimeout(() => { $('saveNotes').textContent = 'حفظ'; }, 1500);
     });
     $('cancelBookBtn').addEventListener('click', () => {
