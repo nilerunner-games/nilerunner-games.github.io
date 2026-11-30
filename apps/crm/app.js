@@ -301,7 +301,7 @@
     $('licName').value = DB.license.name || '';
     $('licState').textContent = isLicensed()
       ? 'الترخيص مفعّل لـ ' + (DB.license.name || '—')
-      : 'نسخة مجانية: تقدر تضيف لحد ' + trialLimit + ' عملاء. بعدها فعّل الترخيص (150 جنيه) وتفضل بياناتك زي ما هي.';
+      : 'نسخة مجانية: تقدر تضيف لحد ' + trialLimit + ' عملاء. بعدها فعّل الترخيص من الموقع وتفضل بياناتك زي ما هي.';
   }
 
   /* ---------------------------- طباعة ---------------------------- */
@@ -441,7 +441,7 @@
       save(); closeModal('clientModal'); render();
     } else {
       if (!isLicensed() && DB.clients.length >= trialLimit) {
-        alert('النسخة المجانية لحد ' + trialLimit + ' عملاء. فعّل الترخيص من الإعدادات (150 جنيه).');
+        alert('النسخة المجانية لحد ' + trialLimit + ' عملاء. فعّل الترخيص من الإعدادات — السعر وطريقة الشراء على الموقع.');
         return;
       }
       const c = Object.assign({ id: uid(), created: new Date().toISOString(), payments: [], docs: {}, notes: '' }, data);
