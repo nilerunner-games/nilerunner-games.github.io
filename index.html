@@ -162,6 +162,7 @@ h2.sec,.detail{scroll-margin-top:80px}
 .pg-cover .cover{height:100%;border-radius:0;border:0}
 .pg-cover .cover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 #page .shots img{height:400px}@media(max-width:480px){#page .shots img{height:320px}}
+.adslot .adl{display:block;font-size:11px;opacity:.5;margin-bottom:6px}.adslot iframe{display:block;margin:0 auto;max-width:100%}
 </style>
 </head>
 <body>
@@ -188,7 +189,10 @@ h2.sec,.detail{scroll-margin-top:80px}
 <h2 class="sec rv" id="games"><span data-l="ar">الألعاب</span><span data-l="en">Games</span></h2>
 <p class="secsub rv"><span data-l="ar">ألعاب مجانية. اختار لعبة وحمّلها لمنصتك.</span><span data-l="en">Free games. Pick a game and download it for your platform.</span></p>
 <div class="grid" id="grid-game"></div>
-<div class="adslot" id="ad-hub" hidden></div>
+<div class="adslot" id="ad-hub"><small class="adl">إعلان · Ad</small><script>
+  atOptions = {'key' : '267d9bc6e52cd2eb620fcb90afcc90bb','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/267d9bc6e52cd2eb620fcb90afcc90bb"></script></div>
 <div id="details-game"></div>
 <h3 class="sub2 rv"><span data-l="ar">الألعاب حسب المنصة</span><span data-l="en">Games by platform</span></h3>
 <div class="tabs" id="tabs-game"></div><div id="panel-game"></div>
@@ -248,6 +252,20 @@ var APPS=[
  ],
  more:[]
 },
+{id:"pdf-tool",kind:"program",name:{ar:"أدوات PDF",en:"PDF Toolkit"},
+ tagline:{ar:"دمج وتقسيم وتعديل PDF على جهازك",en:"Merge, split and edit PDFs on your device"},
+ desc:{ar:"أدوات PDF شغالة بالكامل على جهازك: الملفات مش بتتبعت لأي سيرفر. بتشتغل أوفلاين بعد أول فتح، وتقدر تضيفها للشاشة الرئيسية كتطبيق. مجانية بدون حد للاستخدام. مفيش نسخة ماك أو ويندوز للتحميل دلوقتي.",en:"PDF tools that run entirely on your device: files are never uploaded to a server. Works offline after the first open and can be added to your home screen as an app. Free, with no usage limit. There is no Mac or Windows download yet."},
+ platforms:{iphone:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/pdf-tool/",label:{ar:"آيفون (PWA)",en:"iPhone (PWA)"}}]},android:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/pdf-tool/",label:{ar:"أندرويد (PWA)",en:"Android (PWA)"}}]},mac:{s:"soon",note:{ar:"مفيش تحميل دلوقتي، افتحه من المتصفح",en:"No download yet, open it in the browser"}},windows:{s:"soon",note:{ar:"مفيش تحميل دلوقتي، افتحه من المتصفح",en:"No download yet, open it in the browser"}}},
+ version:"1.0.0",released:"2026-11-30",
+ notes:{ar:["1.0.0: أول إصدار. دمج، تقسيم، ترتيب وتدوير، صور إلى PDF، وعلامة مائية."],en:["1.0.0: first release. Merge, split, reorder and rotate, images to PDF, and watermark."]},
+ reqs:{ar:["أي متصفح حديث على الموبايل أو الكمبيوتر","آيفون وأندرويد: تطبيق ويب (PWA) تقدر تضيفه للشاشة الرئيسية","مفيش تحميل لماك أو ويندوز دلوقتي"],en:["Any modern browser on phone or computer","iPhone and Android: a web app (PWA) you can add to the home screen","No Mac or Windows download yet"]},
+ steps:{iphone:{ar:["افتح الرابط في Safari.","اضغط زر المشاركة.","اختار إضافة إلى الشاشة الرئيسية."],en:["Open the link in Safari.","Tap the Share button.","Choose Add to Home Screen."]},android:{ar:["افتح الرابط في Chrome.","اضغط قائمة الثلاث نقط.","اختار تثبيت التطبيق أو إضافة للشاشة الرئيسية."],en:["Open the link in Chrome.","Tap the three-dot menu.","Choose Install app or Add to Home screen."]}},
+ openApp:"https://nilerunner-games.github.io/apps/pdf-tool/",status:"live",icon:null,emoji:"PDF",cover:"shots/pdf-tool-1.png",
+ chips:["iPhone PWA","Android PWA","Web"],shots:["shots/pdf-tool-1.png"],
+ features:{ar:["دمج ملفات PDF","تقسيم بالنطاقات","تدوير الصفحات","حذف صفحات","صور إلى PDF","علامة مائية","كله على الجهاز بدون رفع","بيشتغل أوفلاين"],en:["Merge PDFs","Split by page ranges","Rotate pages","Delete pages","Images to PDF","Watermark","All on-device, no upload","Works offline"]},
+ downloads:[{ic:"Web",primary:true,label:{ar:"افتح التطبيق",en:"Open the app"},sub:{ar:"يشتغل في المتصفح، وتضيفه للشاشة الرئيسية",en:"Runs in the browser; add it to your home screen"},href:"https://nilerunner-games.github.io/apps/pdf-tool/"}],
+ more:[]
+},
 {id:"next-game",kind:"game",name:{ar:"لعبة جديدة",en:"Next game"},
  tagline:{ar:"المزيد جاي قريب",en:"More coming soon"},
  desc:{ar:"كل لعبة جديدة هنعمله هتتضاف هنا تلقائيًا مع صور وزر تحميل.",en:"Every new game we build will be added here with screenshots and a download button."},
@@ -284,7 +302,7 @@ function render(){
   var ico=a.icon?'<img src="'+a.icon+'" alt="'+esc(T(a.name))+'">':'<div class="ico">'+(a.emoji||"")+'</div>';
   var badge=a.status==="live"?'<span class="badge">'+S.live[L]+'</span>':(a.status==="soon"?'<span class="badge soon">'+S.soon[L]+'</span>':'');
   var act="";
-  if(a.status==="live")act='<a class="btn gold" href="#app/'+a.id+'">'+(L==="ar"?"تفاصيل وتحميل":"Details & download")+'</a>'+(a.kind==="game"?'<a class="btn ghost" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن":"Play now")+'</a>':'');
+  if(a.status==="live")act='<a class="btn gold" href="#app/'+a.id+'">'+(L==="ar"?"تفاصيل وتحميل":"Details & download")+'</a>'+(a.kind==="game"?'<a class="btn ghost" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن":"Play now")+'</a>':(a.openApp?'<a class="btn ghost" href="'+a.openApp+'">'+(L==="ar"?"افتح التطبيق":"Open the app")+'</a>':''));
   else if(a.status==="soon")act='<a class="btn ghost" href="#app/'+a.id+'">'+(L==="ar"?"التفاصيل":"Details")+'</a>';
   var cardEl=el('<article class="card rv '+(a.status==="placeholder"?"soon-card":"")+'">'+coverOf(a,badge)+'<div class="body"><div class="ctitle">'+ico+'<div><h3>'+esc(T(a.name))+'</h3><span>'+esc(T(a.tagline))+'</span></div></div><div class="chips">'+a.chips.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div><div class="acts">'+act+'</div></div></article>');if(a.status!=="placeholder")cardEl.onclick=function(ev){if(!ev.target.closest("a"))location.hash="#app/"+a.id};g.appendChild(cardEl);
 
