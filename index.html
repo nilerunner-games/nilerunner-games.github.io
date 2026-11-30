@@ -134,16 +134,19 @@ footer .fb em{font-style:normal;color:var(--gold)}
 .bigmark{width:min(46%,210px);border-radius:26%;box-shadow:0 30px 80px #000a,0 0 60px #ffb23e40;position:relative;z-index:2;animation:fl1 7s ease-in-out infinite}
 .ring{position:absolute;border:1px dashed #ffffff2e;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
 .ring.r1{width:66%;aspect-ratio:1}.ring.r2{width:96%;aspect-ratio:1;border-color:#ffffff18}
-.chip{position:absolute;z-index:3;padding:8px 14px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(8px);font-weight:700;font-size:.85rem;white-space:nowrap;animation:fl2 8s ease-in-out infinite}
-.chip.c1{top:8%;inset-inline-start:10%}.chip.c2{top:20%;inset-inline-end:2%;animation-delay:-2s}.chip.c3{bottom:14%;inset-inline-start:2%;animation-delay:-4s}.chip.c4{bottom:6%;inset-inline-end:14%;animation-delay:-1s}
-.chip.c5{top:50%;inset-inline-start:50%;transform:translate(-50%,0);margin-top:92px;background:#ffb23e22;border-color:#ffb23e66;color:#ffd98a;display:none}
-@media(max-width:480px){.chip{font-size:.72rem;padding:6px 10px}}
+.hchip{position:absolute;z-index:3;padding:8px 14px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(8px);font-weight:700;font-size:.85rem;white-space:nowrap;animation:fl2 8s ease-in-out infinite}
+.hchip.c1{top:8%;inset-inline-start:10%}.hchip.c2{top:20%;inset-inline-end:2%;animation-delay:-2s}.hchip.c3{bottom:14%;inset-inline-start:2%;animation-delay:-4s}.hchip.c4{bottom:6%;inset-inline-end:14%;animation-delay:-1s}
+.hchip.c5{top:50%;inset-inline-start:50%;transform:translate(-50%,0);margin-top:92px;background:#ffb23e22;border-color:#ffb23e66;color:#ffd98a;display:none}
+@media(max-width:480px){.hchip{font-size:.72rem;padding:6px 10px}}
+
+h3.sub2{font-size:1.15rem;margin:40px 0 12px;color:var(--mut);font-weight:800}
+h2.sec,.detail{scroll-margin-top:80px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#top"><img src="brand/freezone-mark.svg" alt="FreeZone" width="36" height="36"><span><em><span data-l="ar">فري زون</span><span data-l="en">FreeZone</span></em></span></a>
-<nav><a class="l" href="#apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></a><a class="l" href="#platforms"><span data-l="ar">المنصات</span><span data-l="en">Platforms</span></a><a class="l" href="#nq">Nile Quest</a><button class="lang" id="lang" aria-label="language">English</button></nav>
+<nav><a class="l" href="#games"><span data-l="ar">الألعاب</span><span data-l="en">Games</span></a><a class="l" href="#programs"><span data-l="ar">البرامج</span><span data-l="en">Programs</span></a><button class="lang" id="lang" aria-label="language">English</button></nav>
 </div></header>
 <main class="wrap" id="top">
 <section class="hero">
@@ -151,23 +154,28 @@ footer .fb em{font-style:normal;color:var(--gold)}
 <span class="eyebrow"><i></i><span data-l="ar">ألعاب وتطبيقات مجانية 100%</span><span data-l="en">100% free games and apps</span></span>
 <h1><span data-l="ar">عالمك المجاني<br><span class="g">من الألعاب والتطبيقات</span></span><span data-l="en">Your free zone<br><span class="g">of games and apps</span></span></h1>
 <p class="lead"><span data-l="ar">تصميم وبرمجة محمد العايدي. حمّل على أندرويد وآيفون وويندوز وماك، من غير حساب ومن غير دفع.</span><span data-l="en">Designed and built by Mohamed Elaidy. Download for Android, iPhone, Windows and Mac. No account, no payment.</span></p>
-<div class="cta"><a class="btn gold" href="play/"><span data-l="ar">شوف التطبيقات</span><span data-l="en">Browse apps</span></a><a class="btn ghost" href="play/">Nile Quest</a><a class="btn ghost" href="#platforms" style="display:none"><span data-l="ar">كل التطبيقات</span><span data-l="en">All apps</span></a></div>
+<div class="cta"><a class="btn gold" href="play/"><span data-l="ar">شوف الألعاب</span><span data-l="en">Browse games</span></a><a class="btn ghost" href="#programs"><span data-l="ar">البرامج</span><span data-l="en">Programs</span></a><a class="btn ghost" href="#platforms" style="display:none"><span data-l="ar">كل التطبيقات</span><span data-l="en">All apps</span></a></div>
 <div class="stats"><div><b>4</b><span data-l="ar">منصات</span><span data-l="en">platforms</span></div><div><b>0</b><span data-l="ar">جنيه</span><span data-l="en">cost</span></div></div>
 </div>
 <div class="stage rv" aria-hidden="true"><div class="glow"></div>
 <div class="orb"><div class="ring r1"></div><div class="ring r2"></div><img class="bigmark" src="brand/freezone-mark.svg" alt="">
-<span class="chip c1">Android</span><span class="chip c2">iPhone</span><span class="chip c3">Windows</span><span class="chip c4">Mac</span>
-<span class="chip c5">+ <span data-l="ar">تطبيقات جديدة</span><span data-l="en">more apps soon</span></span></div></div>
+<span class="hchip c1">Android</span><span class="hchip c2">iPhone</span><span class="hchip c3">Windows</span><span class="hchip c4">Mac</span>
+<span class="hchip c5">+ <span data-l="ar">تطبيقات جديدة</span><span data-l="en">more apps soon</span></span></div></div>
 </section>
 <div class="plats rv" id="pbar"></div>
-<h2 class="sec rv" id="apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></h2>
-<p class="secsub rv"><span data-l="ar">اختار تطبيق وحمّله لمنصتك.</span><span data-l="en">Pick an app and download it for your platform.</span></p>
-<div class="grid" id="grid"></div>
+<h2 class="sec rv" id="games"><span data-l="ar">الألعاب</span><span data-l="en">Games</span></h2>
+<p class="secsub rv"><span data-l="ar">ألعاب مجانية. اختار لعبة وحمّلها لمنصتك.</span><span data-l="en">Free games. Pick a game and download it for your platform.</span></p>
+<div class="grid" id="grid-game"></div>
 <div class="adslot" id="ad-hub" hidden></div>
-<div id="details"></div>
-<h2 class="sec rv" id="platforms"><span data-l="ar">حسب المنصة</span><span data-l="en">By platform</span></h2>
-<p class="secsub rv"><span data-l="ar">كل منصة ليها تطبيقاتها وطريقة تثبيتها، ومكتوب بصراحة اللي لسه مش متاح.</span><span data-l="en">Each platform has its apps and install steps. Anything not available yet is labeled honestly.</span></p>
-<div class="tabs" id="tabs"></div><div id="panel"></div>
+<div id="details-game"></div>
+<h3 class="sub2 rv"><span data-l="ar">الألعاب حسب المنصة</span><span data-l="en">Games by platform</span></h3>
+<div class="tabs" id="tabs-game"></div><div id="panel-game"></div>
+<h2 class="sec rv" id="programs"><span data-l="ar">البرامج</span><span data-l="en">Programs</span></h2>
+<p class="secsub rv"><span data-l="ar">برامج وتطبيقات مفيدة. مكتوب بصراحة اللي متاح واللي لسه.</span><span data-l="en">Useful apps and programs. Anything not available yet is labeled honestly.</span></p>
+<div class="grid" id="grid-program"></div>
+<div id="details-program"></div>
+<h3 class="sub2 rv"><span data-l="ar">البرامج حسب المنصة</span><span data-l="en">Programs by platform</span></h3>
+<div class="tabs" id="tabs-program"></div><div id="panel-program"></div>
 <noscript><p>FreeZone: Nile Quest, free ancient Egypt platformer. <a href="play/">Play</a> | <a href="downloads/NileQuest.apk">Android APK</a> | <a href="downloads/NileQuest-Windows.zip">Windows</a> | <a href="downloads/NileQuest-Mac.zip">Mac</a></p></noscript>
 <footer><div class="fb"><img src="brand/freezone-mark.svg" alt="" width="28" height="28" style="vertical-align:middle;margin-inline-end:8px;border-radius:8px">Free<em>Zone</em></div>
 <div><span data-l="ar">تصميم محمد العايدي</span><span data-l="en">Designed by Mohamed Elaidy</span> &middot; <a href="tel:+201099606525" dir="ltr">01099606525</a></div>
@@ -178,7 +186,7 @@ footer .fb em{font-style:normal;color:var(--gold)}
 var IC={iphone:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',android:'<svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17z"/><path d="M8.5 5 7 3M15.5 5 17 3M9.5 10h.01M14.5 10h.01"/></svg>',mac:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20M9 16v3.5M15 16v3.5"/></svg>',windows:'<svg viewBox="0 0 24 24"><path d="M3.5 5.5 11 4.5v7H3.5zM12.5 4.3 20.5 3v8.5h-8zM3.5 12.5H11v7l-7.5-1zM12.5 12.5h8V21l-8-1.3z"/></svg>'};
 
 var APPS=[
-{id:"nq",name:{ar:"Nile Quest",en:"Nile Quest"},
+{id:"nq",kind:"game",name:{ar:"Nile Quest",en:"Nile Quest"},
  tagline:{ar:"لعبة منصات مصرية قديمة، ٦٠ مرحلة في ٥ عوالم",en:"Ancient Egypt platformer, 60 levels in 5 worlds"},
  desc:{ar:"اجري وانط في مصر القديمة. أغلب المراحل لها لمسة مختلفة: رياح، جليد، ظلام، نار، صخور بتقع، جاذبية خفيفة، قفزة مزدوجة والمزيد. الرسم والموسيقى أصلية، وواجهة عربي وإنجليزي.",en:"Run and jump through ancient Egypt. Almost every level has its own twist: wind, ice, darkness, fire jets, falling rocks, low gravity, double jump and more. Original art and music, Arabic and English UI."},
  platforms:{iphone:{s:"ready",href:"play/",label:{ar:"افتح وأضف للشاشة الرئيسية",en:"Open and add to Home Screen"}},android:{s:"ready",href:"downloads/NileQuest.apk",label:{ar:"تحميل APK",en:"Download APK"}},mac:{s:"ready",href:"downloads/NileQuest-Mac.zip",label:{ar:"تحميل zip (Intel وApple Silicon)",en:"Download zip (Intel + Apple Silicon)"}},windows:{s:"ready",href:"downloads/NileQuest-Windows.zip",label:{ar:"تحميل zip (شغّل Play Nile Quest.bat)",en:"Download zip (run Play Nile Quest.bat)"}}},
@@ -195,23 +203,27 @@ var APPS=[
  ],
  more:[{label:"itch.io",href:"https://nilerunner-games.itch.io/nile-runner"},{label:"Game Jolt",href:"https://gamejolt.com/games/nile-quest/1124122"},{label:{ar:"صفحة اللعبة",en:"Game page"},href:"nile-quest/"}]
 },
-{id:"island",name:{ar:"Island",en:"Island"},
+{id:"island",kind:"program",name:{ar:"Island",en:"Island"},
  tagline:{ar:"جزيرة ديناميكية لشريط الماك وويندوز",en:"A Dynamic Island for Mac and Windows"},
  desc:{ar:"تطبيق بواجهة عربية يحوّل أعلى الشاشة إلى جزيرة ذكية: الموسيقى، المؤقت، مواعيد الصلاة، الطقس، التقويم، سجل النسخ، ملاحظات سريعة وغيرها. نسخة الماك 1.2.0. نسخة ويندوز تجريبية (beta): الموسيقى والتقويم غير متاحين فيها.",en:"An Arabic-UI app that turns the top of your screen into a smart island: music, timer, prayer times, weather, calendar, clipboard history, quick notes and more. Mac version 1.2.0. The Windows version is a beta: music and calendar are not available on Windows."},
- platforms:{iphone:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},android:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},mac:{s:"ready",items:[{href:"https://gofile.io/d/x7SqlXDC",label:{ar:"Apple Silicon (M1/M2/M3)",en:"Apple Silicon (M1/M2/M3)"}},{href:"https://gofile.io/d/9QWk3v4A",label:{ar:"Intel",en:"Intel"}}]},windows:{s:"ready",beta:true,href:"https://gofile.io/d/8Yj7cN1E",label:{ar:"تحميل (تجريبي beta)",en:"Download (beta)"}}},
+ platforms:{iphone:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},android:{s:"soon",note:{ar:"قريباً: تطبيق مرافق (مش نسخة مطابقة)",en:"Soon: a companion app, not a port"}},mac:{s:"ready",items:[{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Mac-AppleSilicon-1.2.zip",label:{ar:"Apple Silicon (M1/M2/M3)",en:"Apple Silicon (M1/M2/M3)"}},{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Mac-Intel-1.2.zip",label:{ar:"Intel",en:"Intel"}}]},windows:{s:"ready",beta:true,href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Windows-1.2.zip",label:{ar:"تحميل (تجريبي beta)",en:"Download (beta)"}}},
  status:"live",icon:null,emoji:"I",cover:"island",
  chips:["Mac Apple Silicon","Mac Intel","Windows beta"],shots:[],
  features:{ar:["الموسيقى الحالية (ماك)","مؤقت وبومودورو","مواعيد الصلاة","الطقس","أقرب موعد (ماك)","سجل النسخ","ملاحظات سريعة","إعدادات لكل جزء"],en:["Now playing (Mac)","Timer and Pomodoro","Prayer times","Weather","Next calendar event (Mac)","Clipboard history","Quick notes","Per-module settings"]},
  downloads:[
-  {ic:"M",label:{ar:"ماك: Apple Silicon (v1.2.0)",en:"Mac: Apple Silicon (v1.2.0)"},sub:{ar:"M1 / M2 / M3. كليك يمين > فتح لو ماك منع",en:"M1 / M2 / M3. Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/x7SqlXDC"},
-  {ic:"Intel",label:{ar:"ماك: Intel (v1.2.0)",en:"Mac: Intel (v1.2.0)"},sub:{ar:"كليك يمين > فتح لو ماك منع",en:"Right-click > Open if macOS blocks it"},href:"https://gofile.io/d/9QWk3v4A"},
-  {ic:"Win",label:{ar:"ويندوز (تجريبي beta)",en:"Windows (beta)"},sub:{ar:"شغّل Island.exe. لو ظهر SmartScreen: مزيد من المعلومات > تشغيل. الموسيقى والتقويم غير متاحين",en:"Run Island.exe. If SmartScreen appears: More info > Run anyway. No music or calendar"},href:"https://gofile.io/d/8Yj7cN1E"}
+  {ic:"M",label:{ar:"ماك: Apple Silicon (v1.2.0)",en:"Mac: Apple Silicon (v1.2.0)"},sub:{ar:"M1 / M2 / M3. كليك يمين > فتح لو ماك منع",en:"M1 / M2 / M3. Right-click > Open if macOS blocks it"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Mac-AppleSilicon-1.2.zip"},
+  {ic:"Intel",label:{ar:"ماك: Intel (v1.2.0)",en:"Mac: Intel (v1.2.0)"},sub:{ar:"كليك يمين > فتح لو ماك منع",en:"Right-click > Open if macOS blocks it"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Mac-Intel-1.2.zip"},
+  {ic:"Win",label:{ar:"ويندوز (تجريبي beta)",en:"Windows (beta)"},sub:{ar:"شغّل Island.exe. لو ظهر SmartScreen: مزيد من المعلومات > تشغيل. الموسيقى والتقويم غير متاحين",en:"Run Island.exe. If SmartScreen appears: More info > Run anyway. No music or calendar"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.2.0/Island-Windows-1.2.zip"}
  ],
  more:[]
 },
-{id:"next",name:{ar:"تطبيق جديد",en:"Next app"},
+{id:"next-game",kind:"game",name:{ar:"لعبة جديدة",en:"Next game"},
  tagline:{ar:"المزيد جاي قريب",en:"More coming soon"},
- desc:{ar:"كل تطبيق جديد هنعمله هيتضاف هنا تلقائيًا مع صور وزر تحميل.",en:"Every new app we build will be added here with screenshots and a download button."},
+ desc:{ar:"كل لعبة جديدة هنعمله هتتضاف هنا تلقائيًا مع صور وزر تحميل.",en:"Every new game we build will be added here with screenshots and a download button."},
+ status:"placeholder",emoji:"+",cover:"more",chips:[],shots:[],downloads:[]},
+{id:"next-program",kind:"program",name:{ar:"برنامج جديد",en:"Next program"},
+ tagline:{ar:"المزيد جاي قريب",en:"More coming soon"},
+ desc:{ar:"كل برنامج جديد هنعمله هيتضاف هنا تلقائيًا مع صور وزر تحميل.",en:"Every new program we build will be added here with screenshots and a download button."},
  status:"placeholder",emoji:"+",cover:"more",chips:[],shots:[],downloads:[]}
 ];
 
@@ -235,12 +247,13 @@ function render(){
  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
  document.getElementById("lang").textContent=L==="ar"?"English":"العربية";
  var S={live:{ar:"متاح",en:"Available"},soon:{ar:"قريباً",en:"Coming soon"}};
- var g=document.getElementById("grid");g.innerHTML="";var dt=document.getElementById("details");dt.innerHTML="";
- APPS.forEach(function(a){
+ ["game","program"].forEach(function(K){
+ var g=document.getElementById("grid-"+K);g.innerHTML="";var dt=document.getElementById("details-"+K);dt.innerHTML="";
+ APPS.filter(function(a){return a.kind===K}).forEach(function(a){
   var ico=a.icon?'<img src="'+a.icon+'" alt="'+esc(T(a.name))+'">':'<div class="ico">'+(a.emoji||"")+'</div>';
   var badge=a.status==="live"?'<span class="badge">'+S.live[L]+'</span>':(a.status==="soon"?'<span class="badge soon">'+S.soon[L]+'</span>':'');
   var act="";
-  if(a.status==="live")act='<a class="btn gold" href="#'+a.id+'">'+(L==="ar"?"تحميل":"Download")+'</a><a class="btn ghost" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن":"Play now")+'</a>';
+  if(a.status==="live")act='<a class="btn gold" href="#'+a.id+'">'+(L==="ar"?"تحميل":"Download")+'</a>'+(a.kind==="game"?'<a class="btn ghost" href="'+a.downloads[0].href+'">'+(L==="ar"?"العب الآن":"Play now")+'</a>':'');
   else if(a.status==="soon")act='<a class="btn ghost" href="#'+a.id+'">'+(L==="ar"?"التفاصيل":"Details")+'</a>';
   g.appendChild(el('<article class="card rv '+(a.status==="placeholder"?"soon-card":"")+'">'+coverOf(a,badge)+'<div class="body"><div class="ctitle">'+ico+'<div><h3>'+esc(T(a.name))+'</h3><span>'+esc(T(a.tagline))+'</span></div></div><div class="chips">'+a.chips.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div><div class="acts">'+act+'</div></div></article>'));
   if(a.status==="placeholder")return;
@@ -252,27 +265,30 @@ function render(){
   if(a.more)d+='<p class="notes">'+(L==="ar"?"متاحة كمان على: ":"Also on: ")+a.more.map(function(m){return '<a href="'+m.href+'">'+esc(T(m.label))+'</a>'}).join(" &middot; ")+'</p>';
   dt.appendChild(el(d+'</section>'));
  });
+ });
  document.getElementById("pbar").innerHTML=PLATS.map(function(p){return '<a href="#platforms" data-p="'+p.id+'">'+p.ic+esc(T(p.name))+'</a>'}).join("");
- [].forEach.call(document.querySelectorAll("#pbar a"),function(a){a.onclick=function(){TAB=a.dataset.p;renderTabs()}});
+ [].forEach.call(document.querySelectorAll("#pbar a"),function(a){a.onclick=function(){TAB=a.dataset.p;renderTabs()};a.setAttribute("href","#games")});
  renderTabs();
  [].forEach.call(document.querySelectorAll(".shots img"),function(i){i.onclick=function(){var lb=document.getElementById("lb");lb.firstElementChild.src=i.src;lb.classList.add("on")}});
  reveal();
 }
-function renderTabs(){
+function renderTabs(){["game","program"].forEach(renderTabsK)}
+var PSTEPS={ar:["البرنامج ده لسه مالوش نسخة موبايل.","هنعمل تطبيق مرافق لما يجهز، وهيتضاف هنا."],en:["This program has no mobile version yet.","A companion app will be added here when it is ready."]};
+function renderTabsK(K){
  var STT={ready:{ar:"متاح",en:"Available"},soon:{ar:"قريباً",en:"Coming soon"},na:{ar:"غير متاح",en:"Not available"}};
- var tb=document.getElementById("tabs");tb.innerHTML="";
+ var tb=document.getElementById("tabs-"+K);tb.innerHTML="";
  PLATS.forEach(function(p){var b=el('<button class="'+(p.id===TAB?"on":"")+'">'+p.ic+esc(T(p.name))+'</button>');b.onclick=function(){TAB=p.id;renderTabs()};tb.appendChild(b)});
  var p=PLATS.filter(function(x){return x.id===TAB})[0];
  var h='<div class="panel"><div class="ph"><h3>'+esc(T(p.name))+'</h3><p>'+esc(T(p.note))+'</p></div>';
  APPS.forEach(function(a){
-  if(!a.platforms)return;var x=a.platforms[p.id];if(!x)return;
+  if(a.kind!==K||!a.platforms)return;var x=a.platforms[p.id];if(!x)return;
   var ico=a.icon?'<img src="'+a.icon+'" alt="">':'<div class="ico">'+(a.emoji||"")+'</div>';
   var btn=x.items?x.items.map(function(i){return '<a class="btn gold" href="'+i.href+'">'+esc(T(i.label))+'</a>'}).join(""):(x.s==="ready"?'<a class="btn gold" href="'+x.href+'">'+esc(T(x.label))+'</a>':'<span class="btn off">'+esc(T(x.note))+'</span>');
   var lab=x.beta?(L==="ar"?"تجريبي":"Beta"):STT[x.s][L];
   h+='<div class="prow">'+ico+'<div class="m"><b>'+esc(T(a.name))+'</b><span>'+esc(T(a.tagline))+'</span></div><span class="st '+x.s+'">'+lab+'</span>'+btn+'</div>';
  });
- h+='<div class="box"><b>'+(L==="ar"?"طريقة التثبيت":"How to install")+'</b><ol class="steps">'+p.steps[L].map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol></div></div>';
- document.getElementById("panel").innerHTML=h;
+ h+='<div class="box"><b>'+(L==="ar"?"طريقة التثبيت":"How to install")+'</b><ol class="steps">'+(K==="program"&&(p.id==="iphone"||p.id==="android")?PSTEPS:p.steps)[L].map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol></div></div>';
+ document.getElementById("panel-"+K).innerHTML=h;
 }
 var io=null;function reveal(){
  var els=document.querySelectorAll(".rv:not(.in)");
