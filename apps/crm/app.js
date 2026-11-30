@@ -742,6 +742,17 @@
   }
 
   async function recheckLicense() {
+    // نسخة سطح المكتب: لو الترخيص اتفعّل من شاشة التفعيل قبل فتح البرنامج، اعرضه هنا كمان
+    try {
+      if (window.rahhalLicense && window.rahhalLicense.status) {
+        const st = await window.rahhalLicense.status();
+        if (st && st.ok) {
+          DB.license = Object.assign({}, DB.license, { name: st.name || '', active: true, trial: false, expires: st.expires || null, token: DB.license && DB.license.token || 'desktop' });
+          save();
+          return;
+        }
+      }
+    } catch (e) {}
     if (!DB.license || !DB.license.token) return;
     const v = await verifyToken(DB.license.token);
     if (!v.ok) { DB.license.active = false; save(); }
