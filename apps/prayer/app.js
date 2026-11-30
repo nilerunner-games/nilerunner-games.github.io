@@ -254,15 +254,17 @@
   }
 
   function prevPrayer(now, next) {
-    const order = PRAYERS.slice();
-    const idx = order.indexOf(next.key);
-    if (idx > 0) {
-      const p = order[idx - 1];
-      if (next.day.list[p]) return next.day.list[p];
+    const today = dayPrayers(now);
+    let best = null;
+    PRAYERS.forEach((k) => {
+      const d = today.list[k];
+      if (d && d <= now && (!best || d > best)) best = d;
+    });
+    if (!best) {
+      const y = dayPrayers(new Date(now.getTime() - 86400000));
+      best = y.list.isha;
     }
-    const y = new Date(now.getTime() - 86400000);
-    const yd = dayPrayers(y);
-    return yd.list.isha;
+    return best;
   }
 
   /* ------------------------------ الرسم ------------------------------ */
