@@ -76,6 +76,31 @@
     return true;
   };
 
+  function openLicCard() {
+    show('settings');
+    const card = $('licCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const inp = $('licCode');
+    if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 260);
+  }
+
+  function updateLicUI() {
+    const ok = isLicensed();
+    const bar = $('licBar');
+    if (bar) bar.hidden = ok;
+    const topBtn = $('licTopBtn');
+    if (topBtn) {
+      topBtn.classList.toggle('done', ok);
+      const t = $('licTopText');
+      if (t) t.textContent = ok ? 'الترخيص مفعّل ✓' : 'أدخل كود الترخيص';
+    }
+    const bt = $('licBarText');
+    if (bt && !ok) {
+      const used = (DB.clients || []).length;
+      bt.textContent = 'نسخة تجريبية — ' + used + ' من ' + trialLimit + ' عملاء، أدخل الكود';
+    }
+  }
+
   /* ---------------------------- الرسم ---------------------------- */
   function show(name) {
     view = name;
@@ -86,6 +111,7 @@
   }
 
   function render() {
+    updateLicUI();
     if (view === 'dash') renderDash();
     if (view === 'clients') renderClients();
     if (view === 'client') renderClient();
@@ -502,6 +528,8 @@
     $('newClientBtn').addEventListener('click', () => openClientForm(null));
     $('closeModal').addEventListener('click', () => closeModal('clientModal'));
     $('closePay').addEventListener('click', () => closeModal('payModal'));
+    $('licTopBtn').addEventListener('click', openLicCard);
+    $('licBarBtn').addEventListener('click', openLicCard);
     $('saveClient').addEventListener('click', saveClientForm);
     $('fStartOn').addEventListener('change', (e) => {
       $('fStart').disabled = !e.target.checked;
@@ -603,7 +631,7 @@
         return;
       }
       DB.license = { name: res.name || name, code: code, active: true, trial: false, expires: res.expires || null };
-      save(); $('licMsg').textContent = res.msg; renderSettings();
+      save(); $('licMsg').textContent = res.msg; renderSettings(); updateLicUI();
     });
 
     $('resetAll').addEventListener('click', () => {
