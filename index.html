@@ -119,7 +119,7 @@ p.secsub{margin:0 0 22px;color:var(--mut)}
 .st.ready{border-color:#5ee49a88;color:var(--ok)}.st.soon{border-color:#a99bff88;color:#cfc6ff}
 .box{background:#00000026;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:16px}.box b{color:var(--gold)}
 .steps{margin:8px 0 0;padding-inline-start:22px}.steps li{margin:5px 0}
-.adslot{display:none;margin:30px auto;text-align:center;max-width:728px}
+.adslot{display:block;margin:30px auto;text-align:center;max-width:728px;min-height:270px}
 footer{margin:70px 0 0;padding:30px 0 44px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.92rem}
 footer .fb{font-weight:800;font-size:1.15rem;color:var(--txt);margin-bottom:6px}
 footer .fb em{font-style:normal;color:var(--gold)}
@@ -406,7 +406,7 @@ var PLATS=[
 {id:"mac",ic:"Mac",name:{ar:"ماك",en:"Mac"},steps:{ar:["نزّل الملف وفك الضغط.","اتبع التعليمات المكتوبة جنب كل تطبيق.","لو ظهر تحذير من مطوّر غير معروف: كليك يمين > فتح."],en:["Download and unzip.","Follow the note next to each app.","If macOS warns about an unknown developer: right-click > Open."]},note:{ar:"التطبيقات مش موقّعة من Apple، فماك بيطلب تأكيد في أول مرة.",en:"Apps are not Apple-signed, so macOS asks you to confirm on first run."}},
 {id:"windows",ic:"Win",name:{ar:"ويندوز",en:"Windows"},steps:{ar:["نزّل ملف zip وفك الضغط.","شغّل الملف المكتوب جنب التطبيق.","لو ظهر SmartScreen: مزيد من المعلومات > تشغيل على أي حال."],en:["Download the zip and unzip it.","Run the file named next to the app.","If SmartScreen appears: More info > Run anyway."]},note:{ar:"التطبيقات مش موقّعة، فويندوز ممكن يعرض تحذير.",en:"Apps are unsigned, so Windows may show a warning."}}
 ];
-function adFrame(){var d='<!doctype html><html><body style="margin:0;background:transparent"><script>atOptions={"key":"267d9bc6e52cd2eb620fcb90afcc90bb","format":"iframe","height":250,"width":300,"params":{}};<\/script><script src="https://bellnewyork.org/22/267d9bc6e52cd2eb620fcb90afcc90bb"><\/script></body></html>';return '<div class="adslot"><small class="adl">'+"إعلان · Ad"+'</small><iframe title="ad" width="300" height="250" scrolling="no" frameborder="0" style="border:0;max-width:100%" loading="lazy" srcdoc="'+d.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></iframe></div>';}
+function adFrame(){var d='<!doctype html><html><body style="margin:0;background:transparent"><script>atOptions={"key":"267d9bc6e52cd2eb620fcb90afcc90bb","format":"iframe","height":250,"width":300,"params":{}};<\/script><script src="https://bellnewyork.org/22/267d9bc6e52cd2eb620fcb90afcc90bb"><\/script></body></html>';return '<div class="adslot"><small class="adl">'+"إعلان · Ad"+'</small><iframe title="ad" width="300" height="250" scrolling="no" frameborder="0" style="border:0;max-width:100%" srcdoc="'+d.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></iframe></div>';}
 
 var L=localStorage.getItem("hubLang")||"ar",CUR=(location.hash||"").replace("#","");
 function T(o){return typeof o==="string"?o:(o[L]||o.en)}
