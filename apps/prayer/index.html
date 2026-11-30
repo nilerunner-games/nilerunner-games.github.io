@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مواقيت — مواقيت الصلاة والقبلة بالعربي</title>
+<meta name="description" content="مواقيت الصلاة بالقاهرة ومصر والعالم بالطريقة المصرية الرسمية، مع قبلة ببوصلة الجهاز، وتاريخ هجري، وجدول شهري، وتنبيه لكل صلاة — مجاناً، بدون إعلانات، وبدون حساب، وتشتغل أوفلاين.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="upd" id="updBar" hidden>
+  <span id="updTxt">فيه نسخة جديدة من التطبيق.</span>
+  <button id="updBtn" type="button">تحديث</button>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="42" height="42">
+    <div>
+      <h1 data-i18n="appName">مواقيت</h1>
+      <p data-i18n="tagline">مواقيت الصلاة والقبلة</p>
+    </div>
+  </div>
+  <div class="topActions">
+    <button id="locBtn" class="ghost sm" type="button" data-i18n="locate">📍 حدد موقعي</button>
+    <button id="langBtn" class="ghost sm" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- المواقيت -->
+  <section class="view active" id="view-times">
+    <div class="card hero">
+      <div class="heroText">
+        <div class="lbl" data-i18n="nextPrayer">الصلاة القادمة</div>
+        <div class="nextName" id="nextName">—</div>
+        <div class="countdown" id="countdown">--:--:--</div>
+        <div class="nextAt"><span id="nextAt"></span></div>
+      </div>
+      <div class="ringWrap">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="ringBg"></circle>
+          <circle cx="60" cy="60" r="52" class="ringFg" id="ringFg"></circle>
+        </svg>
+        <div class="ringInner">
+          <span id="ringPct">0%</span>
+          <small data-i18n="remaining">متبقي</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card place">
+      <div class="placeLine">
+        <span class="pin">◉</span>
+        <span id="placeName">القاهرة</span>
+        <button id="changeCity" class="linkBtn" type="button" data-i18n="change">تغيير</button>
+      </div>
+      <div class="dates"><span id="hijri">—</span><span class="dot">·</span><span id="greg">—</span></div>
+    </div>
+
+    <ul class="times card" id="timesList"></ul>
+
+    <div class="card night">
+      <div class="nightRow"><span data-i18n="midnight">منتصف الليل</span><b id="midnight">--:--</b></div>
+      <div class="nightRow"><span data-i18n="lastThird">الثلث الأخير من الليل</span><b id="lastThird">--:--</b></div>
+      <p class="hint" data-i18n="nightHint">الثلث الأخير بيبدأ من منتصف الليل لصلاة الفجر — وقت الدعاء المستجاب.</p>
+    </div>
+
+    <div class="card tools">
+      <button class="ghost" id="notifyBtn" type="button" data-i18n="enableReminders">🔔 شغّل تنبيه الأذان</button>
+      <span class="mini" id="notifyState"></span>
+    </div>
+  </section>
+
+  <!-- القبلة -->
+  <section class="view" id="view-qibla">
+    <div class="card qiblaCard">
+      <div class="compassWrap">
+        <div class="compass" id="compass">
+          <div class="dial" id="dial">
+            <div class="mark n">N</div><div class="mark e">E</div>
+            <div class="mark s">S</div><div class="mark w">W</div>
+            <div class="ticks" id="ticks"></div>
+            <div class="needle" id="needle"><span class="arrow"></span></div>
+            <div class="kaaba">🕋</div>
+          </div>
+          <div class="degRead"><b id="qiblaDeg">—</b><small data-i18n="fromNorth">درجة من الشمال</small></div>
+        </div>
+      </div>
+      <div class="qiblaInfo">
+        <div class="qi"><span data-i18n="distance">المسافة للكعبة</span><b id="qiblaDist">—</b></div>
+        <div class="qi"><span data-i18n="heading">اتجاه الجهاز</span><b id="heading">—</b></div>
+        <p class="hint" id="qiblaHint" data-i18n="qiblaHint">لف الموبايل لحد ما السهم يبقى أخضر — كده أنت متجه للقبلة.</p>
+        <button class="primary" id="compassBtn" type="button" data-i18n="startCompass">شغّل البوصلة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="qiblaHow">إزاي تستخدم البوصلة</h2>
+      <ol class="steps">
+        <li data-i18n="qstep1">سيب الموبايل أفقي وحاول تبعّد عن الحديد والأجهزة الكهربائية.</li>
+        <li data-i18n="qstep2">حرّك الموبايل على شكل رقم 8 مرة أو مرتين لمعايرة البوصلة.</li>
+        <li data-i18n="qstep3">لو البوصلة مش متاحة على جهازك، الزاوية المكتوبة فوق محسوبة من إحداثياتك وممكن تستخدمها ببوصلة عادية.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- الشهر -->
+  <section class="view" id="view-month">
+    <div class="card">
+      <div class="monthHead">
+        <button class="ghost sm" id="prevMonth" type="button">‹</button>
+        <b id="monthTitle">—</b>
+        <button class="ghost sm" id="nextMonth" type="button">›</button>
+      </div>
+      <div class="tableWrap">
+        <table class="month" id="monthTable">
+          <thead>
+            <tr>
+              <th data-i18n="day">اليوم</th>
+              <th data-i18n="fajr">الفجر</th>
+              <th data-i18n="sunrise">الشروق</th>
+              <th data-i18n="dhuhr">الظهر</th>
+              <th data-i18n="asr">العصر</th>
+              <th data-i18n="maghrib">المغرب</th>
+              <th data-i18n="isha">العشاء</th>
+            </tr>
+          </thead>
+          <tbody id="monthBody"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button class="ghost" id="printBtn" type="button" data-i18n="print">🖨️ اطبع الجدول</button>
+        <span class="mini" id="monthNote"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2 data-i18n="location">الموقع</h2>
+      <div class="grid">
+        <div class="wide">
+          <label for="citySel" data-i18n="city">المدينة</label>
+          <select id="citySel"></select>
+        </div>
+        <div><label for="latIn" data-i18n="lat">خط العرض</label><input id="latIn" type="number" step="0.0001"></div>
+        <div><label for="lonIn" data-i18n="lon">خط الطول</label><input id="lonIn" type="number" step="0.0001"></div>
+        <div class="wide"><button class="ghost" id="geoBtn" type="button" data-i18n="useGeo">استخدم موقعي الحالي (GPS)</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="calc">طريقة الحساب</h2>
+      <div class="grid">
+        <div class="wide">
+          <label for="methodSel" data-i18n="method">الطريقة</label>
+          <select id="methodSel"></select>
+        </div>
+        <div>
+          <label for="asrSel" data-i18n="asrMadhab">مذهب العصر</label>
+          <select id="asrSel">
+            <option value="1" data-i18n="shafi">الجمهور (شافعي/مالكي/حنبلي)</option>
+            <option value="2" data-i18n="hanafi">حنفي</option>
+          </select>
+        </div>
+        <div>
+          <label for="dhuhrMin" data-i18n="dhuhrAdd">زيادة الظهر (دقايق)</label>
+          <input id="dhuhrMin" type="number" min="0" max="10" step="1">
+        </div>
+        <div>
+          <label for="hijriAdj" data-i18n="hijriAdj">تعديل التاريخ الهجري (أيام)</label>
+          <input id="hijriAdj" type="number" min="-3" max="3" step="1">
+        </div>
+        <div>
+          <label for="clockFmt" data-i18n="clockFmt">نظام الوقت</label>
+          <select id="clockFmt">
+            <option value="12" data-i18n="h12">12 ساعة</option>
+            <option value="24" data-i18n="h24">24 ساعة</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" data-i18n="methodHint">الطريقة المصرية (الهيئة المصرية العامة للمساحة): الفجر 19.5° والعشاء 17.5°.</p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="tune">تعديل كل صلاة بالدقايق</h2>
+      <p class="hint" data-i18n="tuneHint">لو تقويم مسجدك بيختلف دقيقة أو دقيقتين، ظبّط هنا عشان المواقيت تطابق اللي بتسمعه.</p>
+      <div class="grid tune" id="offsetGrid"></div>
+      <button class="ghost" id="resetOffsets" type="button" data-i18n="resetOffsets">رجّع التعديلات للصفر</button>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="reminders">التنبيهات</h2>
+      <div class="toggles">
+        <label class="sw"><input type="checkbox" id="remOn"><span data-i18n="remOn">تنبيه عند دخول الوقت</span></label>
+        <label class="sw"><input type="checkbox" id="preOn"><span data-i18n="preOn">تنبيه قبل الصلاة</span></label>
+        <label class="sw"><input type="checkbox" id="soundOn"><span data-i18n="soundOn">صوت أذان قصير</span></label>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="preMin" data-i18n="preMin">قبل الصلاة بـ (دقايق)</label>
+          <input id="preMin" type="number" min="0" max="60" step="5">
+        </div>
+      </div>
+      <p class="hint" data-i18n="remHint">التنبيه بيشتغل والتطبيق مفتوح أو مثبّت على الشاشة. لو قفلته، المتصفح مش بيسمح بتنبيهات.</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="ghost" id="resetAll" type="button" data-i18n="resetAll">رجّع كل الإعدادات</button>
+        <button class="ghost" id="copyCfg" type="button" data-i18n="copyCfg">انسخ الإعدادات</button>
+      </div>
+      <p class="mini" id="cfgMsg"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab active" data-view="times" type="button"><span>🕌</span><b data-i18n="tabTimes">المواقيت</b></button>
+  <button class="tab" data-view="qibla" type="button"><span>🧭</span><b data-i18n="tabQibla">القبلة</b></button>
+  <button class="tab" data-view="month" type="button"><span>📅</span><b data-i18n="tabMonth">الشهر</b></button>
+  <button class="tab" data-view="settings" type="button"><span>⚙️</span><b data-i18n="tabSettings">الإعدادات</b></button>
+</nav>
+
+<div class="dlrow">
+  <span class="dllabel" data-i18n="dlLabel">نزّل البرنامج على جهازك:</span>
+  <a class="dl" id="dlMacIntel" href="#">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="#">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="#">ويندوز</a>
+</div>
+
+<footer class="foot">
+  <span data-i18n="footNote">مجاني بالكامل · بدون إعلانات · بدون حساب · بياناتك على جهازك · <b id="verTag">الإصدار 1.0.0</b></span>
+  <span class="credit">Designed by Mohamed Elaidy · 01099606525</span>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
