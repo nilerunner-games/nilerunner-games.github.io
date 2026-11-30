@@ -89,9 +89,6 @@ function drawSheet() {
   ctx.font = 'bold 46px "SF Arabic", Tahoma, Arial';
   ctx.textAlign = 'right';
   ctx.fillText(state.exempt ? 'فاتورة' : 'فاتورة ضريبية', W - M, 110);
-  ctx.fillStyle = '#6b7280';
-  ctx.font = '16px "SF Arabic", Tahoma, Arial';
-  ctx.fillText('كل المبالغ بالجنيه المصري (EGP)', W - M, 136);
 
   // بيانات البائع (يمين)
   ctx.font = 'bold 24px "SF Arabic", Tahoma, Arial';
@@ -112,6 +109,11 @@ function drawSheet() {
   ctx.fillText('رقم الفاتورة: ' + (state.meta.num || '—'), lx, ly); ly += 30;
   ctx.fillText('التاريخ: ' + fmtDate(state.meta.date), lx, ly); ly += 30;
   if (state.meta.due) { ctx.fillText('الاستحقاق: ' + fmtDate(state.meta.due), lx, ly); ly += 30; }
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '15px "SF Arabic", Tahoma, Arial';
+  ctx.fillText('كل المبالغ بالجنيه المصري (EGP)', lx, ly); ly += 26;
+  ctx.fillStyle = '#0b1220';
+  ctx.font = 'bold 20px "SF Arabic", Tahoma, Arial';
 
   // بيانات العميل
   let by = Math.max(y, ly) + 40;
@@ -130,7 +132,7 @@ function drawSheet() {
   // جدول البنود
   let ty = by + 140;
   const cols = [
-    { key: 'desc', title: 'البيان', x: W - M, align: 'right', w: 520 },
+    { key: 'desc', title: 'البيان', x: W - M - 26, align: 'right', w: 520 },
     { key: 'qty', title: 'الكمية', x: W - M - 560, align: 'center' },
     { key: 'price', title: 'سعر الوحدة', x: W - M - 720, align: 'center' },
     { key: 'total', title: 'الإجمالي', x: M, align: 'left' }
