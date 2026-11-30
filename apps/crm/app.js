@@ -424,7 +424,8 @@
   }
 
   async function verifyLicense(code) {
-    const parts = String(code || '').trim().split('.');
+    const clean = String(code || '').replace(/[\s"'`]+/g, '');
+    const parts = clean.split('.');
     if (parts.length !== 2 || !parts[0] || !parts[1]) return { ok: false, reason: 'format', msg: 'صيغة الكود غير صحيحة — انسخه زي ما هو.' };
     try {
       if (!(window.crypto && crypto.subtle)) return { ok: false, reason: 'nocrypto', msg: 'المتصفح ده مش بيدعم التحقق — استخدم نسخة البرنامج.' };
@@ -528,6 +529,22 @@
     $('newClientBtn').addEventListener('click', () => openClientForm(null));
     $('closeModal').addEventListener('click', () => closeModal('clientModal'));
     $('closePay').addEventListener('click', () => closeModal('payModal'));
+    function cleanLicInput(el) {
+      if (!el) return;
+      const v = String(el.value || '').replace(/[\s"'`]+/g, '');
+      if (v !== el.value) el.value = v;
+    }
+    ['licCode'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.removeAttribute('maxlength');
+      el.setAttribute('autocomplete', 'off');
+      el.setAttribute('spellcheck', 'false');
+      el.setAttribute('dir', 'ltr');
+      el.addEventListener('input', () => cleanLicInput(el));
+      el.addEventListener('paste', () => setTimeout(() => cleanLicInput(el), 0));
+      el.addEventListener('blur', () => cleanLicInput(el));
+    });
     $('licTopBtn').addEventListener('click', openLicCard);
     $('licBarBtn').addEventListener('click', openLicCard);
     $('saveClient').addEventListener('click', saveClientForm);
@@ -622,6 +639,7 @@
     });
 
     $('licBtn').addEventListener('click', async () => {
+      cleanLicInput($('licCode'));
       const code = $('licCode').value.trim();
       const name = $('licName').value.trim();
       const res = await verifyLicense(code);
