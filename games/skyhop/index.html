@@ -55,7 +55,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <div class="set"><span id="l_dif"></span><div class="seg" id="dif"><b data-v="0"></b><b data-v="1"></b><b data-v="2"></b></div></div>
 <div class="set"><span id="l_vib"></span><div class="seg" id="vib"><b data-v="1"></b><b data-v="0"></b></div></div>
 <div class="set"><span id="l_lang"></span><div class="seg" id="lang"><b data-v="ar">العربية</b><b data-v="en">English</b></div></div>
-<button class="btn" id="sback" style="align-self:center"></button></div></div>
+<div class="set"><span id="vstat" style="font-size:.9em;opacity:.9"></span></div><button class="btn" id="chk" style="align-self:center"></button><button class="btn" id="sback" style="align-self:center"></button></div></div>
 </div>
 <script>
 (()=>{
@@ -72,7 +72,7 @@ $('tag').textContent=t.tag;$('how').innerHTML=t.how+'<br><small>'+t.kb+'</small>
 $('lg').textContent=S.lang=='ar'?'EN':'عربي';$('ptxt').textContent=t.paused;$('resume').textContent=t.resume;$('quit').textContent=t.quit;$('re').textContent=t.again;$('mn').textContent=t.menu;
 $('sh').textContent=t.set;$('l_sfx').textContent=t.sfx;$('l_mus').textContent=t.mus;$('l_ctl').textContent=t.ctl;$('l_sen').textContent=t.sen;$('l_dif').textContent=t.dif;$('l_vib').textContent=t.vib;$('l_lang').textContent=t.lang;$('sback').textContent=t.back;
 document.querySelectorAll('#ctl b').forEach((b,i)=>b.textContent=t['ctl'+i]);document.querySelectorAll('#dif b').forEach((b,i)=>b.textContent=t['dif'+i]);
-document.querySelectorAll('#vib b').forEach(b=>b.textContent=b.dataset.v=='1'?t.on:t.off);$('ver').textContent='v'+VERSION;$('updt').textContent=t.upd;$('updb').textContent=t.updb;
+document.querySelectorAll('#vib b').forEach(b=>b.textContent=b.dataset.v=='1'?t.on:t.off);paintU&&paintU();$('updt').textContent=t.upd;$('updb').textContent=t.updb;
 $('sfx').value=S.sfx;$('mus').value=S.mus;$('sen').value=S.sen;
 const mark=(id,v)=>document.querySelectorAll('#'+id+' b').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));mark('ctl',S.ctl);mark('dif',S.dif);mark('vib',S.vib);mark('lang',S.lang);
 $('padl').style.display=S.ctl==0&&touch?'flex':'none';$('padr').style.display=touch?'flex':'none';save()}
@@ -222,7 +222,14 @@ $('sfx').oninput=e=>{S.sfx=+e.target.value;updVol();save();ac();play('land')};$(
 function seg(id,key){document.querySelectorAll('#'+id+' b').forEach(b=>b.onclick=()=>{const v=b.dataset.v;S[key]=isNaN(v)?v:+v;applyL();ac();play('click')})}seg('ctl','ctl');seg('dif','dif');seg('vib','vib');seg('lang','lang');
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode=='play')pause()});
 // ===== update feature =====
+let UST='idle',UV=null;
+function ar(){return S.lang=='ar'}
+function ustat(){const v='v'+VERSION+' - ';return v+(UST=='ok'?(ar()?'أنت على آخر إصدار':'you are on the latest version'):UST=='new'?(ar()?'نسخة جديدة متاحة: v':'new version available: v')+UV:UST=='err'?(ar()?'تعذّر التحقق (أوفلاين؟)':'could not check (offline?)'):UST=='checking'?(ar()?'جاري التحقق...':'checking...'):(ar()?'لم يتم التحقق بعد':'not checked yet'))}
+function paintU(){const e=$('vstat');if(e)e.textContent=ustat();const c=$('chk');if(c)c.textContent='\u2B07 '+(UST=='new'?(ar()?'حدّث الآن':'Update now'):(ar()?'تحقق من التحديثات':'Check for updates'));const v=$('ver');if(v){v.textContent='v'+VERSION+' · '+(UST=='new'?(ar()?'نسخة جديدة - اضغط':'new - tap'):(ar()?'تحقق من التحديثات':'check for updates'));v.style.cursor='pointer';v.style.textDecoration='underline'}}
+function doUpdNow(){(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}if(location.protocol.indexOf('http')==0)location.reload();else window.open('https://nilerunner-games.github.io/games/skyhop/','_blank')})()}
+function checkNow(){if(UST=='new'){doUpdNow();return}UST='checking';paintU();fetch('https://nilerunner-games.github.io/games/skyhop/version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{UV=j.version;UST=(j.version&&j.version!==VERSION)?'new':'ok';if(UST=='new')$('upd').style.display='flex';paintU()}).catch(()=>{UST='err';paintU()})}
 function checkUpd(){fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.version&&j.version!==VERSION)$('upd').style.display='flex'}).catch(()=>{})}
+$('chk').onclick=checkNow;$('ver').onclick=checkNow;paintU();setTimeout(checkNow,2500);
 $('updb').onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 checkUpd();setInterval(checkUpd,600000);
