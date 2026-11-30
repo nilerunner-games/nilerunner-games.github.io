@@ -1,17 +1,17 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-11-30",
-  "notes_ar": "أول إصدار: إدارة عملاء مكتب السفر والتوظيف — بيانات كل عميل وجوازه ورحلته، الإجمالي والمقدم والباقي، الدفعات بتواريخها، تشيك ليست المستندات، حالة الملف، تنبيهات الدفعات، تقارير وإيصالات، ونسخة احتياطية — كل ده على جهازك بدون إنترنت.",
+  "notes_ar": "تحديث 1.0.1: تعديل تواريخ السفر والرجوع في أي وقت مع تسجيل كل تغيير في ملاحظات العميل، وإلغاء الحجز بسبب وإعادة تنشيطه، والترخيص بقى بصلاحية تاريخ انتهاء وروابط الشراء على صفحة الشراء.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.0/Rahhal-Mac-Intel-1.0.0.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.0/Rahhal-Mac-AppleSilicon-1.0.0.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.0/Rahhal-Windows-1.0.0.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Mac-Intel-1.0.1.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Mac-AppleSilicon-1.0.1.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Windows-1.0.1.zip",
     "android": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.0",
-  "buy": "https://nilerunner-games.github.io/#app/crm"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.1",
+  "buy": "https://nilerunner-games.github.io/buy/"
 }
