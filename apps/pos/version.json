@@ -2,7 +2,7 @@
   "app": "كاشير",
   "slug": "pos",
   "product_id": "pos-cashier",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "released": "2026-11-30",
   "notes_ar": "تحديث 1.0.5: أيقونات SVG بدل الإيموجي في كل الأزرار والتبويبات، تفعيل بالكود القصير، والترخيص بيتورّث من شاشة التفعيل.",
   "page": "https://nilerunner-games.github.io/apps/pos/",
@@ -10,13 +10,13 @@
   "buy": "https://nilerunner-games.github.io/buy/?p=pos",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.5/Kashed-Mac-Intel-1.0.5.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.5/Kashed-Mac-AppleSilicon-1.0.5.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.5/Kashed-Windows-1.0.5.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.5/Kashed-Android-1.0.5.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Mac-Intel-1.0.6.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Mac-AppleSilicon-1.0.6.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Windows-1.0.6.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Android-1.0.6.apk",
     "ios": "https://nilerunner-games.github.io/apps/pos/",
     "web": "https://nilerunner-games.github.io/apps/pos/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.5"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.6"
 }
