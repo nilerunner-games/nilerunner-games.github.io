@@ -252,7 +252,7 @@
     const months = [];
     for (let i = 5; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      months.push({ key: d.toISOString().slice(0, 7), label: new Intl.DateTimeFormat('ar-EG', { month: 'short' }).format(d), sum: 0 });
+      months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: new Intl.DateTimeFormat('ar-EG', { month: 'short' }).format(d), sum: 0 });
     }
     DB.clients.forEach((c) => {
       (c.payments || []).forEach((p) => {
