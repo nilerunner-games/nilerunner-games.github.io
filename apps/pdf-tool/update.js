@@ -2,7 +2,7 @@
    The service worker caches the app; when a new worker installs we show an
    Arabic "تحديث" banner and reload into the new version when tapped. */
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 
 (function () {
   const bar = document.getElementById('updBar');
