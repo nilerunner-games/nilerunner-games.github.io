@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مولّد أكواد QR — مجاني وأوفلاين</title>
+<meta name="description" content="اعمل كود QR مجاناً على جهازك: نص أو رابط، شبكة واي فاي، أو بطاقة اتصال. نزّله PNG أو SVG بجودة عالية، بدون علامة مائية وبدون رفع أي بيانات.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="upd" id="updBar" hidden>
+  <span id="updTxt">فيه نسخة جديدة من التطبيق.</span>
+  <button id="updBtn" type="button">تحديث</button>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="40" height="40">
+    <div>
+      <h1>مولّد أكواد QR</h1>
+      <p>كود QR في ثانية، من غير علامة مائية</p>
+    </div>
+  </div>
+  <a class="ghost" href="https://nilerunner-games.github.io/" target="_blank" rel="noopener">كل التطبيقات</a>
+</header>
+
+<main>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-t="text" type="button">نص أو رابط</button>
+    <button class="tab" data-t="wifi" type="button">واي فاي</button>
+    <button class="tab" data-t="card" type="button">بطاقة اتصال</button>
+  </nav>
+
+  <section class="panel" id="pane-text">
+    <label for="txt">النص أو الرابط</label>
+    <textarea id="txt" rows="4" placeholder="اكتب أي حاجة… أو الصق رابط https://">https://nilerunner-games.github.io/</textarea>
+  </section>
+
+  <section class="panel" id="pane-wifi" hidden>
+    <div class="grid">
+      <div><label for="ssid">اسم الشبكة (SSID)</label><input id="ssid" type="text" placeholder="MyWiFi"></div>
+      <div><label for="pass">كلمة السر</label><input id="pass" type="text" placeholder="••••••••"></div>
+      <div><label for="enc">نوع الحماية</label>
+        <select id="enc"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">مفتوحة</option></select>
+      </div>
+      <div><label for="hidden">شبكة مخفية؟</label>
+        <select id="hidden"><option value="false">لأ</option><option value="true">أيوه</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pane-card" hidden>
+    <div class="grid">
+      <div><label for="cname">الاسم</label><input id="cname" type="text" placeholder="محمد العايدي"></div>
+      <div><label for="cphone">التليفون</label><input id="cphone" type="tel" placeholder="+201099606525"></div>
+      <div><label for="cemail">الإيميل</label><input id="cemail" type="email" placeholder="name@example.com"></div>
+      <div><label for="corg">الشركة</label><input id="corg" type="text" placeholder="اختياري"></div>
+    </div>
+  </section>
+
+  <section class="opts">
+    <div class="field">
+      <label for="ecc">مستوى التصحيح</label>
+      <select id="ecc">
+        <option value="L">L — أقل حجم</option>
+        <option value="M" selected>M — متوازن</option>
+        <option value="Q">Q — قوي</option>
+        <option value="H">H — أقوى (لو الكود مطبوع صغير)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="size">الحجم (بكسل)</label>
+      <select id="size">
+        <option value="256">256</option>
+        <option value="512" selected>512</option>
+        <option value="1024">1024</option>
+        <option value="2048">2048</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fg">لون الكود</label>
+      <input id="fg" type="color" value="#0b1220">
+    </div>
+    <div class="field">
+      <label for="bg">لون الخلفية</label>
+      <input id="bg" type="color" value="#ffffff">
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="pngBtn" type="button">نزّل PNG</button>
+    <button class="ghost" id="svgBtn" type="button">نزّل SVG</button>
+    <button class="ghost" id="copyBtn" type="button">انسخ الصورة</button>
+    <span class="total" id="hint"></span>
+  </div>
+
+  <section class="preview">
+    <div class="canvasWrap"><canvas id="cv" width="512" height="512"></canvas></div>
+    <p class="small" id="warn" hidden>الكود فيه بيانات كتير — جرّب مستوى تصحيح أقل أو قسّم المحتوى.</p>
+  </section>
+</main>
+
+<div class="dlrow">
+  <span class="dllabel">نزّل البرنامج على جهازك:</span>
+  <a class="dl" id="dlMacIntel" href="#">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="#">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="#">ويندوز</a>
+</div>
+
+<footer class="foot">
+  <span>مجاني بالكامل · بيشتغل أوفلاين · <b id="verTag">الإصدار 1.0.0</b></span>
+  <span class="credit">Designed by Mohamed Elaidy · 01099606525</span>
+</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
