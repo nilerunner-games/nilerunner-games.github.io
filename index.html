@@ -119,7 +119,7 @@ p.secsub{margin:0 0 22px;color:var(--mut)}
 .st.ready{border-color:#5ee49a88;color:var(--ok)}.st.soon{border-color:#a99bff88;color:#cfc6ff}
 .box{background:#00000026;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:16px}.box b{color:var(--gold)}
 .steps{margin:8px 0 0;padding-inline-start:22px}.steps li{margin:5px 0}
-.adslot{margin:30px auto;text-align:center;max-width:728px}
+.adslot{display:none;margin:30px auto;text-align:center;max-width:728px}
 footer{margin:70px 0 0;padding:30px 0 44px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.92rem}
 footer .fb{font-weight:800;font-size:1.15rem;color:var(--txt);margin-bottom:6px}
 footer .fb em{font-style:normal;color:var(--gold)}
@@ -162,7 +162,7 @@ h2.sec,.detail{scroll-margin-top:80px}
 .pg-cover .cover{height:100%;border-radius:0;border:0}
 .pg-cover .cover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 #page .shots img{height:400px}@media(max-width:480px){#page .shots img{height:320px}}
-.adslot .adl{display:block;font-size:11px;opacity:.5;margin-bottom:6px}.adslot iframe{display:block;margin:0 auto;max-width:100%}
+.adslot.on{display:block}.adslot .adl{display:block;font-size:11px;opacity:.5;margin-bottom:6px}.adslot iframe{display:block;margin:0 auto;max-width:100%}
 
 .srch{margin:34px 0 -30px}.srch input{width:100%;max-width:520px;display:block;margin:0 auto;padding:14px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:600 16px inherit;outline:0}.srch input:focus{border-color:#ffb11f}#qmsg{text-align:center;opacity:.8;margin-top:10px;font-size:14px}
 </style>
@@ -282,6 +282,20 @@ var APPS=[
  chips:["iPhone PWA","Android PWA","Mac","Windows","Web"],shots:["shots/img-compress-1.png"],
  features:{ar:["ضغط بالجودة أو بالحجم المطلوب","JPG وPNG وWebP","تصغير الأبعاد","تنزيل الكل ZIP","كله على جهازك بدون رفع"],en:["Compress by quality or target size","JPG, PNG and WebP","Resize dimensions","Download all as ZIP","All on-device, no upload"]},
  downloads:[{ic:"Web",primary:true,label:{ar:"افتح التطبيق",en:"Open the app"},sub:{ar:"يشتغل في المتصفح، وتضيفه للشاشة الرئيسية",en:"Runs in the browser; add it to your home screen"},href:"https://nilerunner-games.github.io/apps/img-compress/"},{ic:"Mac",label:{ar:"ماك Apple Silicon",en:"Mac Apple Silicon"},sub:{ar:"ملف zip حوالي 100 ميجا",en:"zip, about 100 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-AppleSilicon-1.0.0.zip"},{ic:"Mac",label:{ar:"ماك Intel",en:"Mac Intel"},sub:{ar:"ملف zip حوالي 105 ميجا",en:"zip, about 105 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Mac-Intel-1.0.0.zip"},{ic:"Win",label:{ar:"ويندوز",en:"Windows"},sub:{ar:"ملف zip حوالي 115 ميجا",en:"zip, about 115 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.0/Image-Compressor-Windows-1.0.0.zip"}],
+ more:[]
+},
+{id:"qr-maker",kind:"program",name:{ar:"مولّد أكواد QR",en:"QR Maker"},
+ tagline:{ar:"اعمل كود QR من غير علامة مائية وبدون إنترنت",en:"Make QR codes with no watermark, even offline"},
+ desc:{ar:"اعمل كود QR لنص أو رابط أو شبكة واي فاي أو بطاقة اتصال، بعربي سليم. نزّله PNG أو SVG بجودة عالية، وكل حاجة بتتم على جهازك.",en:"Make QR codes for text, links, Wi-Fi or contact cards, with proper Arabic. Download PNG or SVG in high quality. Everything runs on your device."},
+ platforms:{iphone:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/qr-maker/",label:{ar:"آيفون (PWA)",en:"iPhone (PWA)"}}]},android:{s:"ready",items:[{href:"https://nilerunner-games.github.io/apps/qr-maker/",label:{ar:"أندرويد (PWA)",en:"Android (PWA)"}}]},mac:{s:"ready",items:[{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-AppleSilicon-1.0.0.zip",label:{ar:"ماك Apple Silicon (حوالي 100 ميجا)",en:"Mac Apple Silicon (about 100 MB)"}},{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-Intel-1.0.0.zip",label:{ar:"ماك Intel (حوالي 105 ميجا)",en:"Mac Intel (about 105 MB)"}}]},windows:{s:"ready",items:[{href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Windows-1.0.0.zip",label:{ar:"ويندوز (حوالي 115 ميجا)",en:"Windows (about 115 MB)"}}]}},
+ version:"1.0.0",released:"2026-11-30",
+ notes:{ar:["1.0.0: أول إصدار. نص ورابط وواي فاي وبطاقة اتصال، وتنزيل PNG وSVG."],en:["1.0.0: first release. Text, link, Wi-Fi and contact QR codes; PNG and SVG download."]},
+ reqs:{ar:["أي متصفح حديث على الموبايل أو الكمبيوتر","ماك وويندوز: نزّل ملف zip وفكه"],en:["Any modern browser on phone or computer","Mac and Windows: download the zip and unzip it"]},
+ steps:{iphone:{ar:["افتح الرابط في Safari.","اضغط زر المشاركة.","اختار إضافة إلى الشاشة الرئيسية."],en:["Open the link in Safari.","Tap the Share button.","Choose Add to Home Screen."]},android:{ar:["افتح الرابط في Chrome.","اضغط قائمة الثلاث نقط.","اختار تثبيت التطبيق أو إضافة للشاشة الرئيسية."],en:["Open the link in Chrome.","Tap the three-dot menu.","Choose Install app or Add to Home screen."]}},
+ openApp:"https://nilerunner-games.github.io/apps/qr-maker/",status:"live",icon:"apps/qr-maker/icon-192.png",emoji:"QR",cover:"shots/qr-maker-1.png",
+ chips:["QR","iPhone PWA","Android PWA","Mac","Windows","Web"],shots:["shots/qr-maker-1.png"],
+ features:{ar:["نص ورابط وواي فاي وبطاقة اتصال","عربي صح","تنزيل PNG وSVG","بدون علامة مائية","كله على جهازك بدون رفع"],en:["Text, link, Wi-Fi and contact cards","Proper Arabic","PNG and SVG download","No watermark","All on-device, no upload"]},
+ downloads:[{ic:"Web",primary:true,label:{ar:"افتح التطبيق",en:"Open the app"},sub:{ar:"يشتغل في المتصفح، وتضيفه للشاشة الرئيسية",en:"Runs in the browser; add it to your home screen"},href:"https://nilerunner-games.github.io/apps/qr-maker/"},{ic:"Mac",label:{ar:"ماك Apple Silicon",en:"Mac Apple Silicon"},sub:{ar:"ملف zip حوالي 100 ميجا",en:"zip, about 100 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-AppleSilicon-1.0.0.zip"},{ic:"Mac",label:{ar:"ماك Intel",en:"Mac Intel"},sub:{ar:"ملف zip حوالي 105 ميجا",en:"zip, about 105 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Mac-Intel-1.0.0.zip"},{ic:"Win",label:{ar:"ويندوز",en:"Windows"},sub:{ar:"ملف zip حوالي 115 ميجا",en:"zip, about 115 MB"},href:"https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.0/QR-Maker-Windows-1.0.0.zip"}],
  more:[]
 },
 {id:"next-game",kind:"game",name:{ar:"لعبة جديدة",en:"Next game"},
@@ -407,5 +421,6 @@ render();route();
 
 try{var _aa=document.getElementById('ad-apps');if(_aa){_aa.outerHTML=adFrame();}}catch(e){}
 </script>
+<script>setInterval(function(){document.querySelectorAll('.adslot:not(.on)').forEach(function(a){var ok=false;try{var f=a.querySelector('iframe');if(f){var b=f.contentDocument&&f.contentDocument.body;ok=!!b&&[].some.call(b.children,function(e){return e.tagName!=='SCRIPT'})}else{ok=[].some.call(a.children,function(e){return e.tagName!=='SCRIPT'&&e.tagName!=='SMALL'})}}catch(e){}if(ok)a.classList.add('on')})},1500);</script>
 </body>
 </html>
