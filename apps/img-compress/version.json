@@ -8,9 +8,10 @@
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.2/Image-Compressor-Mac-Intel-1.0.2.zip",
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.2/Image-Compressor-Mac-AppleSilicon-1.0.2.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.2/Image-Compressor-Windows-1.0.2.zip",
-    "android": "https://nilerunner-games.github.io/apps/img-compress/",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.2/ImageCompressor-Android-1.0.2.apk",
     "ios": "https://nilerunner-games.github.io/apps/img-compress/",
-    "web": "https://nilerunner-games.github.io/apps/img-compress/"
+    "web": "https://nilerunner-games.github.io/apps/img-compress/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.2"
