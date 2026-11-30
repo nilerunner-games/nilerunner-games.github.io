@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'prayer-v1';
+const CACHE = 'prayer-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './engine.js', './update.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
