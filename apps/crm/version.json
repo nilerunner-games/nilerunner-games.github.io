@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "released": "2026-11-30",
+  "notes_ar": "أول إصدار: إدارة عملاء مكتب السفر والتوظيف — بيانات كل عميل وجوازه ورحلته، الإجمالي والمقدم والباقي، الدفعات بتواريخها، تشيك ليست المستندات، حالة الملف، تنبيهات الدفعات، تقارير وإيصالات، ونسخة احتياطية — كل ده على جهازك بدون إنترنت.",
+  "page": "https://nilerunner-games.github.io/apps/crm/",
+  "web": "https://nilerunner-games.github.io/apps/crm/",
+  "price_egp": 150,
+  "downloads": {
+    "android": "https://nilerunner-games.github.io/apps/crm/",
+    "web": "https://nilerunner-games.github.io/apps/crm/"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.0"
+}
