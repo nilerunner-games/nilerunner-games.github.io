@@ -1,5 +1,5 @@
 /* شريط التحديث: لما تتنزّل نسخة جديدة بيظهر زرار «تحديث» بالعربي */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 (function () {
   const bar = document.getElementById('updBar');
