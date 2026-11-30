@@ -1,128 +1,130 @@
-/* شريط التحديث: بيظهر زرار «تحديث» بالعربي لما تتنزّل نسخة جديدة،
-   وكمان بيسأل موقع البرنامج لو فيه إصدار أحدث وبيوَدّي على التحميل المناسب للجهاز. */
-const VERSION = '1.0.5';
+/* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
+const VERSION = '1.0.6';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/crm/version.json';
 
 (function () {
-  const bar = document.getElementById('updBar');
-  const btn = document.getElementById('updBtn');
-  const ver = document.getElementById('verTag');
-  if (ver) ver.textContent = 'الإصدار ' + VERSION;
+  'use strict';
+  var bar = document.getElementById('updBar');
+  var btn = document.getElementById('updBtn');
+  var verTag = document.getElementById('verTag');
+  if (verTag) verTag.textContent = 'الإصدار ' + VERSION;
+  window.APP_VERSION = VERSION;
 
-  let waiting = null;
-  let refreshing = false;
+  var waiting = null;
+  var refreshing = false;
+  var dlUrl = '';
 
-  function showBar(worker, text, downloadUrl) {
-    waiting = worker || null;
-    if (text) {
-      const span = bar && bar.querySelector('span');
-      if (span) span.textContent = text;
-    }
-    if (downloadUrl && btn) {
-      btn.textContent = 'تحميل';
-      btn.onclick = () => window.open(downloadUrl, '_blank');
-    }
+  function setBar(text, url) {
+    if (text && bar) { var sp = bar.querySelector('span'); if (sp) sp.textContent = text; }
+    if (url && btn) { dlUrl = url; btn.textContent = 'تحميل'; }
     if (bar) bar.hidden = false;
   }
 
-  if (btn) btn.addEventListener('click', () => {
-    if (btn.onclick) return;
-    if (!waiting) { location.reload(); return; }
-    refreshing = true;
-    waiting.postMessage({ type: 'SKIP_WAITING' });
-    setTimeout(() => location.reload(), 1200);
-  });
-
-  /* ---- فحص الإصدار من الموقع (بيشتغل في المتصفح وفي نسخة سطح المكتب) ---- */
-  function pickDownload(d) {
-    if (!d) return '';
-    const ua = navigator.userAgent || '';
-    if (/Win/i.test(ua)) return d.windows || '';
-    if (/Mac/i.test(ua)) {
-      const arm = /arm64|aarch64/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.architecture === 'arm');
-      return arm ? (d.mac_arm || '') : (d.mac_intel || d.mac_arm || '');
-    }
-    return d.windows || d.mac_intel || '';
+  if (btn) {
+    btn.addEventListener('click', function () {
+      if (dlUrl) { window.open(dlUrl, '_blank'); return; }
+      if (waiting) {
+        refreshing = true;
+        waiting.postMessage({ type: 'SKIP_WAITING' });
+        setTimeout(function () { location.reload(); }, 1200);
+        return;
+      }
+      location.reload();
+    });
   }
-  function newer(remote, local) {
-    const a = String(remote).split('.').map(Number), b = String(local).split('.').map(Number);
-    for (let i = 0; i < 3; i++) { if ((a[i] || 0) > (b[i] || 0)) return true; if ((a[i] || 0) < (b[i] || 0)) return false; }
+
+  function newer(a, b) {
+    var x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (var i = 0; i < 3; i++) {
+      if ((x[i] || 0) > (y[i] || 0)) return true;
+      if ((x[i] || 0) < (y[i] || 0)) return false;
+    }
     return false;
   }
-  function checkFeed() {
-    if (refreshing || !window.fetch) return;
-    fetch(UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (!j || !j.version) return;
-        if (!newer(j.version, VERSION)) return;
-        const dl = pickDownload(j.downloads || {});
-        if (dl) showBar(null, 'فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', dl);
-        else showBar(null, 'فيه نسخة جديدة (' + j.version + ').');
-      })
-      .catch(() => {});
+
+  function pickDownload(d) {
+    if (!d) return '';
+    var ua = navigator.userAgent || '';
+    if (/Win/i.test(ua)) return d.windows || d.web || '';
+    if (/Mac/i.test(ua)) return /arm64|aarch64/i.test(ua) ? (d.mac_arm || d.web || '') : (d.mac_intel || d.mac_arm || d.web || '');
+    if (/Android/i.test(ua)) return d.android || d.web || '';
+    if (/iPhone|iPad/i.test(ua)) return d.ios || d.web || '';
+    return d.web || d.windows || '';
   }
-  setTimeout(checkFeed, 2500);
-  setInterval(checkFeed, 6 * 60 * 60 * 1000);
 
-  /* ---- تحديث الـ PWA نفسه ---- */
-  /* ---- زرار «تحقق من التحديثات» ظاهر دايماً ---- */
-window.APP_VERSION = VERSION;
-async function __doCheck() {
-  try {
-    const r = await fetch(UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return { status: 'error', remote: '' };
-    const j = await r.json();
-    if (!j || !j.version) return { status: 'error', remote: '' };
-    if (newer(j.version, VERSION)) {
-      const dl = pickDownload(j.downloads || {});
-      if (dl) showBar(null, 'فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', dl);
-      return { status: 'update', remote: j.version };
-    }
-    return { status: 'latest', remote: j.version };
-  } catch (e) { return { status: 'error', remote: '' }; }
-}
-window.checkForUpdates = __doCheck;
-function __wireCheck() {
-  const status = document.getElementById('updStatus');
-  const cur = document.getElementById('curVer');
-  if (cur) cur.textContent = 'الإصدار الحالي ' + VERSION;
-  [document.getElementById('checkUpdBtn'), document.getElementById('checkUpdBtn2')].filter(Boolean).forEach((b) => {
-    b.addEventListener('click', async () => {
-      if (status) status.textContent = 'بتحقق من الموقع…';
-      const r = await __doCheck();
-      if (status) {
-        status.textContent = r.status === 'latest' ? 'إنت على آخر إصدار (' + VERSION + ').'
-          : r.status === 'update' ? 'فيه نسخة جديدة ' + r.remote + ' — شوف الشريط اللي فوق.'
-          : 'مش قادر أوصل للموقع — اتأكد من النت وجرّب تاني.';
-      }
-    });
-  });
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __wireCheck); else __wireCheck();
-})();
+  function setStatus(txt) {
+    var a = document.getElementById('updStatus');
+    var b = document.getElementById('updStatus2');
+    if (a) a.textContent = txt;
+    if (b) b.textContent = txt;
+  }
 
-  if (!('serviceWorker' in navigator)) return;
+  function checkFeed() {
+    return fetch(UPDATE_FEED + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.version) return { status: 'error', remote: '' };
+        if (newer(j.version, VERSION)) {
+          var url = pickDownload(j.downloads || {});
+          setBar('فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', url);
+          return { status: 'update', remote: j.version, url: url };
+        }
+        return { status: 'latest', remote: j.version };
+      })
+      .catch(function () { return { status: 'error', remote: '' }; });
+  }
 
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) location.reload();
-  });
+  window.checkForUpdates = checkFeed;
 
-  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-    function check(r) {
-      if (r.waiting && navigator.serviceWorker.controller) showBar(r.waiting);
-      r.addEventListener('updatefound', () => {
-        const nw = r.installing;
-        if (!nw) return;
-        nw.addEventListener('statechange', () => {
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) showBar(nw);
+  function wireCheckButtons() {
+    var cur = document.getElementById('curVer');
+    if (cur) cur.textContent = 'الإصدار الحالي ' + VERSION;
+    var cur2 = document.getElementById('curVer2');
+    if (cur2) cur2.textContent = 'الإصدار الحالي ' + VERSION;
+    [document.getElementById('checkUpdBtn'), document.getElementById('checkUpdBtn2')].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener('click', function () {
+        setStatus('بتحقق من الموقع…');
+        checkFeed().then(function (r) {
+          if (r.status === 'latest') setStatus('إنت على آخر إصدار (' + VERSION + ').');
+          else if (r.status === 'update') setStatus('فيه نسخة جديدة ' + r.remote + ' — شوف الشريط اللي فوق.');
+          else setStatus('مش قادر أوصل للموقع — جرّب تاني.');
         });
       });
-    }
-    check(reg);
-    reg.update().catch(() => {});
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') reg.update().catch(() => {});
     });
-    setInterval(() => reg.update().catch(() => {}), 6 * 60 * 60 * 1000);
-  }).catch(() => {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireCheckButtons);
+  else wireCheckButtons();
+
+  setTimeout(function () { checkFeed(); }, 2500);
+  setInterval(function () { checkFeed(); }, 6 * 60 * 60 * 1000);
+
+  function initSW() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (refreshing) location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      function hook(r) {
+        if (r.waiting && navigator.serviceWorker.controller) { waiting = r.waiting; setBar('فيه نسخة جديدة من البرنامج.'); }
+        r.addEventListener('updatefound', function () {
+          var nw = r.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              waiting = nw;
+              setBar('فيه نسخة جديدة من البرنامج.');
+            }
+          });
+        });
+      }
+      hook(reg);
+      reg.update().catch(function () {});
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') reg.update().catch(function () {});
+      });
+      setInterval(function () { reg.update().catch(function () {}); }, 6 * 60 * 60 * 1000);
+    }).catch(function () {});
+  }
+  initSW();
+})();
