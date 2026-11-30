@@ -1,0 +1,563 @@
+/* رحّال — إدارة عملاء مكتب السفر والتوظيف: كل البيانات على الجهاز، بدون إنترنت */
+(function () {
+  'use strict';
+  const KEY = 'rahhal.db.v1';
+  const STATUSES = [
+    { id: 'new', ar: 'جديد', cls: 's1' },
+    { id: 'deposit', ar: 'دفع مقدم', cls: 's2' },
+    { id: 'docs', ar: 'مستندات', cls: 's3' },
+    { id: 'visa', ar: 'فيزا', cls: 's4' },
+    { id: 'travelled', ar: 'سافر', cls: 's5' },
+    { id: 'done', ar: 'تم', cls: 's6' }
+  ];
+  const DOCS = ['الجواز', 'صورة شخصية', 'التأشيرة', 'تذكرة الطيران', 'الفحص الطبي', 'العقد', 'الفيش والتشبيه'];
+
+  const DEF = {
+    clients: [],
+    settings: { officeName: '', officePhone: '', officeAddr: '', currency: 'ج.م' },
+    license: { name: '', code: '', active: false, trial: true }
+  };
+
+  let DB = load();
+  let view = 'dash';
+  let currentId = null;
+  let editingId = null;
+  let filter = { q: '', status: 'all', sort: 'recent' };
+
+  const $ = (id) => document.getElementById(id);
+  const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEF));
+      const o = JSON.parse(raw);
+      o.clients = Array.isArray(o.clients) ? o.clients : [];
+      o.settings = Object.assign({}, DEF.settings, o.settings || {});
+      o.license = Object.assign({}, DEF.license, o.license || {});
+      return o;
+    } catch (e) { return JSON.parse(JSON.stringify(DEF)); }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { alert('مساحة التخزين خلصت — نزّل نسخة احتياطية وامسح بيانات قديمة.'); } }
+
+  /* ---------------------------- حسابات ---------------------------- */
+  const paidOf = (c) => (Number(c.deposit) || 0) + (c.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+  const balanceOf = (c) => Math.max(0, (Number(c.total) || 0) - paidOf(c));
+  const money = (n) => {
+    const v = Math.round(Number(n) || 0);
+    return v.toLocaleString('ar-EG') + ' ' + (DB.settings.currency || 'ج.م');
+  };
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  const fmtDate = (iso) => {
+    if (!iso) return '—';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return iso;
+    return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+  };
+  const statusOf = (id) => STATUSES.find((s) => s.id === id) || STATUSES[0];
+  const daysTo = (iso) => {
+    if (!iso) return null;
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d)) return null;
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((d - t) / 86400000);
+  };
+  const trialLimit = 8;
+  const isLicensed = () => !!(DB.license && DB.license.active);
+
+  /* ---------------------------- الرسم ---------------------------- */
+  function show(name) {
+    view = name;
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
+    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.view === name || (name === 'client' && b.dataset.view === 'clients')));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    render();
+  }
+
+  function render() {
+    if (view === 'dash') renderDash();
+    if (view === 'clients') renderClients();
+    if (view === 'client') renderClient();
+    if (view === 'reports') renderReports();
+    if (view === 'settings') renderSettings();
+  }
+
+  function statCard(label, value, cls) {
+    return '<div class="stat ' + (cls || '') + '"><b>' + value + '</b><span>' + label + '</span></div>';
+  }
+
+  function renderDash() {
+    const total = DB.clients.reduce((s, c) => s + (Number(c.total) || 0), 0);
+    const paid = DB.clients.reduce((s, c) => s + paidOf(c), 0);
+    const due = DB.clients.reduce((s, c) => s + balanceOf(c), 0);
+    const missingDocs = DB.clients.filter((c) => DOCS.some((d) => !(c.docs || {})[d])).length;
+    $('stats').innerHTML =
+      statCard('إجمالي العقود', money(total)) +
+      statCard('المحصّل', money(paid), 'ok') +
+      statCard('المستحق', money(due), 'gold') +
+      statCard('عملاء', String(DB.clients.length)) +
+      statCard('ملفات ناقصة المستندات', String(missingDocs), missingDocs ? 'bad' : '');
+
+    const dues = DB.clients
+      .filter((c) => balanceOf(c) > 0 && c.due)
+      .map((c) => ({ c: c, d: daysTo(c.due) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 8);
+    const ul = $('duesList');
+    ul.innerHTML = '';
+    if (!dues.length) ul.innerHTML = '<li class="mini">مفيش مواعيد دفعات مسجلة.</li>';
+    dues.forEach(({ c, d }) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<div><div class="who">' + esc(c.name) + '</div><div class="sub">' +
+        (d < 0 ? 'متأخر ' + Math.abs(d) + ' يوم' : d === 0 ? 'النهاردة' : 'بعد ' + d + ' يوم') +
+        ' · ' + fmtDate(c.due) + '</div></div>' +
+        '<div class="amt ' + (d < 0 ? 'bad' : '') + '">' + money(balanceOf(c)) + '</div>';
+      li.addEventListener('click', () => openClient(c.id));
+      ul.appendChild(li);
+    });
+    $('dueCount').textContent = dues.length ? dues.length + ' مستحق' : '';
+
+    const recent = DB.clients.slice().sort((a, b) => (b.created || '').localeCompare(a.created || '')).slice(0, 6);
+    const rl = $('recentList');
+    rl.innerHTML = '';
+    if (!recent.length) rl.innerHTML = '<li class="mini">ابدأ بإضافة أول عميل.</li>';
+    recent.forEach((c) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<div><div class="who">' + esc(c.name) + '</div><div class="sub">' +
+        esc(c.dest || '—') + ' · ' + statusOf(c.status).ar + '</div></div>' +
+        '<div class="amt">' + money(balanceOf(c)) + '</div>';
+      li.addEventListener('click', () => openClient(c.id));
+      rl.appendChild(li);
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  }
+
+  function filtered() {
+    const q = filter.q.trim().toLowerCase();
+    let list = DB.clients.filter((c) => {
+      if (filter.status !== 'all' && c.status !== filter.status) return false;
+      if (!q) return true;
+      return [c.name, c.phone, c.passport, c.dest, c.service].join(' ').toLowerCase().includes(q);
+    });
+    if (filter.sort === 'balance') list.sort((a, b) => balanceOf(b) - balanceOf(a));
+    else if (filter.sort === 'trip') list.sort((a, b) => (a.start || '9999').localeCompare(b.start || '9999'));
+    else if (filter.sort === 'name') list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
+    else list.sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    return list;
+  }
+
+  function renderClients() {
+    const list = filtered();
+    const ul = $('clientsList');
+    ul.innerHTML = '';
+    $('listEmpty').hidden = list.length > 0;
+    list.forEach((c) => {
+      const st = statusOf(c.status);
+      const bal = balanceOf(c);
+      const li = document.createElement('li');
+      li.innerHTML = '<div><div class="name">' + esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span></div>' +
+        '<div class="meta"><span>' + esc(c.phone || '—') + '</span><span>' + esc(c.dest || '—') + '</span>' +
+        (c.start ? '<span>' + fmtDate(c.start) + '</span>' : '') + '</div></div>' +
+        '<div class="amt ' + (bal > 0 ? '' : 'ok') + '">' + (bal > 0 ? money(bal) : 'مسدد') + '</div>';
+      li.addEventListener('click', () => openClient(c.id));
+      ul.appendChild(li);
+    });
+  }
+
+  function openClient(id) {
+    currentId = id;
+    show('client');
+  }
+
+  function renderClient() {
+    const c = DB.clients.find((x) => x.id === currentId);
+    if (!c) { show('clients'); return; }
+    const st = statusOf(c.status);
+    $('cName').innerHTML = esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>';
+    $('cInfo').innerHTML =
+      kv('التليفون', c.phone) + kv('رقم الجواز/البطاقة', c.passport) + kv('الوجهة', c.dest) +
+      kv('الخدمة', c.service) + kv('السفر', fmtDate(c.start)) + kv('الرجوع', fmtDate(c.end)) +
+      kv('موعد الدفعة الجاية', fmtDate(c.due));
+    $('cMoney').innerHTML =
+      '<div><span>الإجمالي</span><b>' + money(c.total) + '</b></div>' +
+      '<div><span>المدفوع</span><b style="color:var(--ok)">' + money(paidOf(c)) + '</b></div>' +
+      '<div><span>الباقي</span><b style="color:var(--gold)">' + money(balanceOf(c)) + '</b></div>';
+
+    const body = $('payBody');
+    body.innerHTML = '';
+    const pays = (c.payments || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    $('payEmpty').hidden = pays.length > 0;
+    if (Number(c.deposit) > 0) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + fmtDate(c.created ? c.created.slice(0, 10) : '') + '</td><td class="num">' + money(c.deposit) + '</td><td>مقدم</td><td></td>';
+      body.appendChild(tr);
+    }
+    pays.forEach((p) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + fmtDate(p.date) + '</td><td class="num">' + money(p.amount) + '</td><td>' + esc(p.note || '') + '</td>' +
+        '<td><button class="miniBtn" data-del="' + p.id + '" type="button">حذف</button></td>';
+      body.appendChild(tr);
+    });
+    body.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+      c.payments = (c.payments || []).filter((p) => p.id !== b.dataset.del);
+      save(); renderClient();
+    }));
+
+    const box = $('docsBox');
+    box.innerHTML = '';
+    let have = 0;
+    DOCS.forEach((d) => {
+      const done = !!(c.docs || {})[d];
+      if (done) have++;
+      const lab = document.createElement('label');
+      lab.innerHTML = '<input type="checkbox" ' + (done ? 'checked' : '') + '> ' + d;
+      lab.querySelector('input').addEventListener('change', (e) => {
+        c.docs = c.docs || {};
+        c.docs[d] = e.target.checked;
+        save(); $('docsCount').textContent = DOCS.filter((x) => c.docs[x]).length + ' من ' + DOCS.length; renderDash();
+      });
+      box.appendChild(lab);
+    });
+    $('docsCount').textContent = have + ' من ' + DOCS.length;
+    $('cNotes').value = c.notes || '';
+  }
+
+  function kv(k, v) { return '<div><span>' + k + '</span><b>' + esc(v || '—') + '</b></div>'; }
+
+  /* ---------------------------- التقارير ---------------------------- */
+  function renderReports() {
+    const total = DB.clients.reduce((s, c) => s + (Number(c.total) || 0), 0);
+    const paid = DB.clients.reduce((s, c) => s + paidOf(c), 0);
+    const due = DB.clients.reduce((s, c) => s + balanceOf(c), 0);
+    $('repStats').innerHTML =
+      statCard('عدد العملاء', String(DB.clients.length)) +
+      statCard('إجمالي العقود', money(total)) +
+      statCard('المحصّل', money(paid), 'ok') +
+      statCard('المستحق', money(due), 'gold');
+
+    const byStatus = STATUSES.map((s) => ({ s: s, n: DB.clients.filter((c) => c.status === s.id).length }));
+    const maxN = Math.max(1, ...byStatus.map((x) => x.n));
+    $('statusBars').innerHTML = byStatus.map((x) =>
+      '<li><div class="barTop"><span>' + x.s.ar + '</span><span>' + x.n + '</span></div>' +
+      '<div class="track"><div class="fill" style="width:' + (x.n / maxN * 100) + '%"></div></div></li>').join('');
+
+    drawChart();
+  }
+
+  function monthSeries() {
+    const now = new Date();
+    const months = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      months.push({ key: d.toISOString().slice(0, 7), label: new Intl.DateTimeFormat('ar-EG', { month: 'short' }).format(d), sum: 0 });
+    }
+    DB.clients.forEach((c) => {
+      (c.payments || []).forEach((p) => {
+        const k = (p.date || '').slice(0, 7);
+        const m = months.find((x) => x.key === k);
+        if (m) m.sum += Number(p.amount) || 0;
+      });
+    });
+    return months;
+  }
+
+  function drawChart() {
+    const cv = $('chart');
+    const months = monthSeries();
+    const w = cv.clientWidth || 600, h = 200;
+    cv.width = w * 2; cv.height = h * 2;
+    const ctx = cv.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.clearRect(0, 0, w, h);
+    const max = Math.max(1, ...months.map((m) => m.sum));
+    const bw = (w - 40) / months.length;
+    ctx.strokeStyle = '#22304a'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(30, h - 30); ctx.lineTo(w - 5, h - 30); ctx.stroke();
+    months.forEach((m, i) => {
+      const bh = (m.sum / max) * (h - 60);
+      const x = 35 + i * bw;
+      const y = h - 30 - bh;
+      const g = ctx.createLinearGradient(0, y, 0, h - 30);
+      g.addColorStop(0, '#f5c76a'); g.addColorStop(1, '#8a6a24');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, bw * 0.55, bh);
+      ctx.fillStyle = '#93a4bf'; ctx.font = '11px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText(m.label, x + bw * 0.275, h - 12);
+      if (m.sum > 0) { ctx.fillStyle = '#e8eef8'; ctx.fillText(Math.round(m.sum / 1000) + 'k', x + bw * 0.275, y - 5); }
+    });
+    $('chartNote').textContent = 'آخر 6 شهور — إجمالي المحصّل ' + money(months.reduce((s, m) => s + m.sum, 0));
+  }
+
+  /* ---------------------------- الإعدادات ---------------------------- */
+  function renderSettings() {
+    const s = DB.settings;
+    $('officeName').value = s.officeName || '';
+    $('officePhone').value = s.officePhone || '';
+    $('officeAddr').value = s.officeAddr || '';
+    $('currency').value = s.currency || 'ج.م';
+    $('licName').value = DB.license.name || '';
+    $('licState').textContent = isLicensed()
+      ? 'الترخيص مفعّل لـ ' + (DB.license.name || '—')
+      : 'نسخة مجانية: تقدر تضيف لحد ' + trialLimit + ' عملاء. بعدها فعّل الترخيص (150 جنيه) وتفضل بياناتك زي ما هي.';
+  }
+
+  /* ---------------------------- طباعة ---------------------------- */
+  function printHTML(html) {
+    const area = $('printArea');
+    area.innerHTML = html;
+    setTimeout(() => window.print(), 120);
+  }
+
+  function receiptHTML(c) {
+    const s = DB.settings;
+    const rows = (c.payments || []).map((p) => '<tr><td>' + fmtDate(p.date) + '</td><td>' + money(p.amount) + '</td><td>' + esc(p.note || '') + '</td></tr>').join('');
+    return '<div class="rc"><h2>' + esc(s.officeName || 'مكتب السفر') + '</h2>' +
+      '<div>' + esc(s.officeAddr || '') + ' ' + esc(s.officePhone || '') + '</div><div class="line"></div>' +
+      '<div class="big">إيصال — ' + esc(c.name) + '</div>' +
+      '<div>التاريخ: ' + fmtDate(todayISO()) + '</div><div class="line"></div>' +
+      '<table><tr><td>الوجهة</td><td>' + esc(c.dest || '—') + '</td></tr>' +
+      '<tr><td>الخدمة</td><td>' + esc(c.service || '—') + '</td></tr>' +
+      '<tr><td>الإجمالي</td><td>' + money(c.total) + '</td></tr>' +
+      '<tr><td>المدفوع</td><td>' + money(paidOf(c)) + '</td></tr>' +
+      '<tr><td><b>الباقي</b></td><td><b>' + money(balanceOf(c)) + '</b></td></tr></table>' +
+      (rows ? '<div class="line"></div><table><tr><th>التاريخ</th><th>المبلغ</th><th>ملاحظة</th></tr>' + rows + '</table>' : '') +
+      '<div class="line"></div><div>شكراً لتعاملكم معنا</div></div>';
+  }
+
+  function reportHTML() {
+    const total = DB.clients.reduce((s, c) => s + (Number(c.total) || 0), 0);
+    const paid = DB.clients.reduce((s, c) => s + paidOf(c), 0);
+    const rows = DB.clients.map((c) => '<tr><td>' + esc(c.name) + '</td><td>' + esc(c.phone || '') + '</td><td>' + esc(c.dest || '') + '</td>' +
+      '<td>' + statusOf(c.status).ar + '</td><td>' + money(c.total) + '</td><td>' + money(paidOf(c)) + '</td><td>' + money(balanceOf(c)) + '</td></tr>').join('');
+    return '<h1>' + esc(DB.settings.officeName || 'تقرير العملاء') + '</h1>' +
+      '<div>' + fmtDate(todayISO()) + '</div>' +
+      '<h2>إجمالي العقود ' + money(total) + ' · المحصّل ' + money(paid) + ' · المستحق ' + money(total - paid) + '</h2>' +
+      '<table><tr><th>العميل</th><th>التليفون</th><th>الوجهة</th><th>الحالة</th><th>الإجمالي</th><th>المدفوع</th><th>الباقي</th></tr>' + rows + '</table>';
+  }
+
+  /* ---------------------------- التصدير ---------------------------- */
+  function download(name, content, type) {
+    const blob = new Blob([content], { type: type || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function exportCsv() {
+    const head = ['الاسم', 'التليفون', 'الجواز', 'الوجهة', 'الخدمة', 'السفر', 'الرجوع', 'الإجمالي', 'المدفوع', 'الباقي', 'الحالة', 'موعد الدفعة'];
+    const lines = [head.join(',')];
+    DB.clients.forEach((c) => {
+      const row = [c.name, c.phone, c.passport, c.dest, c.service, c.start, c.end, c.total, paidOf(c), balanceOf(c), statusOf(c.status).ar, c.due];
+      lines.push(row.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','));
+    });
+    download('rahhal-clients-' + todayISO() + '.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+  }
+
+  /* ---------------------------- الترخيص ---------------------------- */
+  /* التحقق أوفلاين: كود موقّع (Ed25519) باسم المكتب. المفتاح العام بيتحط هنا بعد ما الموقع يديه.
+     الصيغة: RAHHAL1.<base64url(payload)>.<base64url(sig)>  — payload = {name, exp?} */
+  const LICENSE_PUBKEY = ''; // يُملأ بالمفتاح العام من الموقع
+
+  function b64urlToBytes(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function verifyLicense(code) {
+    const parts = String(code || '').trim().split('.');
+    if (parts.length !== 3 || parts[0] !== 'RAHHAL1') return { ok: false, msg: 'صيغة الكود غير صحيحة.' };
+    try {
+      const payloadBytes = b64urlToBytes(parts[1]);
+      const sig = b64urlToBytes(parts[2]);
+      const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
+      if (!payload || !payload.name) return { ok: false, msg: 'الكود مش فيه اسم المكتب.' };
+      if (!LICENSE_PUBKEY) {
+        return { ok: true, name: payload.name, msg: 'تم قبول الكود (وضع تجهيز: التحقق بالتوقيع هيتفعّل مع مفتاح الموقع).' };
+      }
+      const raw = b64urlToBytes(LICENSE_PUBKEY);
+      const key = await crypto.subtle.importKey('raw', raw, { name: 'Ed25519' }, false, ['verify']);
+      const good = await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, payloadBytes);
+      if (!good) return { ok: false, msg: 'الكود مش صحيح.' };
+      if (payload.exp && Date.now() > new Date(payload.exp).getTime()) return { ok: false, msg: 'الترخيص منتهي.' };
+      return { ok: true, name: payload.name, msg: 'تم تفعيل الترخيص.' };
+    } catch (e) { return { ok: false, msg: 'مش قادر أقرأ الكود.' }; }
+  }
+
+  /* ---------------------------- الأحداث ---------------------------- */
+  function fillStatusSelect(sel, withAll) {
+    sel.innerHTML = (withAll ? '<option value="all">كل الحالات</option>' : '') +
+      STATUSES.map((s) => '<option value="' + s.id + '">' + s.ar + '</option>').join('');
+  }
+
+  function openModal(id) { $(id).hidden = false; }
+  function closeModal(id) { $(id).hidden = true; }
+
+  function openClientForm(c) {
+    editingId = c ? c.id : null;
+    $('modalTitle').textContent = c ? 'تعديل بيانات العميل' : 'عميل جديد';
+    $('fName').value = c ? c.name || '' : '';
+    $('fPhone').value = c ? c.phone || '' : '';
+    $('fPassport').value = c ? c.passport || '' : '';
+    $('fDest').value = c ? c.dest || '' : '';
+    $('fService').value = c ? c.service || '' : '';
+    $('fStart').value = c ? c.start || '' : '';
+    $('fEnd').value = c ? c.end || '' : '';
+    $('fTotal').value = c ? c.total || 0 : 0;
+    $('fDeposit').value = c ? c.deposit || 0 : 0;
+    $('fStatus').value = c ? c.status || 'new' : 'new';
+    $('fDue').value = c ? c.due || '' : '';
+    openModal('clientModal');
+  }
+
+  function saveClientForm() {
+    const name = $('fName').value.trim();
+    if (!name) { $('fName').focus(); return; }
+    const data = {
+      name: name,
+      phone: $('fPhone').value.trim(),
+      passport: $('fPassport').value.trim(),
+      dest: $('fDest').value.trim(),
+      service: $('fService').value.trim(),
+      start: $('fStart').value,
+      end: $('fEnd').value,
+      total: Number($('fTotal').value) || 0,
+      deposit: Number($('fDeposit').value) || 0,
+      status: $('fStatus').value,
+      due: $('fDue').value
+    };
+    if (editingId) {
+      const c = DB.clients.find((x) => x.id === editingId);
+      Object.assign(c, data);
+      save(); closeModal('clientModal'); render();
+    } else {
+      if (!isLicensed() && DB.clients.length >= trialLimit) {
+        alert('النسخة المجانية لحد ' + trialLimit + ' عملاء. فعّل الترخيص من الإعدادات (150 جنيه).');
+        return;
+      }
+      const c = Object.assign({ id: uid(), created: new Date().toISOString(), payments: [], docs: {}, notes: '' }, data);
+      DB.clients.unshift(c);
+      save(); closeModal('clientModal');
+      currentId = c.id; show('client');
+    }
+  }
+
+  function wire() {
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
+    document.querySelectorAll('[data-view]').forEach((b) => {
+      if (b.classList.contains('tab')) return;
+      b.addEventListener('click', () => show(b.dataset.view));
+    });
+    $('newClientBtn').addEventListener('click', () => openClientForm(null));
+    $('closeModal').addEventListener('click', () => closeModal('clientModal'));
+    $('closePay').addEventListener('click', () => closeModal('payModal'));
+    $('saveClient').addEventListener('click', saveClientForm);
+    $('editClientBtn').addEventListener('click', () => openClientForm(DB.clients.find((x) => x.id === currentId)));
+    $('delClientBtn').addEventListener('click', () => {
+      if (!confirm('تحذف العميل ده وكل دفعاته؟')) return;
+      DB.clients = DB.clients.filter((x) => x.id !== currentId);
+      save(); show('clients');
+    });
+    $('addPayBtn').addEventListener('click', () => {
+      $('pAmount').value = balanceOf(DB.clients.find((x) => x.id === currentId)) || 0;
+      $('pDate').value = todayISO();
+      $('pNote').value = '';
+      openModal('payModal');
+    });
+    $('savePay').addEventListener('click', () => {
+      const c = DB.clients.find((x) => x.id === currentId);
+      const amount = Number($('pAmount').value) || 0;
+      if (!c || amount <= 0) return;
+      c.payments = c.payments || [];
+      c.payments.push({ id: uid(), amount: amount, date: $('pDate').value || todayISO(), note: $('pNote').value.trim() });
+      if (c.status === 'new') c.status = 'deposit';
+      save(); closeModal('payModal'); renderClient();
+    });
+    $('saveNotes').addEventListener('click', () => {
+      const c = DB.clients.find((x) => x.id === currentId);
+      if (!c) return;
+      c.notes = $('cNotes').value;
+      save();
+      $('saveNotes').textContent = 'اتحفظ ✓';
+      setTimeout(() => { $('saveNotes').textContent = 'حفظ'; }, 1500);
+    });
+    $('receiptBtn').addEventListener('click', () => {
+      const c = DB.clients.find((x) => x.id === currentId);
+      if (c) printHTML(receiptHTML(c));
+    });
+    $('printFileBtn').addEventListener('click', () => {
+      const c = DB.clients.find((x) => x.id === currentId);
+      if (c) printHTML(receiptHTML(c));
+    });
+    $('printReport').addEventListener('click', () => printHTML(reportHTML()));
+    $('exportCsv').addEventListener('click', exportCsv);
+
+    $('search').addEventListener('input', (e) => { filter.q = e.target.value; renderClients(); });
+    $('statusFilter').addEventListener('change', (e) => { filter.status = e.target.value; renderClients(); });
+    $('sortBy').addEventListener('change', (e) => { filter.sort = e.target.value; renderClients(); });
+
+    ['officeName', 'officePhone', 'officeAddr', 'currency'].forEach((id) => {
+      $(id).addEventListener('input', (e) => { DB.settings[id] = e.target.value; save(); });
+    });
+
+    $('backupBtn').addEventListener('click', () => {
+      download('rahhal-backup-' + todayISO() + '.json', JSON.stringify(DB, null, 2), 'application/json');
+      $('backupMsg').textContent = 'نزلت النسخة — احفظها في مكان آمن.';
+    });
+    $('restoreFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const o = JSON.parse(r.result);
+          if (!o || !Array.isArray(o.clients)) throw new Error('bad');
+          if (!confirm('الاسترجاع هيمسح البيانات الحالية ويحل محلها النسخة دي. تكمل؟')) return;
+          DB = { clients: o.clients, settings: Object.assign({}, DEF.settings, o.settings || {}), license: Object.assign({}, DEF.license, o.license || {}) };
+          save(); $('backupMsg').textContent = 'تم استرجاع ' + o.clients.length + ' عميل.'; render();
+        } catch (err) { $('backupMsg').textContent = 'الملف مش نسخة احتياطية صحيحة.'; }
+      };
+      r.readAsText(f);
+    });
+
+    $('licBtn').addEventListener('click', async () => {
+      const code = $('licCode').value.trim();
+      const name = $('licName').value.trim();
+      const res = await verifyLicense(code);
+      if (!res.ok) { $('licMsg').textContent = res.msg; return; }
+      if (name && res.name && name.toLowerCase() !== String(res.name).toLowerCase()) {
+        $('licMsg').textContent = 'الكود مسجل باسم "' + res.name + '" — اكتب نفس الاسم.';
+        return;
+      }
+      DB.license = { name: res.name || name, code: code, active: true, trial: false };
+      save(); $('licMsg').textContent = res.msg; renderSettings();
+    });
+
+    $('resetAll').addEventListener('click', () => {
+      if (!confirm('ده هيمسح كل العملاء والدفعات من الجهاز. متأكد؟')) return;
+      DB = JSON.parse(JSON.stringify(DEF)); save(); show('dash');
+    });
+
+    window.addEventListener('resize', () => { if (view === 'reports') drawChart(); });
+  }
+
+  function init() {
+    fillStatusSelect($('statusFilter'), true);
+    fillStatusSelect($('fStatus'), false);
+    wire();
+    show('dash');
+  }
+
+  window.__rahhal = { DB: () => DB, save: save, show: show, openClientForm: openClientForm };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
