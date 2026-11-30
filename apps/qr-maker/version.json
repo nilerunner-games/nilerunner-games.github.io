@@ -8,9 +8,10 @@
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.2/QR-Maker-Mac-Intel-1.0.2.zip",
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.2/QR-Maker-Mac-AppleSilicon-1.0.2.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.2/QR-Maker-Windows-1.0.2.zip",
-    "android": "https://nilerunner-games.github.io/apps/qr-maker/",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.2/QRMaker-Android-1.0.2.apk",
     "ios": "https://nilerunner-games.github.io/apps/qr-maker/",
-    "web": "https://nilerunner-games.github.io/apps/qr-maker/"
+    "web": "https://nilerunner-games.github.io/apps/qr-maker/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.2"
