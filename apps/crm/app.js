@@ -174,7 +174,7 @@
       li.innerHTML = '<div><div class="name">' + esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>' +
         (isActive(c) ? '' : ' <span class="tag" style="color:#fca5a5;border-color:#7f2b2b">ملغي</span>') + '</div>' +
         '<div class="meta"><span>' + esc(c.phone || '—') + '</span><span>' + esc(c.dest || '—') + '</span>' +
-        (c.start ? '<span>' + fmtDate(c.start) + '</span>' : '') + '</div></div>' +
+        '<span>' + (c.start ? 'سفر ' + fmtDate(c.start) : 'لم يحدد') + '</span>' + (c.end ? '<span>رجوع ' + fmtDate(c.end) + '</span>' : '') + '</div></div>' +
         '<div class="amt ' + (bal > 0 ? '' : 'ok') + '">' + (bal > 0 ? money(bal) : 'مسدد') + '</div>';
       li.addEventListener('click', () => openClient(c.id));
       ul.appendChild(li);
@@ -241,7 +241,7 @@
     $('cNotes').value = c.notes || '';
   }
 
-  function kv(k, v) { return '<div><span>' + k + '</span><b>' + esc(v || '—') + '</b></div>'; }
+  function kv(k, v) { return '<div><span>' + k + '</span><b>' + esc(v || 'لم يحدد') + '</b></div>'; }
 
   /* ---------------------------- التقارير ---------------------------- */
   function renderReports() {
@@ -437,6 +437,13 @@
     $('fService').value = c ? c.service || '' : '';
     $('fStart').value = c ? c.start || '' : '';
     $('fEnd').value = c ? c.end || '' : '';
+    $('fStartOn').checked = !!(c && c.start);
+    $('fEndOn').checked = !!(c && c.end);
+    $('fStart').disabled = !$('fStartOn').checked;
+    $('fEnd').disabled = !$('fEndOn').checked;
+    $('fCancelled').checked = !!(c && c.active === false);
+    $('fCancelReason').value = c ? (c.cancelReason || '') : '';
+    $('fCancelReason').disabled = !$('fCancelled').checked;
     $('fTotal').value = c ? c.total || 0 : 0;
     $('fDeposit').value = c ? c.deposit || 0 : 0;
     $('fStatus').value = c ? c.status || 'new' : 'new';
@@ -453,8 +460,8 @@
       passport: $('fPassport').value.trim(),
       dest: $('fDest').value.trim(),
       service: $('fService').value.trim(),
-      start: $('fStart').value,
-      end: $('fEnd').value,
+      start: $('fStartOn').checked ? $('fStart').value : '',
+      end: $('fEndOn').checked ? $('fEnd').value : '',
       total: Number($('fTotal').value) || 0,
       deposit: Number($('fDeposit').value) || 0,
       status: $('fStatus').value,
@@ -466,6 +473,11 @@
       if ((c.start || '') !== (data.start || '')) changes.push('تاريخ السفر اتغير من ' + (c.start || '—') + ' إلى ' + (data.start || '—'));
       if ((c.end || '') !== (data.end || '')) changes.push('تاريخ الرجوع اتغير من ' + (c.end || '—') + ' إلى ' + (data.end || '—'));
       if ((c.total || 0) !== (data.total || 0)) changes.push('الإجمالي اتغير من ' + (c.total || 0) + ' إلى ' + (data.total || 0));
+      const wasCancelled = c.active === false;
+      const nowCancelled = $('fCancelled').checked;
+      if (wasCancelled !== nowCancelled) changes.push(nowCancelled ? 'الحجز اتلغى' + ($('fCancelReason').value ? ' — السبب: ' + $('fCancelReason').value : '') : 'إعادة تنشيط الحجز');
+      c.active = !nowCancelled;
+      c.cancelReason = nowCancelled ? $('fCancelReason').value : '';
       Object.assign(c, data);
       changes.forEach((t) => addNote(c, t));
       save(); closeModal('clientModal'); render();
@@ -491,6 +503,18 @@
     $('closeModal').addEventListener('click', () => closeModal('clientModal'));
     $('closePay').addEventListener('click', () => closeModal('payModal'));
     $('saveClient').addEventListener('click', saveClientForm);
+    $('fStartOn').addEventListener('change', (e) => {
+      $('fStart').disabled = !e.target.checked;
+      if (!e.target.checked) $('fStart').value = '';
+    });
+    $('fEndOn').addEventListener('change', (e) => {
+      $('fEnd').disabled = !e.target.checked;
+      if (!e.target.checked) $('fEnd').value = '';
+    });
+    $('fCancelled').addEventListener('change', (e) => {
+      $('fCancelReason').disabled = !e.target.checked;
+      if (!e.target.checked) $('fCancelReason').value = '';
+    });
     $('editClientBtn').addEventListener('click', () => openClientForm(DB.clients.find((x) => x.id === currentId)));
     $('delClientBtn').addEventListener('click', () => {
       if (!confirm('تحذف العميل ده وكل دفعاته؟')) return;
