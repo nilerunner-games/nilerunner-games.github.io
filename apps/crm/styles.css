@@ -150,3 +150,5 @@ input[type=date]:disabled{opacity:.45}
 .licbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#3a2a08;border-bottom:1px solid #6b5218;color:#f7dfa5;padding:10px 14px;font-size:.86rem}
 .licbar button{background:#f5c76a;color:#1a1206;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:560px){.licTop span#licTopText{font-size:.78rem}.topActions{gap:6px}}
+
+svg.ic{width:1em;height:1em;min-width:1em;vertical-align:-0.15em;display:inline-block;flex:0 0 auto}
