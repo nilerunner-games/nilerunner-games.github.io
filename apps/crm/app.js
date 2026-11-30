@@ -458,7 +458,7 @@
       const r = await fetch(url, { method: 'GET', cache: 'no-store' });
       res = await r.json();
     } catch (e) {
-      return { ok: false, reason: 'network', msg: lang === 'ar' ? 'مش قادر أوصل لسيرفر التفعيل — اتأكد من النت وجرّب تاني.' : 'Cannot reach the activation server — check your connection.' };
+      return { ok: false, reason: 'network', msg: 'مش قادر أوصل لسيرفر التفعيل — اتأكد من النت وجرّب تاني.' };
     }
     if (!res || res.ok !== true) {
       const reason = (res && res.reason) || 'invalid';
@@ -473,7 +473,7 @@
     }
     const v = await verifyToken(res.token);
     if (!v.ok) {
-      const bad = lang === 'ar' ? 'التوكن مش صحيح أو منتهي أو مش للجهاز ده.' : 'The token is invalid, expired, or for another device.';
+      const bad = 'التوكن مش صحيح أو منتهي أو مش للجهاز ده.';
       return { ok: false, reason: v.reason, msg: bad };
     }
     return { ok: true, name: v.name, expires: v.expires, token: res.token, plan: res.plan || v.plan };
@@ -717,7 +717,7 @@
       const name = $('licName').value.trim();
       let res;
       if (SHORT_CODE.test(code)) {
-        $('licMsg').textContent = lang === 'ar' ? 'بفعّل الكود على النت…' : 'Activating…';
+        $('licMsg').textContent = 'بفعّل الكود على النت…';
         res = await activateOnline(code);
       } else {
         res = await verifyLicense(code);
