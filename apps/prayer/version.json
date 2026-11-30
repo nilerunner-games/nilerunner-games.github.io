@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "released": "2026-11-30",
+  "notes_ar": "أول إصدار: مواقيت الصلاة بالطريقة المصرية الرسمية، قبلة ببوصلة الجهاز، تاريخ هجري، جدول شهري، وتنبيه لكل صلاة — بدون إعلانات وبدون حساب، وتشتغل أوفلاين.",
+  "page": "https://nilerunner-games.github.io/apps/prayer/",
+  "web": "https://nilerunner-games.github.io/apps/prayer/",
+  "downloads": {
+    "android": "https://nilerunner-games.github.io/apps/prayer/",
+    "web": "https://nilerunner-games.github.io/apps/prayer/"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/prayer-v1.0.0"
+}
