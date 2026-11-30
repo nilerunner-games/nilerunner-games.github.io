@@ -31,6 +31,10 @@
   </nav>
 </header>
 
+<div class="upd" id="updBar" hidden>
+  <span id="updTxt">فيه نسخة جديدة من أدوات PDF</span>
+  <button id="updBtn">تحديث</button>
+</div>
 <main>
   <section class="panel" id="panel">
     <label class="drop" id="drop">
@@ -95,10 +99,11 @@
 
 <footer class="foot">
   <span>Designed by Mohamed Elaidy · 01099606525</span>
-  <span>مجاني بالكامل · ملفاتك على جهازك</span>
+  <span>مجاني بالكامل · ملفاتك على جهازك · <b id="verTag">الإصدار 1.0.1</b></span>
 </footer>
 
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="app.js"></script>
+<script src="update.js"></script>
 </body>
 </html>
