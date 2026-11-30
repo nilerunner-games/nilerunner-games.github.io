@@ -1,0 +1,21 @@
+{
+  "app": "كاشير",
+  "slug": "pos",
+  "product_id": "pos-cashier",
+  "version": "1.0.0",
+  "released": "2026-11-30",
+  "notes_ar": "الإصدار الأول: كاشير كامل — نقطة بيع بضغطة، مخزون وتنبيه نقص، فواتير ومرتجعات، تقارير مبيعات وأرباح، وضع مطعم بالطرابيزات، طباعة إيصال 80مم، ضريبة تشغيل/إيقاف، عربي/إنجليزي، وشغل بدون إنترنت.",
+  "page": "https://nilerunner-games.github.io/apps/pos/",
+  "web": "https://nilerunner-games.github.io/apps/pos/",
+  "buy": "https://nilerunner-games.github.io/buy/",
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.0/Kashed-Windows-1.0.0.zip",
+    "android": "https://nilerunner-games.github.io/apps/pos/",
+    "ios": "https://nilerunner-games.github.io/apps/pos/",
+    "web": "https://nilerunner-games.github.io/apps/pos/"
+  },
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.0"
+}
