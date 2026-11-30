@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'img-compress-v1';
+const CACHE = 'img-compress-v9';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './update.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
