@@ -1,5 +1,6 @@
 /* كاشير — نقطة بيع وإدارة متجر. كل البيانات على الجهاز، وشغل كامل بدون إنترنت. */
 (function () {
+  const ICON = (n) => '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   'use strict';
   const KEY = 'pos.db.v1';
   const PRODUCT_ID = 'pos-cashier';
@@ -34,7 +35,7 @@
   /* ------------------------------ الترجمة ------------------------------ */
   const T = {
     ar: {
-      brandSub: 'نقطة بيع وإدارة متجر', licBtn: 'أدخل كود الترخيص', licDone: 'الترخيص مفعّل ✓',
+      brandSub: 'نقطة بيع وإدارة متجر', licBtn: 'أدخل كود الترخيص', licDone: 'الترخيص مفعّل',
       trial: 'نسخة تجريبية — {i} من {n} فاتورة، أدخل الكود', trialBar: 'نسخة تجريبية — {i} من {n} فاتورة، أدخل الكود',
       enterCode: 'أدخل الكود', search: 'ابحث بالاسم أو الباركود…', allCats: 'كل الأقسام', invoice: 'الفاتورة',
       total: 'الإجمالي', tax: 'ضريبة', discount: 'خصم', due: 'المطلوب', paid: 'المدفوع', change: 'الباقي',
@@ -47,7 +48,7 @@
       today: 'النهارده', week: 'آخر 7 أيام', month: 'الشهر ده', all: 'الكل'
     },
     en: {
-      brandSub: 'Point of sale & store manager', licBtn: 'Enter license code', licDone: 'Licensed ✓',
+      brandSub: 'Point of sale & store manager', licBtn: 'Enter license code', licDone: 'Licensed',
       trial: 'Trial — {i} of {n} invoices, enter code', trialBar: 'Trial — {i} of {n} invoices, enter code',
       enterCode: 'Enter code', search: 'Search name or barcode…', allCats: 'All categories', invoice: 'Receipt',
       total: 'Total', tax: 'Tax', discount: 'Discount', due: 'Due', paid: 'Paid', change: 'Change',
