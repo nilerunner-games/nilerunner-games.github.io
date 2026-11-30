@@ -360,37 +360,37 @@
   }
 
   /* ---------------------------- الترخيص ---------------------------- */
-  /* التحقق أوفلاين: كود موقّع (Ed25519) باسم المكتب. المفتاح العام بيتحط هنا بعد ما الموقع يديه.
-     الصيغة: RAHHAL1.<base64url(payload)>.<base64url(sig)>  — payload = {name, exp?} */
-  const LICENSE_PUBKEY = ''; // يُملأ بالمفتاح العام من الموقع
+  /* تحقق أوفلاين Ed25519: الكود = base64url(payload).base64url(signature)
+     payload = {"n":"اسم المكتب","p":"tourism-crm"} — التوقيع على نص الـ payload نفسه. */
+  const PRODUCT_ID = 'tourism-crm';
+  const LICENSE_PUBKEY_DER = 'MCowBQYDK2VwAyEA+tnXYMLPiKGfEb85Qu0mLeKdnwWZHOxh3LmiwUCnRDw=';
 
-  function b64urlToBytes(s) {
-    s = s.replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    const bin = atob(s);
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
     const out = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
   }
+  function b64urlToBytes(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return b64ToBytes(s);
+  }
 
   async function verifyLicense(code) {
     const parts = String(code || '').trim().split('.');
-    if (parts.length !== 3 || parts[0] !== 'RAHHAL1') return { ok: false, msg: 'صيغة الكود غير صحيحة.' };
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return { ok: false, reason: 'format', msg: 'صيغة الكود غير صحيحة — انسخه زي ما هو.' };
     try {
-      const payloadBytes = b64urlToBytes(parts[1]);
-      const sig = b64urlToBytes(parts[2]);
-      const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
-      if (!payload || !payload.name) return { ok: false, msg: 'الكود مش فيه اسم المكتب.' };
-      if (!LICENSE_PUBKEY) {
-        return { ok: true, name: payload.name, msg: 'تم قبول الكود (وضع تجهيز: التحقق بالتوقيع هيتفعّل مع مفتاح الموقع).' };
-      }
-      const raw = b64urlToBytes(LICENSE_PUBKEY);
-      const key = await crypto.subtle.importKey('raw', raw, { name: 'Ed25519' }, false, ['verify']);
+      if (!(window.crypto && crypto.subtle)) return { ok: false, reason: 'nocrypto', msg: 'المتصفح ده مش بيدعم التحقق — استخدم نسخة البرنامج.' };
+      const key = await crypto.subtle.importKey('spki', b64ToBytes(LICENSE_PUBKEY_DER), { name: 'Ed25519' }, false, ['verify']);
+      const payloadBytes = new TextEncoder().encode(parts[0]);
+      const sig = b64urlToBytes(parts[1]);
       const good = await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, payloadBytes);
-      if (!good) return { ok: false, msg: 'الكود مش صحيح.' };
-      if (payload.exp && Date.now() > new Date(payload.exp).getTime()) return { ok: false, msg: 'الترخيص منتهي.' };
-      return { ok: true, name: payload.name, msg: 'تم تفعيل الترخيص.' };
-    } catch (e) { return { ok: false, msg: 'مش قادر أقرأ الكود.' }; }
+      if (!good) return { ok: false, reason: 'signature', msg: 'الكود مش صحيح. راجع إنك نسخته كامل.' };
+      const data = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+      if (data.p !== PRODUCT_ID) return { ok: false, reason: 'product', msg: 'الكود ده مش لبرنامج رحّال.' };
+      return { ok: true, name: data.n || '', msg: 'تم تفعيل الترخيص لـ ' + (data.n || '') };
+    } catch (e) { return { ok: false, reason: 'error', msg: 'مش قادر أقرأ الكود — تأكد إنه متنسخش صح.' }; }
   }
 
   /* ---------------------------- الأحداث ---------------------------- */
