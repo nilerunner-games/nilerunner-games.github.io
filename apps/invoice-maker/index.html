@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فاتورة — فاتورة ضريبية عربية مجانية</title>
+<meta name="description" content="اعمل فاتورة ضريبية مصرية بالعربي مجاناً: ضريبة 14%، رقم تسجيل ضريبي، ترقيم تلقائي، وتصدير PDF — كل ده على جهازك بدون حساب وبدون علامة مائية.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="upd" id="updBar" hidden>
+  <span id="updTxt">فيه نسخة جديدة من التطبيق.</span>
+  <button id="updBtn" type="button">تحديث</button>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="40" height="40">
+    <div>
+      <h1>فاتورة</h1>
+      <p>فاتورة ضريبية بالعربي في دقيقة</p>
+    </div>
+  </div>
+  <a class="ghost" href="https://nilerunner-games.github.io/" target="_blank" rel="noopener">كل التطبيقات</a>
+</header>
+
+<main class="layout">
+  <section class="form">
+    <div class="card">
+      <h2>بياناتك (البائع)</h2>
+      <div class="grid">
+        <div><label for="sellerName">الاسم أو اسم الشركة</label><input id="sellerName" type="text" placeholder="محمد العايدي"></div>
+        <div><label for="sellerTax">رقم التسجيل الضريبي (9 أرقام)</label><input id="sellerTax" type="text" inputmode="numeric" maxlength="9" placeholder="123456789"></div>
+        <div class="wide"><label for="sellerAddr">العنوان</label><input id="sellerAddr" type="text" placeholder="المنصورة، الدقهلية"></div>
+        <div><label for="sellerPhone">التليفون</label><input id="sellerPhone" type="tel" placeholder="01099606525"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>العميل</h2>
+      <div class="grid">
+        <div><label for="buyerName">اسم العميل</label><input id="buyerName" type="text" placeholder="اسم العميل أو الشركة"></div>
+        <div><label for="buyerTax">رقم التسجيل الضريبي للعميل</label><input id="buyerTax" type="text" inputmode="numeric" placeholder="اختياري"></div>
+        <div class="wide"><label for="buyerAddr">عنوان العميل</label><input id="buyerAddr" type="text" placeholder="اختياري"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الفاتورة</h2>
+      <div class="grid">
+        <div><label for="invNum">رقم الفاتورة</label><input id="invNum" type="text"></div>
+        <div><label for="invDate">التاريخ</label><input id="invDate" type="date"></div>
+        <div><label for="invDue">تاريخ الاستحقاق</label><input id="invDue" type="date"></div>
+        <div><label for="vat">نسبة الضريبة %</label><input id="vat" type="number" min="0" max="100" step="1" value="14"></div>
+        <div><label for="disc">خصم %</label><input id="disc" type="number" min="0" max="100" step="1" value="0"></div>
+        <div class="chk"><label><input id="exempt" type="checkbox"> معفاة من الضريبة</label></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>البنود</h2>
+      <div class="itemHead"><span>البيان</span><span>الكمية</span><span>سعر الوحدة</span><span>الإجمالي</span><span></span></div>
+      <div id="items"></div>
+      <button class="ghost addBtn" id="addItem" type="button">+ ضيف بند</button>
+    </div>
+
+    <div class="card">
+      <h2>ملاحظات</h2>
+      <textarea id="invNotes" rows="2" placeholder="شروط الدفع…"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="pdfBtn" type="button">نزّل PDF</button>
+      <button class="ghost" id="pngBtn" type="button">نزّل صورة PNG</button>
+      <span class="total" id="totalHint"></span>
+    </div>
+  </section>
+
+  <section class="previewWrap">
+    <div class="previewHead">معاينة الفاتورة</div>
+    <canvas id="sheet" width="1240" height="1754"></canvas>
+  </section>
+</main>
+
+<div class="dlrow">
+  <span class="dllabel">نزّل البرنامج على جهازك:</span>
+  <a class="dl" id="dlMacIntel" href="#">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="#">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="#">ويندوز</a>
+</div>
+
+<footer class="foot">
+  <span>مجاني بالكامل · بياناتك على جهازك · <b id="verTag">الإصدار 1.0.0</b></span>
+  <span class="credit">Designed by Mohamed Elaidy · 01099606525</span>
+</footer>
+
+<script src="app.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
