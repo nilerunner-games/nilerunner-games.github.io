@@ -1,18 +1,18 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "released": "2026-11-30",
-  "notes_ar": "تحديث 1.0.5: إصلاح زرار «تحقق من التحديثات» — كان بيرجّع «مش قادر أوصل للموقع» بسبب خطأ داخلي في الشريط، دلوقتي بيقولك «إنت على آخر إصدار» أو يطلع شريط النسخة الجديدة بزرار تحميل.",
+  "notes_ar": "تحديث 1.0.6: إصلاح الشاشة الفاضية في نسخة سطح المكتب (خطأ في ملف التحديث كان بيمنع الصفحة من التحميل)، وخانة كود الترخيص بقت بتقبل اللصق وتشيل المسافات والأسطر والعلامات تلقائي، ولينك الشراء بقى https://nilerunner-games.github.io/buy/?p=crm",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.5/Rahhal-Mac-Intel-1.0.5.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.5/Rahhal-Mac-AppleSilicon-1.0.5.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.5/Rahhal-Windows-1.0.5.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Mac-Intel-1.0.6.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Mac-AppleSilicon-1.0.6.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.6/Rahhal-Windows-1.0.6.zip",
     "android": "https://nilerunner-games.github.io/apps/crm/",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.5",
-  "buy": "https://nilerunner-games.github.io/buy/"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.6",
+  "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
