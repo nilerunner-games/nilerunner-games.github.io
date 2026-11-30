@@ -749,6 +749,8 @@
         if (st && st.ok) {
           DB.license = Object.assign({}, DB.license, { name: st.name || '', active: true, trial: false, expires: st.expires || null, token: DB.license && DB.license.token || 'desktop' });
           save();
+          if (typeof renderSettings === 'function') renderSettings();
+          if (typeof updateLicUI === 'function') updateLicUI();
           return;
         }
       }
