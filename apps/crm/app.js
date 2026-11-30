@@ -469,7 +469,7 @@
         args: ['بيانات ناقصة — جرّب تاني.', 'Missing details — try again.']
       };
       const m = msgs[reason] || msgs.invalid;
-      return { ok: false, reason, msg: lang === 'ar' ? m[0] : m[1] };
+      return { ok: false, reason, msg: m[0] };
     }
     const v = await verifyToken(res.token);
     if (!v.ok) {
