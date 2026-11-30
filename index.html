@@ -199,6 +199,7 @@ h2.sec,.detail{scroll-margin-top:80px}
 <h2 class="sec rv" id="apps"><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></h2>
 <p class="secsub rv"><span data-l="ar">تطبيقات مفيدة. مكتوب بصراحة اللي متاح واللي لسه.</span><span data-l="en">Useful apps. Anything not available yet is labeled honestly.</span></p>
 <div class="grid" id="grid-program"></div>
+<div class="adslot" id="ad-apps"></div>
 <div id="details-program"></div>
 <h3 class="sub2 rv"><span data-l="ar">التطبيقات حسب المنصة</span><span data-l="en">Apps by platform</span></h3>
 <div class="tabs" id="tabs-program"></div><div id="panel-program"></div>
@@ -296,6 +297,7 @@ var PLATS=[
 {id:"mac",ic:"Mac",name:{ar:"ماك",en:"Mac"},steps:{ar:["نزّل الملف وفك الضغط.","اتبع التعليمات المكتوبة جنب كل تطبيق.","لو ظهر تحذير من مطوّر غير معروف: كليك يمين > فتح."],en:["Download and unzip.","Follow the note next to each app.","If macOS warns about an unknown developer: right-click > Open."]},note:{ar:"التطبيقات مش موقّعة من Apple، فماك بيطلب تأكيد في أول مرة.",en:"Apps are not Apple-signed, so macOS asks you to confirm on first run."}},
 {id:"windows",ic:"Win",name:{ar:"ويندوز",en:"Windows"},steps:{ar:["نزّل ملف zip وفك الضغط.","شغّل الملف المكتوب جنب التطبيق.","لو ظهر SmartScreen: مزيد من المعلومات > تشغيل على أي حال."],en:["Download the zip and unzip it.","Run the file named next to the app.","If SmartScreen appears: More info > Run anyway."]},note:{ar:"التطبيقات مش موقّعة، فويندوز ممكن يعرض تحذير.",en:"Apps are unsigned, so Windows may show a warning."}}
 ];
+function adFrame(){var d='<!doctype html><html><body style="margin:0;background:transparent"><script>atOptions={"key":"267d9bc6e52cd2eb620fcb90afcc90bb","format":"iframe","height":250,"width":300,"params":{}};<\/script><script src="https://bellnewyork.org/22/267d9bc6e52cd2eb620fcb90afcc90bb"><\/script></body></html>';return '<div class="adslot"><small class="adl">'+"إعلان · Ad"+'</small><iframe title="ad" width="300" height="250" scrolling="no" frameborder="0" style="border:0;max-width:100%" loading="lazy" srcdoc="'+d.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></iframe></div>';}
 
 var L=localStorage.getItem("hubLang")||"ar",CUR=(location.hash||"").replace("#","");
 function T(o){return typeof o==="string"?o:(o[L]||o.en)}
@@ -368,6 +370,7 @@ function renderPage(a){
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"الوصف":"About")+'</h2><p>'+esc(T(a.desc))+'</p></div>';
  if(a.features)h+='<div class="pg-sec"><div class="feat">'+a.features[L].map(function(f){return '<div>'+esc(f)+'</div>'}).join("")+'</div></div>';
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"التحميل":"Download")+'</h2><div class="dl">'+a.downloads.map(function(x){return '<a class="btn '+(x.primary?"gold":"ghost")+'" href="'+x.href+'"><span class="ic">'+x.ic+'</span><span class="t"><b>'+esc(T(x.label))+'</b><small>'+esc(T(x.sub))+'</small></span></a>'}).join("")+'</div></div>';
+ if(a.status==="live")h+=adFrame();
  var soon=PLATS.filter(function(p){var x=a.platforms&&a.platforms[p.id];return x&&x.s!=="ready"});
  if(soon.length)h+='<p class="notes">'+soon.map(function(p){return esc(T(p.name))+": "+esc(T(a.platforms[p.id].note))}).join(" &middot; ")+'</p>';
  h+='<div class="pg-sec"><h2>'+(L==="ar"?"طريقة التثبيت":"How to install")+'</h2><div class="stepgrid">';
@@ -392,6 +395,8 @@ var DOCT=document.title;
 window.addEventListener("hashchange",route);
 if(PT.indexOf(CUR)>-1)TAB=CUR;
 render();route();
+
+try{var _aa=document.getElementById('ad-apps');if(_aa){_aa.outerHTML=adFrame();}}catch(e){}
 </script>
 </body>
 </html>
