@@ -9,6 +9,7 @@
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Mac-AppleSilicon-1.0.1.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.1/Rahhal-Windows-1.0.1.zip",
     "android": "https://nilerunner-games.github.io/apps/crm/",
+    "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
