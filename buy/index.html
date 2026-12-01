@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>اشتراك رحّال | Rahhal subscription - FreeZone</title>
-<meta name="description" content="اشترك في رحّال: تطبيق إدارة عملاء مكاتب السياحة. شهري 199 جنيه أو سنوي 1,500 جنيه. الدفع فودافون كاش أو إنستا باي، والتفعيل يدوي.">
-<meta name="robots" content="noindex"><link rel="icon" href="../../favicon.ico"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta name="theme-color" content="#0a0920">
+<title>الاشتراكات | Subscriptions - FreeZone</title>
+<meta name="description" content="صفحة اشتراك مستقلة لكل تطبيق مدفوع في FreeZone: رحّال وكاشد.">
+<meta name="robots" content="noindex"><link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0a0920">
 <style>
 :root{--bg:#0a0920;--card:#171447;--line:#ffffff1f;--gold:#ffcf5c;--teal:#2dd4bf;--txt:#f6efdb;--mut:#b4aed6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -5%,#4a2fa0aa,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,Roboto,sans-serif;line-height:1.7}
@@ -36,44 +36,21 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0}
 [data-en]{display:none}html.en [data-en]{display:inline}html.en [data-ar]{display:none}
 html.en .blk[data-en]{display:block}
 </style></head><body><div class="w">
-<div class="top"><a href="../../">&larr; FreeZone</a><button class="lang" id="lg">EN / عربي</button></div>
-<h1><span data-ar>اشتراك رحّال</span><span data-en>Rahhal subscription</span></h1>
-<p class="sub"><span data-ar>إدارة عملاء مكاتب السياحة والسفر — اشتراك سنوي أو شهري، تفعيل يدوي بكود.</span><span data-en>Travel office clients — monthly or yearly, activated manually with a code.</span></p>
+<div class="top"><a href="../">&larr; FreeZone</a><button class="lang" id="lg">EN / عربي</button></div>
+<h1><span data-ar>الاشتراكات</span><span data-en>Subscriptions</span></h1>
+<p class="sub"><span data-ar>كل تطبيق مدفوع له صفحة اشتراك خاصة به، بخططه وطلبه.</span><span data-en>Each paid app has its own subscription page with its own plans and order form.</span></p>
 
-<div class="card"><h2><span data-ar>اختر الخطة</span><span data-en>Pick a plan</span></h2>
-<div class="plans">
-<label class="plan on" id="pm"><input type="radio" name="pl" value="monthly" checked><div><span data-ar>شهري</span><span data-en>Monthly</span></div><div class="pr">199 <small>EGP</small></div><div class="note"><span data-ar>كل شهر</span><span data-en>per month</span></div></label>
-<label class="plan" id="py"><input type="radio" name="pl" value="yearly"><div><span data-ar>سنوي</span><span data-en>Yearly</span></div><div class="pr">1,500 <small>EGP</small></div><div class="note"><span class="tag"><span data-ar>أوفر</span><span data-en>Better value</span></span></div></label>
-</div>
-<p class="note"><span data-ar>الاشتراك ينتهي بعد مدته، والتجديد بإرسال كود جديد لك بعد الدفع مرة أخرى.</span><span data-en>The subscription ends after its period. To renew, pay again and we send a new code.</span></p></div>
+<a class="pick" href="crm/"><b>رحّال / Rahhal</b>
+<div class="ar"><span data-ar>إدارة عملاء مكاتب السياحة والسفر</span><span data-en>Travel office clients</span></div>
+<div class="pr2"><span data-ar>من 199 جنيه شهريًا</span><span data-en>from 199 EGP / month</span></div></a>
 
-<div class="card soon" id="soon"><h2><span data-ar>الاشتراك غير متاح حاليًا</span><span data-en>Subscriptions are paused</span></h2>
-<p class="note" style="margin:0"><span data-ar>لا تُحوّل أي مبلغ الآن: أوقفنا استقبال الطلبات الجديدة مؤقتًا وسيعود اشتراك رحّال قريبًا. التطبيقات المجانية على الموقع تعمل كما هي.</span><span data-en>Do not transfer any money now: new orders are temporarily paused and Rahhal subscriptions will be back soon. Free apps on the site keep working as usual.</span></p></div>
+<a class="pick" href="pos/"><b>كاشد / Kashed</b>
+<div class="ar"><span data-ar>كاشير ونقطة بيع وإدارة متجر</span><span data-en>Cashier / point of sale for your shop</span></div>
+<div class="pr2"><span data-ar>من 299 جنيه شهريًا</span><span data-en>from 299 EGP / month</span></div></a>
 
-<div class="card" id="pay" style="display:none"><h2><span data-ar>ادفع بإحدى الطريقتين</span><span data-en>Pay with one of these</span></h2>
-<div class="pay"><div><b>Vodafone Cash / فودافون كاش</b><code>01099606525</code></div><button class="cp" data-c="01099606525"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
-<div class="pay"><div><b>InstaPay / إنستا باي</b><code>Mo7amedel3aidy@instapay</code></div><button class="cp" data-c="Mo7amedel3aidy@instapay"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
-<p class="note"><span data-ar>حوّل قيمة الخطة بالظبط، واحتفظ برقم العملية أو لقطة شاشة التحويل.</span><span data-en>Transfer the exact plan amount and keep the transaction number or a screenshot.</span></p></div>
+<div class="card soon"><h2><span data-ar>الاشتراك غير متاح حاليًا</span><span data-en>Subscriptions are paused</span></h2>
+<p class="note" style="margin:0"><span data-ar>لا تُحوّل أي مبلغ الآن: أوقفنا استقبال الطلبات الجديدة مؤقتًا وسيعود الاشتراك قريبًا. كل التطبيقات المجانية على الموقع تعمل كما هي.</span><span data-en>Do not transfer any money now: new orders are temporarily paused and subscriptions will be back soon. All free apps on the site keep working as usual.</span></p></div>
 
-<div class="card" id="order" style="display:none"><h2><span data-ar>أرسل بيانات الطلب</span><span data-en>Send your order details</span></h2>
-<form id="f">
-<label><span data-ar>الاسم (يظهر داخل التطبيق ومربوط بالكود)</span><span data-en>Name (shown in the app, bound to the code)</span></label><input type="text" name="name" required>
-<label><span data-ar>رقم واتساب أو بريدك</span><span data-en>WhatsApp number or your email</span></label><input type="text" name="contact" required>
-<label><span data-ar>وسيلة الدفع</span><span data-en>Paid with</span></label><select name="wallet"><option>Vodafone Cash</option><option>InstaPay</option></select>
-<label><span data-ar>رقم العملية</span><span data-en>Transaction reference</span></label><input type="text" name="ref" required>
-<input type="hidden" name="plan" id="plan" value="monthly">
-<input type="hidden" name="product" value="tourism-crm">
-<input type="hidden" name="app" value="crm">
-<input type="hidden" name="access_key" value="68a98caf-cb87-4ba7-89d5-46c50f5842b6">
-<input type="hidden" name="subject" id="subj" value="طلب اشتراك Rahhal / Rahhal order (tourism-crm)">
-<input type="hidden" name="from_name" value="FreeZone Orders">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
-<button class="go" type="submit"><span data-ar>إرسال الطلب</span><span data-en>Send order</span></button>
-<p id="st" class="note"></p></form>
-<a class="wa" id="wa" href="https://wa.me/201099606525?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D8%AD%D9%91%D8%A7%D9%84%20%28%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%85%D9%83%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%29%20-%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A9%3A%20%D8%B4%D9%87%D8%B1%D9%8A%20199%20%D8%AC%D9%86%D9%8A%D9%87.%20%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20...%20%D9%88%D8%B3%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%3A%20...%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A9%3A%20..." target="_blank" rel="noopener"><span data-ar>أو راسلنا على واتساب</span><span data-en>Or message us on WhatsApp</span></a></div>
-
-<div class="card note"><span class="blk" data-ar>الدفع والتفعيل يدويان: بنراجع التحويل بنفسنا ثم نرسل لك كود التفعيل على واتساب أو البريد، وليس هناك تسليم تلقائي. منتج رقمي، لأي مشكلة تواصل على 01099606525.</span><span class="blk" data-en>Payment and activation are manual: we check your transfer ourselves, then send your activation code on WhatsApp or email. There is no automatic delivery. Digital product, contact 01099606525 for any problem.</span></div>
-<p class="note"><span data-ar>كل التطبيقات المدفوعة لها صفحة اشتراك خاصة بها.</span><span data-en>Each paid app has its own subscription page.</span></p>
 <footer>Designed by Mohamed Elaidy / تصميم محمد العايدي · 01099606525</footer></div>
 <script>
 var d=document;
@@ -81,13 +58,6 @@ function lang(en){d.documentElement.classList.toggle("en",en);d.documentElement.
 lang(!!(function(){try{return localStorage.getItem("buyEn")}catch(e){}})());
 var lg=d.getElementById("lg");if(lg)lg.onclick=function(){lang(!d.documentElement.classList.contains("en"))};
 
-var WAM='https://wa.me/201099606525?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D8%AD%D9%91%D8%A7%D9%84%20%28%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%85%D9%83%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%29%20-%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A9%3A%20%D8%B4%D9%87%D8%B1%D9%8A%20199%20%D8%AC%D9%86%D9%8A%D9%87.%20%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20...%20%D9%88%D8%B3%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%3A%20...%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A9%3A%20...',WAY='https://wa.me/201099606525?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D8%AD%D9%91%D8%A7%D9%84%20%28%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%85%D9%83%D8%A7%D8%AA%D8%A8%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%29%20-%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A9%3A%20%D8%B3%D9%86%D9%88%D9%8A%201%2C500%20%D8%AC%D9%86%D9%8A%D9%87.%20%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%20...%20%D9%88%D8%B3%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%3A%20...%20%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A9%3A%20...',cur="monthly",$=function(i){return d.getElementById(i)};
-$("subj").value="طلب اشتراك Rahhal / Rahhal order (tourism-crm)";
-d.querySelectorAll("input[name=pl]").forEach(function(r){r.onchange=function(){
-$("pm").classList.toggle("on",d.querySelector("input[name=pl][value=monthly]").checked);
-$("py").classList.toggle("on",d.querySelector("input[name=pl][value=yearly]").checked);
-cur=r.value;$("plan").value=r.value;$("wa").href=cur=="yearly"?WAY:WAM;}});
-d.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-c");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var x=d.createElement("textarea");x.value=t;d.body.appendChild(x);x.select();try{d.execCommand("copy")}catch(e){}x.remove()});b.textContent="✓";setTimeout(function(){b.textContent=d.documentElement.classList.contains("en")?"Copy":"نسخ"},1400)}});
-$("f").onsubmit=function(e){e.preventDefault();var en=d.documentElement.classList.contains("en"),st=$("st");st.className="note";st.textContent=en?"Sending...":"جاري الإرسال...";
-fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.fromEntries(new FormData($("f"))))}).then(function(r){return r.json()}).then(function(j){if(j.success){st.className="ok";st.textContent=en?"Order received. We will verify the transfer and send your code manually.":"وصلنا طلبك. سنراجع التحويل ونرسل لك الكود يدويًا."}else throw 0}).catch(function(){st.className="err";st.textContent=en?"Could not send. Please use the WhatsApp button.":"تعذر الإرسال. استخدم زر واتساب."})};
+var m=location.search.match(/[?&]p=(crm|pos)/);
+if(m)location.replace(m[1]+"/"+location.hash);
 </script></body></html>
