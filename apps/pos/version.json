@@ -2,21 +2,21 @@
   "app": "كاشير",
   "slug": "pos",
   "product_id": "pos-cashier",
-  "version": "1.0.8",
+  "version": "1.0.6",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.8: أيقونة البرنامج المثبّت بقت أيقونته المميزة (دوك/فايندر على ماك، أيقونة ويندوز، وأيقونات أندرويد بكل المقاسات) — نزّل النسخة الجديدة مرة واحدة عشان الأيقونة تتغير.",
+  "notes_ar": "رجوع للإصدار 1.0.6 بعد مشكلة شاشة فاضية في نسخة سطح المكتب على ماك.",
   "page": "https://nilerunner-games.github.io/apps/pos/",
   "web": "https://nilerunner-games.github.io/apps/pos/",
   "buy": "https://nilerunner-games.github.io/buy/?p=pos",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.8/Kashed-Mac-Intel-1.0.8.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.8/Kashed-Mac-AppleSilicon-1.0.8.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.8/Kashed-Windows-1.0.8.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.8/Kashed-Android-1.0.8.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Mac-Intel-1.0.6.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Mac-AppleSilicon-1.0.6.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Windows-1.0.6.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.6/Kashed-Android-1.0.6.apk",
     "ios": "https://nilerunner-games.github.io/apps/pos/",
     "web": "https://nilerunner-games.github.io/apps/pos/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.8"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.6"
 }
