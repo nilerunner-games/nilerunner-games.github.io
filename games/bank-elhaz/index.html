@@ -216,34 +216,40 @@ const STN=[19],UTL=[20];
 const buyable=i=>{const b=BD[i];return b&&(b.t=='prop'||b.t=='st'||b.t=='util')};
 /* كروت الحظ (luck) — نصوص أصلية */
 const CL=[
- {go:0,ar:'الحظ ابتسم لك! تقدّم إلى البداية وخذ ٢٥٠',en:'Luck smiles on you! Advance to Start and collect 250'},
- {go:28,ar:'كنز بنك الحظ في انتظارك: تقدّم إلى خانة الكنز',en:'The Luck Bank treasure awaits: advance to the Treasure corner'},
- {go:31,ar:'سهرة في بيروت! تقدّم إلى بيروت، ولو عديت بالبداية خذ ٢٥٠',en:'A night out in Beirut! Advance to Beirut; if you pass Start collect 250'},
- {go:34,ar:'رحلة العمر: تقدّم إلى القدس',en:'Trip of a lifetime: advance to Jerusalem'},
+ {each:50,ar:'حظك من السماء، رُزقت بطفل جميل: خذ ٥٠ جنيه من كل لاعب بدل هدية',en:'Luck from the sky, a beautiful baby: collect 50 from each player as a gift'},
+ {money:-100,ar:'أنت معجب بالأشياء الجميلة: ادفع ٥٠ جنيه ثمن ملابس جديدة لك و٥٠ أخرى لأسرتك',en:'You love beautiful things: pay 50 for new clothes and 50 more for your family'},
+ {money:-100,ar:'عندك أربعة أطفال: ادفع ٢٥ جنيه عن كل طفل مصاريف مدرسة',en:'You have four kids: pay 25 per child for school fees'},
+ {money:200,back:5,ar:'حصل صدام بسيارتك المؤمنة: تدفع لك شركة التأمين ٢٠٠ جنيه لتصليحها، وارجع ٥ خانات للخلف',en:'Your insured car crashed: the insurance pays you 200 for repairs, and go back 5 spaces'},
+ {fwd:4,half:1,ar:'تقدّم أربع خانات، لا تدفع غير نصف الإيجار لصاحب البلد',en:'Advance 4 squares; pay the owner only half the rent'},
+ {money:-100,ar:'أنت طبيب القلب: تبرعت بـ ١٠٠ جنيه للإسعاف',en:'You are a heart doctor: you donated 100 to the ambulance'},
+ {money:150,ar:'ربحت سحب الادخار: خذ ١٥٠ جنيه',en:'You won the savings draw: collect 150'},
+ {money:50,ar:'أنت وطني مخلص، ربحت جائزة كيف تخدم أمتك: خذ ٥٠ جنيه',en:'You are a loyal patriot, you won the serve-your-nation prize: collect 50'},
+ {each:30,ar:'عيد ميلادك: خذ من كل لاعب ٣٠ جنيه',en:'Your birthday: collect 30 from each player'},
+ {money:-100,ar:'أنت كثير الهزار: ادفع ١٠٠ جنيه',en:'You joke too much: pay 100'},
+ {money:100,ar:'أنت هادئ ومحب لأسرتك: خذ ١٠٠ جنيه مصاريف السفر',en:'You are calm and love your family: collect 100 travel money'},
+ {go:24,ar:'اجمع شملك بأهلك: اذهب إلى البحرين',en:'Family reunion: go to Bahrain'},
+ {go:0,ar:'أنت نشيط وسريع: اذهب إلى نقطة البداية واحصل على مكافأتك',en:'You are quick and sharp: go to Start and collect your reward'},
+ {jf:1,ar:'بطاقة أمان للخروج من السجن، احتفظ بها لحين الحاجة أو بيعها',en:'Safety card: get out of jail. Keep it until needed or sell it'},
+ {train:1,ar:'قطار الحظ: ادفع ١٠٠ واحتفظ بالكارت، يخرجك من السجن وقت ما تحب',en:'Luck Train: pay 100 and keep the card, it gets you out of jail anytime'},
  {near:'st',ar:'قطار الحظ وصل! تقدّم إلى محطة القطار، ولو عديت بالبداية خذ ٢٥٠',en:'The Luck Train arrived! Advance to the station; if you pass Start collect 250'},
  {back:3,ar:'نسيت محفظتك في البيت: ارجع ٣ خانات',en:'You forgot your wallet at home: go back 3 spaces'},
- {jf:1,ar:'ورقة معتمدة من بنك الحظ: إعفاء من السجن. احتفظ بها',en:'Official Luck Bank paper: jail exemption. Keep it'},
- {train:1,ar:'قطار الحظ: ادفع ١٠٠ واحتفظ بالكارت، يخرجك من السجن وقت ما تحب',en:'Luck Train: pay 100 and keep the card, it gets you out of jail anytime'},
- {money:100,ar:'لقيت كنز صغير في البلكونة: خذ ١٠٠',en:'You found a small treasure on the balcony: collect 100'},
- {money:-40,ar:'صلحت عربيتك عند الميكانيكي: ادفع ٤٠',en:'Car repair at the mechanic: pay 40'},
- {money:60,ar:'ربحت في مسابقة رمضان: خذ ٦٠',en:'You won a Ramadan contest: collect 60'},
- {rep:[40],ar:'موسم الأمطار خرّب مبانيك: ادفع ٤٠ عن كل مستوى مبنى',en:'Rainy season hit your buildings: pay 40 per building level'},
- {each:15,ar:'قسمت لعبتك القديمة على الكل: خذ ١٥ من كل لاعب',en:'You shared your old toys: collect 15 from each player'},
- {money:-100,ar:'غرامة تأخير إيصالات: ادفع ١٠٠',en:'Late bills penalty: pay 100'},
- {money:150,ar:'البنك أخطأ لصالحك: خذ ١٥٠',en:'Bank error in your favor: collect 150'}];
+ {rep:[40],ar:'موسم الأمطار خرّب مبانيك: ادفع ٤٠ عن كل مستوى مبنى',en:'Rainy season hit your buildings: pay 40 per building level'}];
 /* كروت المحكمة (court) — نصوص أصلية */
 const CK=[
- {jail:1,ar:'ثبتت إدانتك بالغش في النرد! إلى السجن مباشرة',en:'Convicted of dice cheating! Go straight to jail'},
- {money:-150,ar:'غرامة محكمة: ادفع ١٥٠',en:'Court fine: pay 150'},
- {money:-50,ar:'رسوم قضية قديمة: ادفع ٥٠',en:'Old case fees: pay 50'},
- {money:100,ar:'البراءة! تعويض من المحكمة: خذ ١٠٠',en:'Acquitted! Court compensation: collect 100'},
- {jf:1,ar:'القاضي أعطاك فرصة أخيرة: بطاقة إعفاء من السجن',en:'The judge gave you a last chance: jail exemption card'},
- {each:-20,ar:'دفعت تسوية لكل الخصوم: ادفع ٢٠ لكل لاعب',en:'You settled with everyone: pay 20 to each player'},
- {money:-100,ar:'أتعاب محاماة: ادفع ١٠٠',en:'Lawyer fees: pay 100'},
- {rep:[25],ar:'قرار إزالة وتعديل مباني: ادفع ٢٥ عن كل مستوى مبنى',en:'Building code order: pay 25 per building level'},
- {money:50,ar:'ربحت قضية التعويض: خذ ٥٠',en:'You won a compensation case: collect 50'},
- {back:2,ar:'استئناف القضية: ارجع خانتين',en:'Case appealed: go back 2 spaces'},
- {money:200,ar:'ورثت من عمك الثري: خذ ٢٠٠',en:'You inherited from your rich uncle: collect 200'}];
+ {jail:1,ar:'اذهب للسجن حالاً',en:'Go to jail at once'},
+ {each:25,ar:'ربحت قضيتك ضد زملائك: خذ ٢٥ جنيه من كل لاعب',en:'You won your case against the others: collect 25 from each player'},
+ {money:-15,ar:'ادفع ١٥ جنيه أتعاب محاماة',en:'Pay 15 lawyer fees'},
+ {money:200,ar:'ربحت قضية ضد البنك: خذ ٢٠٠ جنيه تعويض من البنك',en:'You won a case against the bank: collect 200 compensation'},
+ {repTier:[25,50,100],ar:'ادفع تصليحات: ١٠٠ جنيه عن كل سوق و٥٠ جنيه عن كل استراحة و٢٥ جنيه عن كل جراج',en:'Pay repairs: 100 per market, 50 per rest house, 25 per garage'},
+ {taxOwners:{sqs:[31,2,4],amt:50},ar:'خذ من أصحاب المدن الآتية: بيروت، الكويت، صنعاء — ٥٠ جنيه من كل واحد منهم',en:'Collect 50 from each owner of: Beirut, Kuwait, Sanaa'},
+ {money:-40,ar:'كسرت عمود النور بسيارتك: ادفع ٤٠ جنيه مخالفة',en:'You broke a light pole with your car: pay a 40 fine'},
+ {money:100,ar:'ربحت سحب الادخار: خذ ١٠٠ جنيه من البنك',en:'You won the savings draw: collect 100 from the bank'},
+ {money:-100,ar:'شاهد زور: ادفع ١٠٠ جنيه',en:'False witness: pay 100'},
+ {money:-50,ar:'ألقيت زبالة في الشارع: ادفع ٥٠ جنيه غرامة',en:'You littered in the street: pay a 50 fine'},
+ {skipNext:1,money:-50,ar:'أنت موقوف بتهمة إقلاق الراحة: اخسر دورك القادم وادفع ٥٠ جنيه',en:'Charged with disturbing the peace: lose your next turn and pay 50'},
+ {rep:[25],ar:'يُدفع للبنك ٢٥ جنيه عن كل جراج أو استراحة أو سوق تملكه',en:'Pay the bank 25 for every building level you own'},
+ {money:-150,ar:'خسرت قضيتك ضد البنك: ادفع ١٥٠ جنيه أتعاب محاكمة',en:'You lost your case against the bank: pay 150 court fees'},
+ {jf:1,ar:'القاضي أعطاك فرصة أخيرة: بطاقة إعفاء من السجن',en:'The judge gave you a last chance: jail exemption card'}];
 /* ================= UTIL / SFX ================= */
 let L=(localStorage.getItem('bh_lang')=='en')?'en':'ar';
 let mute=localStorage.getItem('bh_mute')=='1',ac=null;
@@ -390,10 +396,23 @@ function drawCard(kind){
 async function applyCard(c){
   hide('popCard');
   const pi=G.turn,p=cur();
+  if(c.payPrev){const n=G.players.length;let q=(pi-1+n)%n,g2=0;while((G.players[q].out||q==pi)&&g2++<n)q=(q-1+n)%n;
+    if(q!=pi&&!G.players[q].out)pay(pi,c.payPrev,q,p.name+(L=='en'?' paid ':' دفع ')+AR9(c.payPrev)+(L=='en'?' to ':' لـ ')+G.players[q].name)}
   if(c.go!==undefined){const from=p.pos;await teleport(pi,c.go,from>c.go)}
   else if(c.near){const list=c.near=='st'?STN:UTL;let t=list[0];for(const s of list){if((s-p.pos+35)%35<(t-p.pos+35)%35)t=s}await teleport(pi,t,true)}
-  else if(c.back){for(let s=0;s<c.back;s++){p.pos=(p.pos+34)%35;renderPawns();await sleep(STEP)}}
+  else if(c.sueNext){const n=G.players.length;let q=(pi+1)%n,g2=0;while((G.players[q].out||q==pi)&&g2++<n)q=(q+1)%n;
+    if(q!=pi&&!G.players[q].out)pay(q,c.sueNext,pi,G.players[q].name+(L=='en'?' paid ':' دفع ')+AR9(c.sueNext)+(L=='en'?' to ':' لـ ')+p.name)}
+  else if(c.perCity){let n=0;for(const i in p.own)if(BD[i].t=='prop')n++;const cost=n*c.perCity;
+    if(cost>0)pay(pi,cost,-1,p.name+(L=='en'?' paid ':' دفع ')+AR9(cost)+(L=='en'?' to the bank':' للبنك'));else pushLog(p.name+(L=='en'?' owns no cities: no payment.':' لا يملك مدناً: لا دفع.'))}
+  else if(c.back){if(c.money){if(c.money>0)SFX.get();p.money+=c.money}for(let s=0;s<c.back;s++){p.pos=(p.pos+34)%35;renderPawns();await sleep(STEP)}}
+  else if(c.fwd){for(let s2=0;s2<c.fwd;s2++){p.pos=(p.pos+1)%35;if(p.pos==0){p.money+=250;pushLog(p.name+(L=='en'?' passed Start +250':' مرّ بالبداية +٢٥٠'))}renderPawns();await sleep(STEP)}
+    if(c.half)G.halfRentOnce=1}
+  else if(c.repTier){let cost=0;for(const i in p.own){const o=p.own[i];const lv=o.b||0;if(lv>0)cost+=c.repTier[lv-1]}
+    if(cost>0)pay(pi,cost,-1,p.name+(L=='en'?' paid repairs ':' دفع إصلاحات ')+AR9(cost));else pushLog(p.name+(L=='en'?' has no buildings: no repairs.':' لا مباني لديه: لا إصلاحات.'))}
+  else if(c.taxOwners){for(let q=0;q<G.players.length;q++){if(q==pi||G.players[q].out)continue;
+      if(c.taxOwners.sqs.some(x=>G.players[q].own[x]))pay(q,c.taxOwners.amt,pi,G.players[q].name+(L=='en'?' paid ':' دفع ')+AR9(c.taxOwners.amt)+(L=='en'?' to ':' لـ ')+p.name)}}
   else if(c.jail){gotoJail(pi);await afterAction();return}
+  else if(c.skipNext){p.skip=1;if(c.money){p.money+=c.money;if(p.money<0)settle(pi,-1)}pushLog(p.name+(L=='en'?' will miss the next turn.':' سيفقد دوره القادم.'))}
   else if(c.jf){p.jf++;pushLog(p.name+(L=='en'?' kept a jail exemption card.':' احتفظ ببطاقة إعفاء من السجن.'))}
   else if(c.train){p.money-=100;p.jf++;pushLog(p.name+(L=='en'?' bought the Luck Train card (jail exit) -100':' اشترى كارت قطار الحظ (خروج من السجن) -١٠٠'));if(p.money<0)settle(pi,-1)}
   else if(c.money){if(c.money>0)SFX.get();p.money+=c.money;pushLog(p.name+': '+T(c));
@@ -417,7 +436,8 @@ async function resolvePostMove(){ // after card move: resolve landing square (no
   const ow=ownerOf(i);
   if(ow==-1){const p=cur();if(p.ai){aiBuy(i)}else{G.pending={kind:'buy',sq:i};showBuy(i)}return}
   if(ow==G.turn||G.players[ow].own[i].m||G.players[ow].jail){await afterAction();return}
-  const rent=rentOf(i,0);
+  let rent=rentOf(i,0);
+  if(G.halfRentOnce){rent=Math.floor(rent/2);G.halfRentOnce=0}
   pay(G.turn,rent,ow,cur().name+(L=='en'?' paid rent ':' دفع إيجار ')+AR9(rent)+(L=='en'?' to ':' لـ ')+G.players[ow].name+' ('+T(b)+')');
   await afterAction();
 }
@@ -472,6 +492,7 @@ function endTurn(){
     if(n==0)G.round++;
     if(!G.players[n].out)break}
   G.turn=n;
+  if(G.players[n].skip){G.players[n].skip=0;pushLog(G.players[n].name+(L=='en'?' misses this turn.':' يفقد هذا الدور.'));return endTurn()}
   checkWin();if(G.over)return;
   const p=cur();
   G.phase=p.jail?'jail':'roll';
