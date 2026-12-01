@@ -1,4 +1,4 @@
-:root{color-scheme:light}
+:root{color-scheme:light only}
 button{color:inherit}
 :root{
   --bg:#0a1120; --panel:#111c2f; --panel2:#152238; --line:#22314b; --text:#e9f0fb; --muted:#93a4bf;
