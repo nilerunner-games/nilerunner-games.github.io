@@ -142,6 +142,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
       <button class="ubtn" id="btnRoll">🎲 ارمِ النرد</button>
       <button class="ubtn green hidden" id="btnEnd">✔️ إنهاء الدور</button>
       <button class="ubtn white" id="btnManage">🏠 إدارة العقارات</button>
+      <button class="ubtn white hidden" id="btnDeal">🤝 تفاوض لشراء البلد</button>
       <button class="ubtn white" id="btnLoan">🏦 قرض من البنك</button>
       <button class="ubtn red hidden" id="btnQuit">انسحاب</button>
     </div>
@@ -153,6 +154,12 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
   </div>
 </div>
 <!-- ============ POPUPS ============ -->
+<div class="pop hidden" id="popDeal"><div class="card"><h2 id="dealTitle"></h2><div id="dealDeed"></div>
+ <div class="big" id="dealMsg"></div>
+ <div id="dealOfferRow"><input id="dealPrice" type="number" min="1" inputmode="numeric" style="width:130px;font-size:18px;padding:8px;text-align:center;border:2.5px solid var(--ink);border-radius:10px">
+ <button class="ubtn green" id="dealSend" style="width:auto;padding:8px 14px">📨 أرسل العرض</button></div>
+ <div id="dealAnsRow" class="hidden"><button class="ubtn green" id="dealYes">✔️ قبول</button> <button class="ubtn red" id="dealNo">✖️ رفض</button></div>
+ <button class="ubtn white" id="dealCancel">إلغاء</button></div></div>
 <div class="pop hidden" id="popBuy"><div class="card"><h2 id="buyTitle"></h2><div id="buyDeed"></div>
   <div class="row"><button class="ubtn green" id="buyYes">شراء</button><button class="ubtn red" id="buyNo">رفض</button></div></div></div>
 <div class="pop hidden" id="popCard"><div class="card"><h2 id="cardKind"></h2><div class="cardface" id="cardFace"><div class="big" id="cardText"></div></div>
@@ -181,7 +188,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <script>
 "use strict";
 /* ================= DATA ================= */
-const VERSION="1.1.1";
+const VERSION="1.2.0";
 const FAST=!!new URLSearchParams(location.search).get('fast');
 const STEP=FAST?8:130;
 const GC=['#c0392b','#1f6fd1','#1f2d8d','#2e9e4f','#b8860b','#f7931e','#e84393'];
@@ -525,6 +532,57 @@ function jailChoice(how){hide('popJail');const p=cur();
   else if(how=='card'){p.jf--;p.jail=0;p.jt=0;pushLog(p.name+(L=='en'?' used an exemption card.':' استخدم بطاقة الإعفاء.'));G.phase='roll';renderButtons();if(p.ai)aiStep()}
   else doRoll()}
 /* ================= END TURN ================= */
+/* ================= DEAL / NEGOTIATION ================= */
+function dealCityValue(i){const b=BD[i];let v=b.p;if(b.t=='st')v=200;if(b.t=='util')v=150;
+ const pi=ownerOf(i);if(pi>=0&&b.g!==undefined&&ownsGroup(pi,b.g))v=Math.round(v*1.35);return v}
+function aiDealAnswer(i,price,oi){const v=dealCityValue(i);const ai=G.players[oi];
+ const need=ai.money<300?1.1:1.4;
+ if(price>=v*need)return{ok:1};
+ if(price>=v*.85)return{ok:0,counter:Math.round(v*(need+.15))};
+ return{ok:0}}
+function execTrade(by,sq,price){const ow=ownerOf(sq);if(ow<0||by<0)return;
+ G.players[by].money-=price;G.players[ow].money+=price;
+ G.players[by].own[sq]=G.players[ow].own[sq];delete G.players[ow].own[sq];
+ SFX.buy();pushLog((L=='en'?'Deal! ':'صفقة! ')+G.players[by].name+(L=='en'?' bought ':' اشترى ')+T(BD[sq])+(L=='en'?' from ':' من ')+G.players[ow].name+(L=='en'?' for ':' بـ ')+AR9(price));
+ G.deal=null;hide('popDeal');renderAll()}
+function openDeal(){const i=cur().pos;if(!buyable(i))return;const ow=ownerOf(i);if(ow<0||ow==G.turn)return;
+ const o=G.players[ow].own[i];if(o&&o.b>0){toast(L=='en'?'Cannot negotiate a built city':'لا يمكن التفاوض على بلد عليها مباني');return}
+ $('dealTitle').textContent=(L=='en'?'Negotiate: ':'تفاوض على: ')+T(BD[i]);
+ $('dealDeed').innerHTML=deedHTML(i);
+ $('dealMsg').innerHTML=(L=='en'?'Owner: ':'المالك: ')+'<b style="color:'+PCOL[G.players[ow].col]+'">'+G.players[ow].name+'</b>'+(L=='en'?' — name your price:':' — اكتب عرضك:');
+ $('dealPrice').value=Math.round(BD[i].p*1.2);
+ $('dealOfferRow').classList.remove('hidden');$('dealAnsRow').classList.add('hidden');
+ G.deal={sq:i,with:ow,by:G.turn,stage:'offer'};show('popDeal')}
+function dealOffer(price){const d=G.deal;if(!d)return;const by=d.by,oi=d.with,i=d.sq;
+ if(!(price>0)){toast(L=='en'?'Enter a price':'اكتب مبلغًا');return}
+ if(price>G.players[by].money){toast(L=='en'?'Not enough money':'رصيدك لا يكفي');return}
+ if(MP&&MP.online()&&!MP.isHost()){hide('popDeal');MP.send({k:'offer',sq:i,price});toast(L=='en'?'Offer sent…':'تم إرسال العرض…');return}
+ hostDeal(by,i,price)}
+function hostDeal(by,i,price){const ow=ownerOf(i);if(ow<0||ow==by)return;
+ const owner=G.players[ow];
+ if(owner.ai){const r=aiDealAnswer(i,price,ow);
+  if(r.ok){execTrade(by,i,price);if(MP&&MP.online())MP.dealNotify(by,(L=='en'?'Deal accepted!':'قبل المالك العرض!'))}
+  else if(r.counter){G.deal={sq:i,with:ow,by,stage:'counter',price:r.counter};
+   if(MP&&MP.online()&&MP.isHost()&&by!=G.turn&&MP.bySeat(by)!==undefined){MP.dealCounter(by,i,r.counter)}
+   else{$('dealMsg').innerHTML='<b style="color:'+PCOL[owner.col]+'">'+owner.name+'</b>'+(L=='en'?' counters with ':' يريد ')+'<b>'+AR9(r.counter)+'</b>';
+    $('dealOfferRow').classList.add('hidden');$('dealAnsRow').classList.remove('hidden');
+    G.deal={sq:i,with:ow,by:G.turn,stage:'counter',price:r.counter};show('popDeal')}}
+  else{pushLog(owner.name+(L=='en'?' refused the offer.':' رفض العرض.'));toast(owner.name+(L=='en'?' refused':' رفض العرض'));hide('popDeal');if(MP&&MP.online())MP.dealNotify(by,owner.name+(L=='en'?' refused':' رفض العرض'))}}
+ else{ // human owner: ask them (same device or online seat)
+  G.deal={sq:i,with:ow,by,stage:'ask',price};
+  if(MP&&MP.online()&&MP.isHost()){MP.dealAsk(ow,by,i,price)}
+  else{$('dealTitle').textContent=(L=='en'?'Offer for ':'عرض على ')+T(BD[i]);
+   $('dealMsg').innerHTML='<b style="color:'+PCOL[G.players[by].col]+'">'+G.players[by].name+'</b>'+(L=='en'?' offers ':' يعرض ')+'<b>'+AR9(price)+'</b>'+(L=='en'?' — ':' — ')+'<b style="color:'+PCOL[owner.col]+'">'+owner.name+'</b>'+(L=='en'?', do you accept?':'، هل تقبل؟');
+   $('dealOfferRow').classList.add('hidden');$('dealAnsRow').classList.remove('hidden');show('popDeal')}}}
+function dealAnswer(yes){const d=G.deal;if(!d)return;
+ if(MP&&MP.online()&&!MP.isHost()){hide('popDeal');MP.send({k:'dealAns',yes});return}
+ if(yes&&(d.stage=='counter'||d.stage=='ask'))execTrade(d.by,d.sq,d.price);
+ else{pushLog((L=='en'?'Offer refused.':'تم رفض العرض.'));G.deal=null;hide('popDeal');renderAll()}}
+$('btnDeal').onclick=()=>openDeal();
+$('dealSend').onclick=()=>dealOffer(parseInt($('dealPrice').value)||0);
+$('dealCancel').onclick=()=>{G.deal=null;hide('popDeal')};
+$('dealYes').onclick=()=>dealAnswer(true);
+$('dealNo').onclick=()=>dealAnswer(false);
 function endTurn(){
   if(!G||G.over)return;
   G.dbl=0;G.pending=null;
@@ -683,6 +741,8 @@ function renderButtons(){
   $('btnRoll').classList.toggle('hidden',!(can&&G.phase=='roll'));
   $('btnEnd').classList.toggle('hidden',!(can&&G.phase=='end'));
   $('btnRoll').disabled=!(can&&G.phase=='roll');
+  const dpi=G.players[G.turn].pos,dow=buyable(dpi)?ownerOf(dpi):-1,dob=dow>=0&&G.players[dow].own[dpi];
+  $('btnDeal').classList.toggle('hidden',!(human&&mine&&G.phase=='end'&&dow>=0&&dow!=G.turn&&!(dob&&dob.b>0)));
   $('btnManage').disabled=!human||!mine;
   $('btnLoan').disabled=!human||!mine;
   $('turnInfo').innerHTML=G.over?(L=='en'?'Game over':'انتهت اللعبة'):
@@ -703,12 +763,12 @@ function renderAll(){if(!G)return;renderPlayers();renderPawns();renderButtons();
 const show=id=>$(id).classList.remove('hidden'),hide=id=>$(id).classList.add('hidden');
 $('buyYes').onclick=()=>buyAnswer(true);
 $('buyNo').onclick=()=>buyAnswer(false);
-$('cardOk').onclick=()=>{if(MP&&!MP.isHost()&&MP.mySeat()==G.turn){MP.send({k:'cardok'})}else applyCard(G.pending.card)};
+$('cardOk').onclick=()=>{if(MP&&MP.online()&&!MP.isHost()&&MP.mySeat()==G.turn){MP.send({k:'cardok'})}else applyCard(G.pending.card)};
 $('jailRoll').onclick=()=>jailChoice('roll');
 $('jailPay').onclick=()=>jailChoice('pay');
 $('jailCard').onclick=()=>jailChoice('card');
-$('btnRoll').onclick=()=>{if(MP&&!MP.isHost()){MP.send({k:'roll'});return}doRoll()};
-$('btnEnd').onclick=()=>{if(MP&&!MP.isHost()){MP.send({k:'end'});return}endTurn()};
+$('btnRoll').onclick=()=>{if(MP&&MP.online()&&!MP.isHost()){MP.send({k:'roll'});return}doRoll()};
+$('btnEnd').onclick=()=>{if(MP&&MP.online()&&!MP.isHost()){MP.send({k:'end'});return}endTurn()};
 $('btnManage').onclick=()=>{if(cur().ai)return;openManage()};
 $('manageClose').onclick=()=>hide('popManage');
 $('btnLoan').onclick=()=>{if(cur().ai)return;openLoan()};

@@ -43,8 +43,19 @@ function hostAct(a){
     case 'unmort':actUnmort(a.i);break;
     case 'loan':loanTake();break;
     case 'repay':loanPay();break;
+    case 'offer':hostDeal(si,a.sq,a.price);break;
+    case 'dealAns':dealAnswer(a.yes);break;
   }
 }
+// ---- host deal helpers (called from index.html engine) ----
+window.MP_API={
+ isHost:()=>isHost,
+ bySeat:pi=>pi, // seat index == player index on host
+ dealNotify:(pi,txt)=>{const c=conns[pi-1];if(c&&c.open)try{c.send({t:'dealRes',txt})}catch(e){}},
+ dealCounter:(pi,sq,price)=>{const c=conns[pi-1];if(c&&c.open)try{c.send({t:'dealCounter',sq,price})}catch(e){}},
+ dealAsk:(ow,by,sq,price)=>{const c=conns[ow-1];if(c&&c.open){try{c.send({t:'dealAsk',sq,price,by})}catch(e){}}
+  else{/* owner is the host device */}}
+};
 // ---- guest ----
 function joinGame(cd){
   cd=cd.toUpperCase().trim();
@@ -56,6 +67,16 @@ function joinGame(cd){
       else if(m.t=='full'){toast(L=='en'?'Game already started':'اللعبة بدأت بالفعل')}
       else if(m.t=='start'){G=m.G;ME=seat>=0?seat:MP_lobby.length-1;hide('popMp');enterGame()}
       else if(m.t=='st'){if($('game').classList.contains('hidden'))return;G=m.G;renderAllGuest()}
+      else if(m.t=='dealAsk'){G=m.G||G;window.__deal={sq:m.sq,price:m.price,by:m.by,stage:'ask',with:seat};
+        $('dealTitle').textContent=(L=='en'?'Offer for ':'عرض على ')+T(BD[m.sq]);
+        $('dealDeed').innerHTML=deedHTML(m.sq);
+        $('dealMsg').innerHTML=(L=='en'?'Player ':'لاعب ')+(m.by+1)+(L=='en'?' offers ':' يعرض ')+'<b>'+AR9(m.price)+'</b>'+(L=='en'?' — do you accept?':' — هل تقبل؟');
+        $('dealOfferRow').classList.add('hidden');$('dealAnsRow').classList.remove('hidden');show('popDeal')}
+      else if(m.t=='dealCounter'){$('dealTitle').textContent=(L=='en'?'Negotiate: ':'تفاوض على: ')+T(BD[m.sq]);
+        $('dealDeed').innerHTML=deedHTML(m.sq);
+        $('dealMsg').innerHTML=(L=='en'?'Owner counters with ':'المالك يريد ')+'<b>'+AR9(m.price)+'</b>';
+        $('dealOfferRow').classList.add('hidden');$('dealAnsRow').classList.remove('hidden');show('popDeal')}
+      else if(m.t=='dealRes'){toast(m.txt)}
     });
     hostConn.on('close',()=>{toast(L=='en'?'Host left the room':'المضيف غادر الغرفة');setTimeout(()=>location.reload(),1500)})});
   peer.on('error',e=>{if(e.type=='peer-unavailable')toast(L=='en'?'Room not found':'الغرفة غير موجودة');else toast((L=='en'?'Connection error: ':'خطأ في الاتصال: ')+e.type)});
@@ -81,15 +102,24 @@ function guestWire(){
   $('jailCard').onclick=()=>send({k:'jail',how:'card'});
   window.actBuild=i=>send({k:'build',i});window.actSellB=i=>send({k:'sellb',i});
   window.actMort=i=>send({k:'mort',i});window.actUnmort=i=>send({k:'unmort',i});
+  $('btnDeal').onclick=()=>{const i=G?G.players[G.turn].pos:-1;if(i>=0&&buyable(i)&&ownerOf(i)>=0&&ownerOf(i)!=G.turn){
+    $('dealTitle').textContent=(L=='en'?'Negotiate: ':'تفاوض على: ')+T(BD[i]);$('dealDeed').innerHTML=deedHTML(i);
+    $('dealMsg').innerHTML=(L=='en'?'Owner: ':'المالك: ')+G.players[ownerOf(i)].name;
+    $('dealPrice').value=Math.round(BD[i].p*1.2);$('dealOfferRow').classList.remove('hidden');$('dealAnsRow').classList.add('hidden');show('popDeal')}};
+  $('dealSend').onclick=()=>{hide('popDeal');send({k:'offer',sq:G.players[G.turn].pos,price:parseInt($('dealPrice').value)||0})};
+  $('dealCancel').onclick=()=>hide('popDeal');
+  $('dealYes').onclick=()=>{hide('popDeal');send({k:'dealAns',yes:true})};
+  $('dealNo').onclick=()=>{hide('popDeal');send({k:'dealAns',yes:false})};
   $('loanTake').onclick=()=>{send({k:'loan'});hide('popLoan')};
   $('loanPay').onclick=()=>{send({k:'repay'});hide('popLoan')};
 }
 function send(o){if(hostConn&&hostConn.open)hostConn.send({t:'act',a:o})}
+MP={isHost:()=>isHost,mySeat:()=>seat,send,online:()=>!!peer,dealNotify:(pi,t)=>MP_API.dealNotify(pi,t),dealCounter:(pi,sq,pr)=>MP_API.dealCounter(pi,sq,pr),dealAsk:(ow,by,sq,pr)=>MP_API.dealAsk(ow,by,sq,pr),bySeat:pi=>pi};
 function renderLobby(){$('mpList').innerHTML=(MP_lobby||[]).map((p,i)=>'<div class="pl"><span class="dot" style="background:'+PCOL[i%6]+'"></span>'+p.name+'</div>').join('')}
 let MP_lobby=[];
 $('mpLeave').onclick=()=>{try{peer&&peer.destroy()}catch(e){}hide('popMp')};
 // menu buttons
 $('btnHost').onclick=()=>hostGame(parseInt($('roundCap').value));
 $('btnJoinGo').onclick=()=>{const cd=$('joinCode').value;if(cd.trim().length>=3)joinGame(cd);guestWire()};
-window.MP={isHost:()=>isHost,mySeat:()=>seat,send};
+
 })();
