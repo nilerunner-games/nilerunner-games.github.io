@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'pos-v3';
+const CACHE = 'pos-v4';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './update.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (e) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => caches.match('./index.html')).then((r) => r || Response.error()))
   );
 });
 
