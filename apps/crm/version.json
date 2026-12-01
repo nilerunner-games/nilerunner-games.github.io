@@ -1,25 +1,19 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.13: التحديث بقى من جوه البرنامج (بينزّل ويتحقق ويشتغل لوحده)، وأيقونة البرنامج المثبّت بقت أيقونة رحّال.",
+  "notes_ar": "تحديث 1.0.15: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.13/Rahhal-Mac-Intel-1.0.13.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.13/Rahhal-Mac-AppleSilicon-1.0.13.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.13/Rahhal-Windows-1.0.13.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.13/Rahhal-Android-1.0.13.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.15/Rahhal-Mac-Intel-1.0.15.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.15/Rahhal-Mac-AppleSilicon-1.0.15.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.15/Rahhal-Windows-1.0.15.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.15/Rahhal-Android-1.0.15.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.13",
-  "buy": "https://nilerunner-games.github.io/buy/?p=crm",
-  "bundle": {
-    "url": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.13/bundle-1.0.14.json",
-    "sha256": "7ad5c49e54bc6538976979b70f1489a1ccada2c362908c56b8f1f17287e056a2",
-    "sig": "gYmr03YTiAGeYRFkZdQi/wZw7ZIWwKIVn0pP3hqniO/8Mpe0bgwlhuyn3BvGCCQ/xW2beSc6xMc4rkxNFe7yAA==",
-    "version": "1.0.14"
-  }
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.15",
+  "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
