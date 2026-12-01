@@ -519,7 +519,7 @@
       const g = ctx.createLinearGradient(0, y, 0, y + bh);
       g.addColorStop(0, '#f5c76a'); g.addColorStop(1, '#8a6a24');
       ctx.fillStyle = g; ctx.fillRect(x, y, Math.max(4, bw - 8), bh);
-      ctx.fillStyle = '#93a4bf'; ctx.font = '10px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(); ctx.font = '10px Segoe UI'; ctx.textAlign = 'center';
       ctx.fillText(k.slice(5), x + bw / 2, h - 8);
     });
     $('chartNote').textContent = keys.length ? 'آخر ' + keys.length + ' يوم · أعلى يوم ' + money(max) : 'مفيش بيانات في الفترة دي.';
@@ -738,6 +738,7 @@
     $('mClose').addEventListener('click', closeModal);
     $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
     window.addEventListener('resize', () => { if (view === 'reports') renderReports(); });
+    window.addEventListener('themechange', () => { if (view === 'reports') renderReports(); });
   }
 
   /* ------------------------------ إقلاع ------------------------------ */
