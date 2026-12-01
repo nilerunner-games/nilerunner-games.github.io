@@ -265,5 +265,5 @@ $('clear').addEventListener('click', () => {
 paintTab();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  /* sw registration lives in update.js (http/https only) */
 }
