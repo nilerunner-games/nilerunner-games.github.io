@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سيرتي — صانع السيرة الذاتية المتوافق مع أنظمة التوظيف</title>
+<meta name="description" content="اعمل سيرتك الذاتية بالعربي أو الإنجليزي في دقايق، بتنسيق نظيف متوافق مع أنظمة فرز السير (ATS)، وصدّرها PDF نصي. مجاناً، بدون حساب، بياناتك على جهازك بس.">
+<meta name="theme-color" content="#0f2a43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="appName">سيرتي</h1><p data-i18n="tagline">سيرة ذاتية نظيفة تعدّي أنظمة الفرز</p></div></div>
+  <div class="actions">
+    <span id="curVer" class="ver"></span>
+    <button id="checkUpdBtn" class="ghost" type="button" data-i18n="checkUpd">التحديثات</button>
+    <span id="updStatus" class="ver"></span>
+    <button id="uiLang" class="ghost" type="button">EN</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="edit" class="on" data-i18n="tabEdit">البيانات</button>
+  <button data-tab="preview" data-i18n="tabPrev">المعاينة</button>
+</nav>
+<main class="layout" data-show="edit" id="layout">
+<section class="pane form" id="paneEdit">
+  <div class="card">
+    <h2 data-i18n="design">الشكل واللغة</h2>
+    <div class="row">
+      <label><span data-i18n="cvLang">لغة السيرة</span>
+        <select id="cvLang"><option value="ar">العربية / Arabic</option><option value="en">English / إنجليزي</option></select></label>
+      <label><span data-i18n="tpl">القالب</span>
+        <select id="tpl"><option value="classic" data-i18n="tplClassic">كلاسيك</option><option value="modern" data-i18n="tplModern">عصري</option><option value="compact" data-i18n="tplCompact">مضغوط</option></select></label>
+      <label><span data-i18n="accent">اللون</span>
+        <select id="accent"><option value="#1f4e79" data-i18n="col1">أزرق</option><option value="#1b6b4a" data-i18n="col2">أخضر</option><option value="#7a2e3a" data-i18n="col3">عنابي</option><option value="#333333" data-i18n="col4">رمادي غامق</option></select></label>
+    </div>
+    <p class="hint" data-i18n="atsNote">القوالب كلها عمود واحد ونص حقيقي بدون صور أو جداول، عشان أنظمة التوظيف تقرأها صح.</p>
+  </div>
+  <div class="card"><h2 data-i18n="secPersonal">البيانات الشخصية</h2>
+    <div class="row">
+      <label><span data-i18n="fName">الاسم الكامل</span><input id="p_name" autocomplete="name"></label>
+      <label><span data-i18n="fTitle">المسمى الوظيفي</span><input id="p_title"></label>
+      <label><span data-i18n="fEmail">الإيميل</span><input id="p_email" type="email" dir="ltr" autocomplete="email"></label>
+      <label><span data-i18n="fPhone">رقم الموبايل</span><input id="p_phone" type="tel" dir="ltr" autocomplete="tel"></label>
+      <label><span data-i18n="fCity">المدينة، الدولة</span><input id="p_city"></label>
+      <label><span data-i18n="fLink">لينكدإن أو موقع (اختياري)</span><input id="p_link" dir="ltr"></label>
+    </div></div>
+  <div class="card"><h2 data-i18n="secSummary">نبذة مختصرة</h2>
+    <label><textarea id="summary" rows="4" maxlength="600"></textarea></label>
+    <p class="hint" data-i18n="sumHint">من 2 إلى 4 سطور عن خبرتك وأهم ما تقدمه. اكتبها بنفسك بكلامك.</p></div>
+  <div class="card"><h2 data-i18n="secExp">الخبرات</h2><div id="expList"></div><button class="add" type="button" data-add="exp" data-i18n="addExp">+ أضف خبرة</button></div>
+  <div class="card"><h2 data-i18n="secEdu">التعليم</h2><div id="eduList"></div><button class="add" type="button" data-add="edu" data-i18n="addEdu">+ أضف مؤهل</button></div>
+  <div class="card"><h2 data-i18n="secSkills">المهارات</h2>
+    <label><textarea id="skills" rows="2"></textarea></label>
+    <p class="hint" data-i18n="skillsHint">افصل بين المهارات بفاصلة أو سطر جديد.</p></div>
+  <div class="card"><h2 data-i18n="secLangs">اللغات</h2><div id="langList"></div><button class="add" type="button" data-add="langs" data-i18n="addLang">+ أضف لغة</button></div>
+  <div class="card"><h2 data-i18n="secCourses">كورسات وشهادات</h2><div id="courseList"></div><button class="add" type="button" data-add="courses" data-i18n="addCourse">+ أضف كورس</button></div>
+  <div class="card data">
+    <h2 data-i18n="secData">بياناتك</h2>
+    <p class="hint" data-i18n="dataNote">كل بياناتك بتتحفظ على جهازك بس، ومفيش حاجة بتترفع لأي سيرفر.</p>
+    <div class="row"><button id="expJson" class="ghost" type="button" data-i18n="backup">نسخة احتياطية</button>
+    <label class="ghost filebtn"><span data-i18n="restore">استرجاع نسخة</span><input id="impJson" type="file" accept=".json,application/json" hidden></label>
+    <button id="clearAll" class="ghost danger" type="button" data-i18n="clear">مسح كل البيانات</button></div>
+  </div>
+</section>
+<section class="pane prev" id="panePrev">
+  <div class="card ats"><h2 data-i18n="atsTitle">فحص التوافق مع أنظمة التوظيف</h2>
+    <div class="score"><div class="bar"><i id="scoreBar"></i></div><b id="scoreTxt">0%</b></div>
+    <ul id="atsList"></ul></div>
+  <div class="tools">
+    <button id="printBtn" class="primary" type="button" data-i18n="pdf">⬇ حفظ PDF</button>
+    <button id="txtBtn" class="ghost" type="button" data-i18n="txt">نص عادي (.txt)</button>
+    <button id="docBtn" class="ghost" type="button" data-i18n="doc">ملف Word (.doc)</button>
+  </div>
+  <p class="hint" data-i18n="pdfHint">في نافذة الطباعة اختار «حفظ كـ PDF» وشيل «Headers and footers». الـPDF بيطلع نص حقيقي ينفع للنسخ والفرز.</p>
+  <div class="paperWrap"><div class="paperBox" id="paperBox"><article id="cv" class="paper"></article></div></div>
+</section>
+</main>
+<footer class="foot"><span data-i18n="credit">تصميم محمد العايدي · 01099606525</span></footer>
+<script src="update.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
