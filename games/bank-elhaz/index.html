@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بنك الحظ | FreeZone</title>
 <meta name="description" content="لعبة بنك الحظ: لوحة، نرد، عواصم، شراء وإيجار وبناء. العب فردي أو أونلاين مع أصحابك مجاناً.">
@@ -130,6 +132,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
  .die{width:34px;height:34px}
  #turnInfo{font-size:14px}}
 </style>
+<style>:root{color-scheme:light}</style>
 </head>
 <body>
 <!-- ============ MENU ============ -->
@@ -216,7 +219,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <script>
 "use strict";
 /* ================= DATA ================= */
-const VERSION="1.3.1";
+const VERSION="1.3.2";
 const FAST=!!new URLSearchParams(location.search).get('fast');
 const STEP=FAST?8:130;
 const GC=['#c0392b','#29b6f6','#1f6fd1','#2e9e4f','#e6c200','#f7931e','#9c27b0','#1f2d8d'];
