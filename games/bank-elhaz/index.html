@@ -42,13 +42,24 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 .bld{position:absolute;bottom:10px;inset-inline-start:2px;display:flex;gap:1px}
 .bld i{width:7px;height:7px;background:#2e7d32;border:1px solid var(--ink);border-radius:1px}
 .bld i.tri{width:0;height:0;background:none;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--red);border-radius:0}
+.bld i.slot{width:8px;height:8px;background:#fffdf5;border:1.2px solid var(--ink);border-radius:1px;opacity:.92}
+.bld i.slot.on{background:#2e7d32}
+.bld i.slot.tri{width:0;height:0;background:none;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #b9b2a0;border-radius:0}
+.bld i.slot.tri.on{background:none;border-bottom-color:var(--red)}
 .mort{position:absolute;inset:0;background:rgba(120,120,120,.45);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900;transform:rotate(-18deg)}
 #center{position:absolute;top:12.5%;left:10%;right:10%;bottom:12.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
 #center>*{pointer-events:auto}
 .bankArt{width:52%;max-width:280px}
 #diceRow{display:flex;gap:10px;margin:10px 0}
-.die{width:52px;height:52px;background:#fff;border:3px solid var(--ink);border-radius:10px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.die i{background:var(--ink);border-radius:50%;visibility:hidden}
+.die{width:52px;height:52px;background:linear-gradient(145deg,#ef4444,#b91c1c);border:3px solid var(--ink);border-radius:10px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.die i{background:#fff;border-radius:50%;visibility:hidden;box-shadow:inset 0 0 2px rgba(0,0,0,.4)}
+.cLogo{font-size:min(7.5vw,56px);font-weight:900;color:#e11d48;text-shadow:2px 2px 0 #7b1fa2,4px 5px 0 rgba(0,0,0,.18);line-height:1.1}
+.cSub{font-size:min(2.8vw,14px);font-weight:800;color:#7b1fa2;margin-top:2px}
+.deck{position:absolute;width:92px;height:66px;background:repeating-linear-gradient(45deg,#0d9488 0 7px,#0f766e 7px 14px);border:3px solid var(--ink);border-radius:9px;box-shadow:3px 3px 0 #0b4f4a,6px 6px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:13px;text-shadow:1px 1px 0 #064e3b;pointer-events:none;gap:1px}
+.deck span{font-size:12px}
+.dkC{top:1%;right:4%;transform:rotate(6deg)}
+.dkL{bottom:2%;left:4%;transform:rotate(-6deg)}
+.chipRow{display:flex;flex-wrap:wrap;gap:1.5px;max-width:90px}
 .die i.on{visibility:visible}
 #diceRow{perspective:420px}
 .die{transform-style:preserve-3d}
@@ -162,6 +173,8 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
  <button class="ubtn white" id="dealCancel">إلغاء</button></div></div>
 <div class="pop hidden" id="popBuy"><div class="card"><h2 id="buyTitle"></h2><div id="buyDeed"></div>
   <div class="row"><button class="ubtn green" id="buyYes">شراء</button><button class="ubtn red" id="buyNo">رفض</button></div></div></div>
+<div class="pop hidden" id="popBuild"><div class="card"><h2 id="buildTitle"></h2><div class="big" id="buildInfo"></div>
+  <div class="row"><button class="ubtn green" id="buildYes">ابنِ</button><button class="ubtn red" id="buildNo">لاحقاً</button></div></div></div>
 <div class="pop hidden" id="popCard"><div class="card"><h2 id="cardKind"></h2><div class="cardface" id="cardFace"><div class="big" id="cardText"></div></div>
   <button class="ubtn" id="cardOk">حسناً</button></div></div>
 <div class="pop hidden" id="popJail"><div class="card"><h2>🔒 السجن</h2><div class="big" id="jailInfo"></div>
@@ -188,10 +201,10 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <script>
 "use strict";
 /* ================= DATA ================= */
-const VERSION="1.2.0";
+const VERSION="1.3.0";
 const FAST=!!new URLSearchParams(location.search).get('fast');
 const STEP=FAST?8:130;
-const GC=['#c0392b','#1f6fd1','#1f2d8d','#2e9e4f','#b8860b','#f7931e','#e84393'];
+const GC=['#c0392b','#29b6f6','#1f6fd1','#2e9e4f','#e6c200','#f7931e','#9c27b0','#1f2d8d'];
 const BC=i=>Math.ceil(BD[i].p*0.5);                 // build cost per level (per city)
 const PCOL=['#e11d48','#2563eb','#16a34a','#9333ea','#d97706','#0d9488'];
 const PNAM=['الأحمر','الأزرق','الأخضر','البنفسجي','البرتقالي','التركواز'];
@@ -204,36 +217,36 @@ const BD=[
  {t:'court'},
  P(0,250,[20,100,300,560],'صنعاء',"Sana'a",'اليمن','Yemen'),
  {t:'luck'},
- P(1,250,[20,100,300,560],'بورسعيد','Port Said','مصر','Egypt'),
- P(1,250,[20,100,300,560],'عُمان','Oman','عُمان','Oman'),
- P(1,250,[20,100,300,560],'الخرطوم','Khartoum','السودان','Sudan'),
- P(1,200,[16,80,220,420],'أسوان','Aswan','مصر','Egypt'),
+ P(0,250,[20,100,300,560],'بورسعيد','Port Said','مصر','Egypt'),
+ P(1,200,[16,80,220,420],'عُمان','Oman','عُمان','Oman'),
+ P(0,250,[20,100,300,560],'الخرطوم','Khartoum','السودان','Sudan'),
+ P(0,200,[16,80,220,420],'القفيس','El-Qafis','',''),
  {t:'jail',ar:'السجن / زيارة',en:'Jail / Visiting'},
- {t:'tax',amt:200,ar:'المفلس',en:'Bankruptcy'},
+ {t:'tax',amt:20,ar:'المفلس',en:'Bankruptcy'},
  {t:'court'},
- P(2,350,[26,130,390,730],'مراكش','Marrakech','المغرب','Morocco'),
- {t:'luck'},
- P(3,250,[20,100,300,560],'الموصل','Mosul','العراق','Iraq'),
+ P(2,350,[26,130,390,730],'مرقنز','Markanz','',''),
+ {t:'mix'},
+ P(3,316,[25,125,380,720],'الموصل','Mosul','العراق','Iraq'),
  {t:'court'},
- P(3,300,[24,120,360,680],'المغرب','Morocco','المغرب','Morocco'),
- {t:'park',ar:'موقف الحنطور',en:'Chariot Stop'},
- {t:'st',p:200,ar:'قطار الحظ',en:'Luck Train'},
+ P(3,300,[24,120,360,680],'مسلغب','Maslaghab','',''),
+ {t:'park',ar:'كوبريس المرج',en:'El-Marg Bridge'},
+ {t:'st',p:200,ar:'قطار',en:'Train'},
  {t:'util',p:150,ar:'محطة بنزين',en:'Gas Station'},
- P(4,200,[16,80,220,420],'المنامة','Manama','البحرين','Bahrain'),
- P(4,250,[20,100,300,560],'الدار البيضاء','Casablanca','المغرب','Morocco'),
+ P(4,200,[16,80,220,420],'لوسيل','Lusail','قطر','Qatar'),
+ P(4,250,[20,100,300,560],'دنفار','Danfar','',''),
  {t:'luck'},
  P(5,90,[7,35,105,200],'البحرين','Bahrain','البحرين','Bahrain'),
  {t:'court'},
  P(5,100,[8,40,120,220],'عدن','Aden','اليمن','Yemen'),
  P(5,150,[12,60,180,340],'بني غازي','Benghazi','ليبيا','Libya'),
  {t:'park',ar:'كنز بنك الحظ',en:'Luck Bank Treasure'},
- P(6,350,[26,130,390,730],'بغداد','Baghdad','العراق','Iraq'),
- P(6,350,[26,130,390,730],'الرياض','Riyadh','السعودية','Saudi Arabia'),
  P(6,300,[24,120,360,680],'بيروت','Beirut','لبنان','Lebanon'),
+ P(6,350,[26,130,390,730],'الرياض','Riyadh','السعودية','Saudi Arabia'),
+ P(6,350,[26,130,390,730],'بغداد','Baghdad','العراق','Iraq'),
  {t:'mix'},
- P(2,350,[26,130,390,730],'عمـرة','Umra','',''),
- P(2,300,[24,120,360,680],'القدس','Jerusalem','فلسطين','Palestine')];
-const GR=[0,1,2,3,4,5,6].map(g=>BD.map((b,i)=>b.t=='prop'&&b.g==g?i:-1).filter(i=>i>=0));
+ P(7,350,[26,130,390,730],'عمـرة','Umra','',''),
+ P(7,300,[24,120,360,680],'القدس','Jerusalem','فلسطين','Palestine')];
+const GR=[0,1,2,3,4,5,6,7].map(g=>BD.map((b,i)=>b.t=='prop'&&b.g==g?i:-1).filter(i=>i>=0));
 const STN=[19],UTL=[20];
 const buyable=i=>{const b=BD[i];return b&&(b.t=='prop'||b.t=='st'||b.t=='util')};
 /* كروت الحظ (luck) — نصوص أصلية */
@@ -421,7 +434,11 @@ async function resolveSquare(roll){
     if(p.ai){aiBuy(i)}else{G.pending={kind:'buy',sq:i};showBuy(i)}
     return;
   }
-  if(ow==G.turn){await afterAction();return}
+  if(ow==G.turn){
+    if(b.t=='prop'&&!p.ai){const o=p.own[i];
+      if(o&&!o.m&&ownsGroup(G.turn,b.g)){const lv=o.b||0,minL=Math.min(...GR[b.g].map(x=>p.own[x].b||0));
+        if(lv<3&&lv==minL&&p.money>=BC(i)){G.pending={kind:'build',sq:i};showBuildOffer(i);return}}}
+    await afterAction();return}
   const o=G.players[ow].own[i];
   if(o.m){pushLog(T(b)+(L=='en'?' is mortgaged: no rent.':' مرهونة: لا إيجار.'));await afterAction();return}
   if(G.players[ow].jail){pushLog(G.players[ow].name+(L=='en'?' is in jail: no rent collected.':' في السجن: لا يُحصّل إيجار.'));await afterAction();return}
@@ -515,6 +532,13 @@ function buyAnswer(yes){hide('popBuy');const i=G.pending&&G.pending.sq;if(i===un
   if(yes&&p.money>=b.p){p.money-=b.p;p.own[i]={b:0,m:0};pushLog(p.name+(L=='en'?' bought ':' اشترى ')+T(b)+' ('+AR9(b.p)+')');SFX.buy()}
   else{if(yes)toast(L=='en'?'Not enough cash':'لا يوجد رصيد كافٍ');pushLog(p.name+(L=='en'?' passed on ':' رفض شراء ')+T(b))}
   afterAction()}
+function showBuildOffer(i){const b=BD[i],p=cur(),o=p.own[i],lv=o.b||0;
+  const names=L=='en'?['','Garage','Rest house','Market']:['','جراج','استراحة','سوق'];
+  $('buildTitle').textContent=(L=='en'?'Build on ':'البناء في ')+T(b);
+  $('buildInfo').textContent=(L=='en'?'Next: ':'المبنى التالي: ')+names[lv+1]+' ('+AR9(BC(i))+')';
+  $('buildYes').textContent=(L=='en'?'Build ':'ابنِ ')+names[lv+1];show('popBuild');renderButtons()}
+$('buildYes').onclick=()=>{const i=G.pending&&G.pending.sq;hide('popBuild');G.pending=null;if(i!==undefined)actBuild(i);afterAction()};
+$('buildNo').onclick=()=>{hide('popBuild');G.pending=null;afterAction()};
 function aiBuy(i){const p=cur(),b=BD[i];
   const want=p.money>b.p+80||(ownsGroupAlmost(G.turn,b.g));
   if(want&&p.money>=b.p){p.money-=b.p;p.own[i]={b:0,m:0};pushLog(p.name+(L=='en'?' bought ':' اشترى ')+T(b)+' ('+AR9(b.p)+')');SFX.buy()}
@@ -618,7 +642,7 @@ async function aiStep(){
 function aiBuild(){const p=cur();
   let built=true,guard=0;
   while(built&&guard++<20){built=false;
-    for(let g=0;g<7;g++){if(!ownsGroup(G.turn,g))continue;
+    for(let g=0;g<8;g++){if(!ownsGroup(G.turn,g))continue;
       const grp=GR[g].filter(i=>!p.own[i].m);
       if(grp.length<GR[g].length)continue;
       let minL=99,tgt=-1;
@@ -687,21 +711,22 @@ function buildBoard(){
     else if(b.t=='st')inner='<div class="ic" style="font-size:13px">🚂</div><div class="nm" style="font-size:'+(fs-1)+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">200</div>';
     else if(b.t=='util')inner='<div class="ic" style="font-size:13px">⛽</div><div class="nm" style="font-size:'+(fs-1)+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">150</div>';
     else if(b.t=='tax')inner='<div class="ic" style="font-size:13px">💸</div><div class="nm" style="font-size:'+(fs-1)+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">'+AR9(b.amt)+'</div>';
-    else if(b.t=='luck')inner='<div class="ic" style="font-size:15px">🍀</div><div class="nm" style="font-size:'+fs+'px">'+(L=='en'?'Luck':'حظ')+'</div>';
-    else if(b.t=='court')inner='<div class="ic" style="font-size:15px">⚖️</div><div class="nm" style="font-size:'+fs+'px">'+(L=='en'?'Court':'محاكمة')+'</div>';
+    else if(b.t=='luck')inner='<div class="ic" style="font-size:15px">🍀</div><div class="nm" style="font-size:'+fs+'px">'+(L=='en'?'Luck':'حظك')+'</div>';
+    else if(b.t=='court')inner='<div class="ic" style="font-size:15px">⚖️</div><div class="nm" style="font-size:'+fs+'px">'+(i==3?(L=='en'?'Court':'محكمة'):(L=='en'?'Court':'محاكمة'))+'</div>';
     else if(b.t=='mix')inner='<div class="ic" style="font-size:13px">🍀⚖️</div><div class="nm" style="font-size:'+(fs-1)+'px">'+(L=='en'?'Luck or Court':'حظك أو محاكمة')+'</div>';
-    else if(b.t=='go')inner='<div class="ic" style="font-size:15px">🏁</div><div class="nm" style="font-size:'+fs+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">+٢٥٠</div>';
+    else if(b.t=='go')inner='<div class="ic"><svg viewBox="0 0 96 62" width="88%"><rect x="4" y="8" width="88" height="48" rx="10" fill="#2e9e4f" stroke="#2b1c00" stroke-width="3"/><ellipse cx="48" cy="32" rx="25" ry="7" fill="#fff" stroke="#2b1c00" stroke-width="2"/><path d="M70 28l11-11 4 3-9 10z" fill="#fff" stroke="#2b1c00" stroke-width="2"/><path d="M42 28l-7-12 10 1 5 11z" fill="#fff" stroke="#2b1c00" stroke-width="2"/><path d="M44 37l-5 10 9-1 3-9z" fill="#fff" stroke="#2b1c00" stroke-width="2"/><circle cx="62" cy="32" r="1.6" fill="#2b1c00"/><circle cx="55" cy="32" r="1.6" fill="#2b1c00"/></svg></div><div class="nm" style="font-size:'+fs+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">+٢٥٠</div>';
     else if(b.t=='jail')inner='<div class="ic"><svg viewBox="0 0 44 32" width="72%"><rect x="2" y="2" width="40" height="28" rx="4" fill="#b0bec5" stroke="#2b1c00" stroke-width="2.4"/><circle cx="22" cy="14" r="6.5" fill="#ffd9a8" stroke="#2b1c00" stroke-width="1.6"/><circle cx="19.5" cy="13" r="1" fill="#2b1c00"/><circle cx="24.5" cy="13" r="1" fill="#2b1c00"/><path d="M19 17.5q3 2 6 0" stroke="#2b1c00" stroke-width="1.4" fill="none"/><rect x="8" y="3" width="2.6" height="26" fill="#37474f"/><rect x="15" y="3" width="2.6" height="26" fill="#37474f"/><rect x="22" y="3" width="2.6" height="26" fill="#37474f"/><rect x="29" y="3" width="2.6" height="26" fill="#37474f"/><rect x="36" y="3" width="2.6" height="26" fill="#37474f"/></svg></div><div class="nm"  style="font-size:'+(fs-1)+'px">'+T(b)+'</div>';
-    else if(b.t=='park')inner='<div class="ic" style="font-size:15px">'+(i==28?'💰':'🐎')+'</div><div class="nm" style="font-size:'+fs+'px">'+T(b)+'</div>';
+    else if(b.t=='park')inner=(i==18?
+ '<div class="ic"><svg viewBox="0 0 96 56" width="88%"><rect x="26" y="12" width="42" height="17" rx="6" fill="#dc2626" stroke="#2b1c00" stroke-width="3"/><rect x="31" y="15" width="14" height="11" fill="#bae6fd" stroke="#2b1c00" stroke-width="1.6"/><rect x="49" y="15" width="14" height="11" fill="#bae6fd" stroke="#2b1c00" stroke-width="1.6"/><rect x="6" y="25" width="84" height="17" rx="7" fill="#dc2626" stroke="#2b1c00" stroke-width="3"/><rect x="6" y="30" width="84" height="4" fill="#991b1b"/><circle cx="25" cy="44" r="7.5" fill="#2b1c00"/><circle cx="25" cy="44" r="3.2" fill="#9ca3af"/><circle cx="71" cy="44" r="7.5" fill="#2b1c00"/><circle cx="71" cy="44" r="3.2" fill="#9ca3af"/></svg></div>':
+ '<div class="ic"><svg viewBox="0 0 96 56" width="88%"><rect x="20" y="24" width="56" height="26" rx="4" fill="#8d5a2b" stroke="#2b1c00" stroke-width="3"/><path d="M20 29q28-24 56 0l0 6-56 0z" fill="#b0793d" stroke="#2b1c00" stroke-width="3"/><rect x="43" y="28" width="10" height="13" fill="#fbbf24" stroke="#2b1c00" stroke-width="2"/><circle cx="48" cy="34" r="2.2" fill="#2b1c00"/><circle cx="30" cy="52" r="3" fill="#fbbf24" stroke="#2b1c00" stroke-width="1.4"/><circle cx="38" cy="54" r="3" fill="#fbbf24" stroke="#2b1c00" stroke-width="1.4"/><circle cx="46" cy="52" r="3" fill="#fbbf24" stroke="#2b1c00" stroke-width="1.4"/></svg></div>')+'<div class="nm" style="font-size:'+(fs-1)+'px">'+T(b)+'</div>';
     else if(b.t=='gojail')inner='<div class="ic" style="font-size:15px">👮</div><div class="nm" style="font-size:'+(fs-1)+'px">'+T(b)+'</div>';
     d.innerHTML=inner+'<div class="bld" id="bld'+i+'"></div><div class="ownM" id="ownM'+i+'"></div>';
     d.onclick=()=>{if(buyable(i)){$('buyTitle').textContent=T(b);$('buyDeed').innerHTML=deedHTML(i);$('buyYes').style.display='none';$('buyNo').textContent=L=='en'?'Close':'إغلاق';show('popBuy');
       const h=()=>{hide('popBuy');$('buyYes').style.display='';$('buyNo').textContent=L=='en'?'رفض':'رفض';$('buyNo').onclick=()=>buyAnswer(false);$('buyNo').removeEventListener('click',h)};$('buyNo').onclick=h}};
     bd.appendChild(d)}
   const c=document.createElement('div');c.id='center';
-  c.innerHTML='<svg class="bankArt" viewBox="0 0 200 120"><rect x="20" y="40" width="160" height="70" fill="#fff" stroke="#2b1c00" stroke-width="4"/><rect x="10" y="30" width="180" height="14" fill="#c62828" stroke="#2b1c00" stroke-width="3"/>'+
-    [0,1,2,3,4,5].map(k=>'<rect x="'+(32+k*26)+'" y="52" width="12" height="58" fill="#e3d9c6" stroke="#2b1c00" stroke-width="2"/>').join('')+
-    '<rect x="88" y="80" width="24" height="30" fill="#8d6e63" stroke="#2b1c00" stroke-width="2"/><text x="100" y="24" text-anchor="middle" font-size="17" font-weight="900" fill="#c62828" stroke="#fff" stroke-width=".6">بنك الحظ</text></svg>'+
+  c.innerHTML='<div class="deck dkC">⚖️<span>ورقة محكمة</span></div><div class="deck dkL">🍀<span>ورقة حظك</span></div>'+
+    '<div class="cLogo">بنك الحظ</div><div class="cSub">اللعبة المصرية للعقارات والسفر والمغامرات</div>'+
     '<div id="diceRow"><div class="die" id="die1"></div><div class="die" id="die2"></div></div><div id="miniLog"></div>';
   bd.appendChild(c);
   renderDice(false)}
@@ -729,8 +754,10 @@ function renderPawns(){
 function renderPlayers(){
   $('playersBox').innerHTML=G.players.map((p,pi)=>{
     const np=Object.keys(p.own).length;
+    const chips=Object.keys(p.own).map(i=>{const g=BD[i].g;const c=g!==undefined?GC[g]:(BD[i].t=='st'?'#37474f':'#6d4c41');return '<span style="width:9px;height:9px;border-radius:2px;background:'+c+';border:1px solid #2b1c00"></span>'}).join('');
     return '<div class="pl'+(pi==G.turn?' me':'')+(p.out?' out':'')+'"><span class="dot" style="background:'+PCOL[p.col]+'"></span>'+
       '<span>'+p.name+(p.ai?' 🤖':'')+'</span>'+(p.jail?'<span class="jtag">🔒</span>':'')+(p.jf?'<span class="jtag">🃏'+p.jf+'</span>':'')+
+      '<span class="chipRow">'+chips+'</span>'+
       '<span style="color:#5b4300;font-size:11px">'+np+'🏠'+(p.debt?' · '+AR9(p.debt)+'💳':'')+'</span>'+
       '<span class="cash"><span class="note"></span>'+AR9(p.money)+'</span></div>'}).join('');
   $('log').innerHTML=G.log.map(x=>'<div>'+x+'</div>').join('')}
@@ -754,9 +781,8 @@ function renderAll(){if(!G)return;renderPlayers();renderPawns();renderButtons();
   for(let i=0;i<35;i++){const b=BD[i];if(b.t!='prop')continue;
     const ow=ownerOf(i),bl=$('bld'+i);if(!bl)continue;bl.innerHTML='';
     document.getElementById('sq'+i).querySelectorAll('.mort').forEach(e=>e.remove());
-    if(ow>=0){const o=G.players[ow].own[i];
-      if(o.b==3)bl.innerHTML='<i class="tri"></i>';
-      else for(let k=0;k<(o.b||0);k++)bl.innerHTML+='<i></i>';
+    if(ow>=0){const o=G.players[ow].own[i],lv=o.b||0;
+      bl.innerHTML='<i class="slot'+(lv>=1?' on':'')+'"></i><i class="slot'+(lv>=2?' on':'')+'"></i><i class="slot tri'+(lv>=3?' on':'')+'"></i>';
       if(o.m){const m=document.createElement('div');m.className='mort';m.textContent='ر';document.getElementById('sq'+i).appendChild(m)}}
   }}
 /* ================= UI WIRING ================= */
@@ -780,7 +806,7 @@ $('overAgain').onclick=()=>location.reload();
 $('overMenu').onclick=()=>location.reload();
 $('btnQuit').onclick=()=>{if(confirm(L=='en'?'Quit game?':'إنهاء اللعبة؟'))location.reload()};
 /* rules */
-$('rulesBody').innerHTML=L=='en'?'':'<b>الهدف:</b> اجمع أكبر ثروة وأفلس منافسيك.<br>• من ٢ إلى ٤ لاعبين، كل لاعب يبدأ بـ ٢٠٠٠ جنيه حظ ويأخذ ٢٥٠ كلما مرّ بالبداية.<br>• عند الوقوف على مدينة حرة يمكنك شراءها؛ وإن كانت مملوكة تدفع الإيجار المكتوب في صكها.<br>• امتلاك كل مدن اللون الواحد يسمح بالبناء: جراج ثم استراحة ثم سوق.<br>• قطار الحظ إيجاره ٢٥، ومحطة البنزين ٤× نتيجة النرد. خانة المفلس: غرامة ٢٠٠.<br>• السجن: تدخله بكارت محكمة أو ٣ توأم متتالي. الخروج: دفع ٥٠، أو أرقام متطابقة خلال ٣ محاولات، أو بطاقة إعفاء.<br>• عند العجز عن الدفع تُباع المباني بنصف الثمن ثم تُرهن العقارات؛ وإلا تفلس وترجع عقاراتك للبنك.<br>• يمكنك أخذ قرض ٥٠٠ من البنك وسداده ٥٥٠.<br>• الفائز: آخر لاعب صامد، أو الأغنى عند نهاية الجولات المتفق عليها.';
+$('rulesBody').innerHTML=L=='en'?'':'<b>الهدف:</b> اجمع أكبر ثروة وأفلس منافسيك.<br>• من ٢ إلى ٤ لاعبين، كل لاعب يبدأ بـ ٢٠٠٠ جنيه حظ ويأخذ ٢٥٠ كلما مرّ بالبداية.<br>• عند الوقوف على مدينة حرة يمكنك شراءها؛ وإن كانت مملوكة تدفع الإيجار المكتوب في صكها.<br>• امتلاك كل مدن اللون الواحد يسمح بالبناء: جراج ثم استراحة ثم سوق.<br>• القطار إيجاره ٢٥، ومحطة البنزين ٤× نتيجة النرد. خانة المفلس: غرامة ٢٠.<br>• السجن: تدخله بكارت محكمة أو ٣ توأم متتالي. الخروج: دفع ٥٠، أو أرقام متطابقة خلال ٣ محاولات، أو بطاقة إعفاء.<br>• عند العجز عن الدفع تُباع المباني بنصف الثمن ثم تُرهن العقارات؛ وإلا تفلس وترجع عقاراتك للبنك.<br>• يمكنك أخذ قرض ٥٠٠ من البنك وسداده ٥٥٠.<br>• الفائز: آخر لاعب صامد، أو الأغنى عند نهاية الجولات المتفق عليها.';
 $('btnRules').onclick=()=>show('popRules');
 /* lang & sound */
 function applyLang(){

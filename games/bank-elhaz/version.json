@@ -1,12 +1,1 @@
-{
- "name": "بنك الحظ",
- "id": "bank-elhaz",
- "version": "1.2.0",
- "released": "2026-12-01",
- "page": "https://nilerunner-games.github.io/games/bank-elhaz/",
- "downloads": {
-  "web": "https://nilerunner-games.github.io/games/bank-elhaz/"
- },
- "credit": "Designed by Mohamed Elaidy · 01099606525",
- "notes_ar": "مفاوضات بيع المدن بين اللاعبين: عرض سعر، قبول/رفض/عرض مضاد من الكمبيوتر أو اللاعب، في الفردي ونفس الجهاز وأونلاين"
-}
+{"version":"1.3.0"}
