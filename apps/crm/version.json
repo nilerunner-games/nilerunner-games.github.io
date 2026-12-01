@@ -1,19 +1,19 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.10",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.12: أيقونة البرنامج المثبّت بقت أيقونته المميزة (دوك/فايندر على ماك، أيقونة ويندوز، وأيقونات أندرويد بكل المقاسات) — نزّل النسخة الجديدة مرة واحدة عشان الأيقونة تتغير.",
+  "notes_ar": "رجوع للإصدار 1.0.10 بعد مشكلة شاشة فاضية في نسخة سطح المكتب على ماك.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.12/Rahhal-Mac-Intel-1.0.12.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.12/Rahhal-Mac-AppleSilicon-1.0.12.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.12/Rahhal-Windows-1.0.12.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.12/Rahhal-Android-1.0.12.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.10/Rahhal-Mac-Intel-1.0.10.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.10/Rahhal-Mac-AppleSilicon-1.0.10.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.10/Rahhal-Windows-1.0.10.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.10/Rahhal-Android-1.0.10.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.12",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.10",
   "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
