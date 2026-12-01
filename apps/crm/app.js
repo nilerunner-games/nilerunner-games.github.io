@@ -199,7 +199,7 @@
       const bal = balanceOf(c);
       const li = document.createElement('li');
       li.innerHTML = '<div><div class="name">' + esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>' +
-        (isActive(c) ? '' : ' <span class="tag" style="color:#fca5a5;border-color:#7f2b2b">ملغي</span>') + '</div>' +
+        (isActive(c) ? '' : ' <span class="tag" style="color:var(--bad2);border-color:var(--badb)">ملغي</span>') + '</div>' +
         '<div class="meta"><span>' + esc(c.phone || '—') + '</span><span>' + esc(c.dest || '—') + '</span>' +
         '<span>' + (c.start ? 'سفر ' + fmtDate(c.start) : 'لم يحدد') + '</span>' + (c.end ? '<span>رجوع ' + fmtDate(c.end) + '</span>' : '') + '</div></div>' +
         '<div class="amt ' + (bal > 0 ? '' : 'ok') + '">' + (bal > 0 ? money(bal) : 'مسدد') + '</div>';
@@ -218,7 +218,7 @@
     if (!c) { show('clients'); return; }
     const st = statusOf(c.status);
     $('cName').innerHTML = esc(c.name) + ' <span class="tag ' + st.cls + '">' + st.ar + '</span>' +
-      (isActive(c) ? '' : ' <span class="tag" style="color:#fca5a5;border-color:#7f2b2b">ملغي</span>');
+      (isActive(c) ? '' : ' <span class="tag" style="color:var(--bad2);border-color:var(--badb)">ملغي</span>');
     $('bookState').textContent = isActive(c) ? 'الحجز شغّال' : ('الحجز ملغي' + (c.cancelReason ? ' — ' + c.cancelReason : ''));
     $('cInfo').innerHTML =
       kv('التليفون', c.phone) + kv('رقم الجواز/البطاقة', c.passport) + kv('الوجهة', c.dest) +
@@ -308,7 +308,7 @@
   }
 
   function drawChart() {
-    const cv = $('chart');
+    const cv = $('chart'); const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const months = monthSeries();
     const w = cv.clientWidth || 600, h = 200;
     cv.width = w * 2; cv.height = h * 2;
@@ -317,7 +317,7 @@
     ctx.clearRect(0, 0, w, h);
     const max = Math.max(1, ...months.map((m) => m.sum));
     const bw = (w - 40) / months.length;
-    ctx.strokeStyle = '#22304a'; ctx.lineWidth = 1;
+    ctx.strokeStyle = cssv('--line'); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(30, h - 30); ctx.lineTo(w - 5, h - 30); ctx.stroke();
     months.forEach((m, i) => {
       const bh = (m.sum / max) * (h - 60);
@@ -327,9 +327,9 @@
       g.addColorStop(0, '#f5c76a'); g.addColorStop(1, '#8a6a24');
       ctx.fillStyle = g;
       ctx.fillRect(x, y, bw * 0.55, bh);
-      ctx.fillStyle = '#93a4bf'; ctx.font = '11px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillStyle = cssv('--muted'); ctx.font = '11px Segoe UI'; ctx.textAlign = 'center';
       ctx.fillText(m.label, x + bw * 0.275, h - 12);
-      if (m.sum > 0) { ctx.fillStyle = '#e8eef8'; ctx.fillText(Math.round(m.sum / 1000) + 'k', x + bw * 0.275, y - 5); }
+      if (m.sum > 0) { ctx.fillStyle = cssv('--text'); ctx.fillText(Math.round(m.sum / 1000) + 'k', x + bw * 0.275, y - 5); }
     });
     $('chartNote').textContent = 'آخر 6 شهور — إجمالي المحصّل ' + money(months.reduce((s, m) => s + m.sum, 0));
   }
@@ -740,6 +740,7 @@
     });
 
     window.addEventListener('resize', () => { if (view === 'reports') drawChart(); });
+    window.addEventListener('themechange', () => { if (view === 'reports') drawChart(); });
   }
 
   async function recheckLicense() {
