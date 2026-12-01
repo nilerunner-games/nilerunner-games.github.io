@@ -1,18 +1,18 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.5: أيقونة البرنامج المثبّت بقت أيقونته المميزة على ماك وويندوز وأندرويد.",
+  "notes_ar": "تحديث 1.0.6: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
   "page": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.5/PDF-Toolkit-Mac-Intel-1.0.5.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.5/PDF-Toolkit-Mac-AppleSilicon-1.0.5.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.5/PDF-Toolkit-Windows-1.0.5.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.5/PDF-Toolkit-Android-1.0.5.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.6/PDF-Toolkit-Mac-Intel-1.0.6.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.6/PDF-Toolkit-Mac-AppleSilicon-1.0.6.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.6/PDF-Toolkit-Windows-1.0.6.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.6/PDF-Toolkit-Android-1.0.6.apk",
     "ios": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.5"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.6"
 }
