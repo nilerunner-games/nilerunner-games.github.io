@@ -1,19 +1,19 @@
 {
-  "version": "1.0.16",
+  "version": "1.0.17",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.16: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
+  "notes_ar": "تحديث 1.0.17: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.16/Rahhal-Mac-Intel-1.0.16.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.16/Rahhal-Mac-AppleSilicon-1.0.16.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.16/Rahhal-Windows-1.0.16.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.16/Rahhal-Android-1.0.16.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.17/Rahhal-Mac-Intel-1.0.17.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.17/Rahhal-Mac-AppleSilicon-1.0.17.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.17/Rahhal-Windows-1.0.17.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.17/Rahhal-Android-1.0.17.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.16",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.17",
   "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
