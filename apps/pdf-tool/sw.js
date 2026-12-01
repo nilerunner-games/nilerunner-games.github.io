@@ -1,4 +1,4 @@
-const CACHE = 'pdf-tool-v9';
+const CACHE = 'pdf-tool-v10';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './vendor/pdf-lib.min.js', ' ./manifest.webmanifest', './icon.svg', './update.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -15,7 +15,7 @@ self.addEventListener('fetch', (e) => {
     const copy = res.clone();
     caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
     return res;
-  }).catch(() => caches.match('./index.html'))));
+  }).catch(() => caches.match('./index.html')).then((r) => r || Response.error())));
 });
 
 self.addEventListener('message', (e) => {
