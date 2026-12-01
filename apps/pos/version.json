@@ -2,27 +2,21 @@
   "app": "كاشير",
   "slug": "pos",
   "product_id": "pos-cashier",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.9: التحديث بقى من جوه البرنامج، وأيقونة البرنامج المثبّت بقت أيقونة كاشير.",
+  "notes_ar": "تحديث 1.0.11: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
   "page": "https://nilerunner-games.github.io/apps/pos/",
   "web": "https://nilerunner-games.github.io/apps/pos/",
   "buy": "https://nilerunner-games.github.io/buy/?p=pos",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.9/Kashed-Mac-Intel-1.0.9.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.9/Kashed-Mac-AppleSilicon-1.0.9.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.9/Kashed-Windows-1.0.9.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.9/Kashed-Android-1.0.9.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.11/Kashed-Mac-Intel-1.0.11.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.11/Kashed-Mac-AppleSilicon-1.0.11.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.11/Kashed-Windows-1.0.11.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.11/Kashed-Android-1.0.11.apk",
     "ios": "https://nilerunner-games.github.io/apps/pos/",
     "web": "https://nilerunner-games.github.io/apps/pos/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.9",
-  "bundle": {
-    "url": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pos-v1.0.9/bundle-1.0.10.json",
-    "sha256": "8f89a73292346f90d3fd754e11191f01af556b6f4cbdba17a58653cd21bf513f",
-    "sig": "zR8AcFhBeNpHvBbpP1stUJc++A/lCZog2uc1Q/L1N1ng0F9cO01nagGPsDnZmu3/136sLPIi3pOfzv1dsf/fDA==",
-    "version": "1.0.10"
-  }
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pos-v1.0.11"
 }
