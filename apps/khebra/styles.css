@@ -1,5 +1,4 @@
-:root{color-scheme:light only}
-:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mut:#5c6b7a;--line:#dbe3ea;--pri:#0f2a43;--acc:#1f7a8c}
+:root{color-scheme:light;--head:#0f2a43;--soft:#eef3f7;--ctl:#fff;--ctlb:#c7d2dc;--updbg:#fff3cd;--updfg:#5a4500;--okc:#17724a;--dng:#a12b2b;--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mut:#5c6b7a;--line:#dbe3ea;--pri:#0f2a43;--acc:#1f7a8c}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
 .upd[hidden]{display:none}
@@ -60,3 +59,17 @@ textarea{resize:vertical}
 }
 .paperBox{margin-inline:auto}
 @media print{.paperBox{width:auto!important;height:auto!important}}
+
+[data-theme=dark]{color-scheme:dark;--bg:#0d1620;--card:#15212d;--ink:#e7eef5;--mut:#9fb0c1;--line:#2a3b4c;--pri:#0a1622;--acc:#2f9db3;--head:#8ed3e2;--soft:#1c2b3a;--ctl:#0f1a25;--ctlb:#3a4d60;--updbg:#3b3110;--updfg:#f3dd9b;--okc:#5fd39b;--dng:#ff8a8a}
+.card h2,.tabs button.on,.filebtn,.add{color:var(--head)}
+main .ghost,.card .ghost{background:var(--soft);color:var(--head)}
+.tabs{background:var(--card)}
+input,select,textarea{background:var(--ctl);border-color:var(--ctlb);color:var(--ink)}
+.item{border-color:var(--ctlb)}.add{background:var(--soft);border-color:var(--ctlb)}
+.bar{background:var(--soft)}
+.upd{background:var(--updbg);color:var(--updfg)}
+#atsList .ok{color:var(--okc)}
+.danger,.rm{color:var(--dng)!important}
+[data-theme=dark] .top{border-bottom:1px solid var(--line)}
+[data-theme=dark] .paper{box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.top .ghost{color:#fff}
