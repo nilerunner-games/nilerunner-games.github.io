@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.6';
+const VERSION = '1.0.11';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
 
 (function () {
@@ -20,8 +20,28 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
     if (bar) bar.hidden = false;
   }
 
+  function applyHotUpdate() {
+    var j = window.__lastFeed;
+    if (!j || !j.bundle || !window.rahhalLicense || !window.rahhalLicense.updateBundle) return false;
+    setBar('بينزّل التحديث ' + j.version + ' ويتحقق منه…');
+    if (btn) { btn.textContent = 'بنزّل…'; btn.disabled = true; }
+    window.rahhalLicense.updateBundle({ url: j.bundle.url, sha256: j.bundle.sha256, sig: j.bundle.sig, version: j.version })
+      .then(function (r) {
+        if (r && r.ok) { setBar('خلص التحديث — بيفتح النسخة الجديدة…'); setTimeout(function () { window.rahhalLicense.reloadApp(); }, 600); }
+        else {
+          var why = (r && r.reason) || 'error';
+          setBar('التحديث مش نافع (' + why + ') — نزّل النسخة من الموقع.');
+          if (btn) { btn.textContent = 'تحميل'; btn.disabled = false; }
+        }
+      })
+      .catch(function () { setBar('التحديث مش نافع — نزّل النسخة من الموقع.'); if (btn) { btn.textContent = 'تحميل'; btn.disabled = false; } });
+    return true;
+  }
+  window.applyHotUpdate = applyHotUpdate;
+
   if (btn) {
     btn.addEventListener('click', function () {
+      if (dlUrl && applyHotUpdate()) return;
       if (dlUrl) { window.open(dlUrl, '_blank'); return; }
       if (waiting) {
         refreshing = true;
@@ -66,7 +86,9 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
         if (!j || !j.version) return { status: 'error', remote: '' };
         if (newer(j.version, VERSION)) {
           var url = pickDownload(j.downloads || {});
-          setBar('فيه نسخة جديدة (' + j.version + ') — نزّلها من هنا.', url);
+          window.__lastFeed = j;
+          var hot = !!(j.bundle && j.bundle.url && window.rahhalLicense && window.rahhalLicense.updateBundle);
+          setBar('فيه نسخة جديدة (' + j.version + ')' + (hot ? ' — اضغط تحديث وهو ينزّلها ويشتغل لوحده.' : ' — نزّلها من هنا.'), url);
           return { status: 'update', remote: j.version, url: url };
         }
         return { status: 'latest', remote: j.version };
@@ -100,7 +122,7 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
   setInterval(function () { checkFeed(); }, 6 * 60 * 60 * 1000);
 
   function initSW() {
-    if (!('serviceWorker' in navigator)) return;
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (refreshing) location.reload();
     });
