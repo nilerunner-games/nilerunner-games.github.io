@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-01",
+  "notes_ar": "الإصدار الأول: جدول اليوم، المرضى، الكشف والتحصيل بالجنيه، وتذكير واتساب.",
+  "page": "https://nilerunner-games.github.io/apps/clinic/",
+  "web": "https://nilerunner-games.github.io/apps/clinic/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.0/Hadretak-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.0/Hadretak-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.0/Hadretak-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.0/Hadretak-Android-1.0.0.apk",
+    "ios": "https://nilerunner-games.github.io/apps/clinic/",
+    "web": "https://nilerunner-games.github.io/apps/clinic/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.0"
+}
