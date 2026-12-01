@@ -55,7 +55,7 @@ function joinGame(cd){
       if(m.t=='lobby'){MP_lobby=m.list;$('mpTitle').textContent=(L=='en'?'Room:':'الغرفة:')+' '+cd;renderLobby();show('popMp')}
       else if(m.t=='full'){toast(L=='en'?'Game already started':'اللعبة بدأت بالفعل')}
       else if(m.t=='start'){G=m.G;ME=seat>=0?seat:MP_lobby.length-1;hide('popMp');enterGame()}
-      else if(m.t=='st'){G=m.G;renderAllGuest()}
+      else if(m.t=='st'){if($('game').classList.contains('hidden'))return;G=m.G;renderAllGuest()}
     });
     hostConn.on('close',()=>{toast(L=='en'?'Host left the room':'المضيف غادر الغرفة');setTimeout(()=>location.reload(),1500)})});
   peer.on('error',e=>{if(e.type=='peer-unavailable')toast(L=='en'?'Room not found':'الغرفة غير موجودة');else toast((L=='en'?'Connection error: ':'خطأ في الاتصال: ')+e.type)});

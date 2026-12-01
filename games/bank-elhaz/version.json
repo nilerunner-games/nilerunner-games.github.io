@@ -1,1 +1,12 @@
-{"name":"بنك الحظ","id":"bank-elhaz","version":"1.0.0","released":"2026-12-01","page":"https://nilerunner-games.github.io/games/bank-elhaz/","downloads":{"web":"https://nilerunner-games.github.io/games/bank-elhaz/"},"credit":"Designed by Mohamed Elaidy · 01099606525","notes_ar":"أول إصدار: نفس لوحة اللعبة الورقية (٣٥ خانة)، قواعد الكتيّب الرسمي (٢٠٠٠ رصيد البداية، ٢٥٠ عند البداية، جراج واستراحة وسوق)، لعب فردي ضد الكمبيوتر أو على نفس الجهاز أو أونلاين بكود أوضة. فلوس لعب فقط."}
+{
+ "name": "بنك الحظ",
+ "id": "bank-elhaz",
+ "version": "1.1.0",
+ "released": "2026-12-01",
+ "page": "https://nilerunner-games.github.io/games/bank-elhaz/",
+ "downloads": {
+  "web": "https://nilerunner-games.github.io/games/bank-elhaz/"
+ },
+ "credit": "Designed by Mohamed Elaidy · 01099606525",
+ "notes_ar": "نسخة محسّنة: علامات ملكية ملوّنة على الخانات، دعم الشاشة الأفقية والرأسية، أصوات واقعية، نرد ثلاثي الأبعاد، قلب الكروت، رسمة السجن."
+}
