@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>سكاي هوب | Skyhop – FreeZone</title>
 <meta name="description" content="Skyhop: free vertical jumping game. اقفز لفوق، كوّن كومبو، وإوعى تقع.">
@@ -37,7 +39,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cred{font-size:12px;opacity:.75}
 #upd{position:absolute;left:50%;transform:translateX(-50%);top:calc(52px + env(safe-area-inset-top));display:none;align-items:center;gap:10px;background:#2aa9e6;color:#06304a;font-weight:800;padding:6px 8px 6px 14px;border-radius:999px;z-index:5;font-size:14px}
 #upd button{border:0;border-radius:999px;padding:6px 14px;font-weight:900;background:#fff;color:#06304a}
-</style></head><body>
+</style><style>:root{color-scheme:light}</style>
+</head><body>
 <div id="stage"><canvas id="c"></canvas>
 <button class="pill" id="pause" style="display:none">II</button><button class="pill" id="lg">EN</button>
 <div id="upd"><span id="updt"></span><button id="updb"></button></div>
