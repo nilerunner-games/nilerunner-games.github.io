@@ -1,3 +1,4 @@
+:root{color-scheme:light}
 :root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mut:#5c6b7a;--line:#dbe3ea;--pri:#0f2a43;--acc:#1f7a8c}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
