@@ -34,7 +34,7 @@
       rToday: 'النهارده', r7: 'آخر 7 أيام', rMonth: 'الشهر ده', income: 'المحصّل', visitsN: 'زيارات', noshowRate: 'نسبة عدم الحضور', avgFee: 'متوسط الكشف', chart14: 'المحصّل آخر 14 يوم', outstanding: 'متبقي غير مدفوع', byType: 'حسب نوع الزيارة',
       clinicName: 'اسم العيادة', doctor: 'اسم الدكتور', startH: 'بداية الشغل', endH: 'نهاية الشغل', slot: 'مدة الكشف (دقيقة)', feeDef: 'سعر الكشف الافتراضي (ج.م)', feeConsult: 'سعر الاستشارة', feeFollow: 'سعر المتابعة',
       remText: 'نص رسالة التذكير', remDefault: 'أهلاً {name}، بنفكرك بميعادك في {clinic} يوم {date} الساعة {time}. لو مش هتقدر تيجي بلغنا.',
-      remHelp: 'المتغيرات: {name} {clinic} {date} {time}', appearance: 'الشكل', language: 'اللغة',
+      remPrivacy: 'الرسالة بتتفتح في واتساب وانت اللي بتضغط إرسال. ماتكتبش تشخيص أو تفاصيل طبية في النص.', backupWarn: 'ملف النسخة الاحتياطية فيه أسماء وتليفونات وملاحظات المرضى بدون تشفير. احفظه في مكان آمن ومتشاركوش.', restoreAsk: 'الاسترجاع هيستبدل كل المرضى والمواعيد الحاليين بالنسخة دي. متأكد؟', remHelp: 'المتغيرات: {name} {clinic} {date} {time}', appearance: 'الشكل', language: 'اللغة',
       backup: 'نسخة احتياطية', export: 'تنزيل نسخة احتياطية', import: 'استرجاع من نسخة', csv: 'تصدير المرضى CSV', importBad: 'الملف مش نسخة صحيحة.', importOk: 'تم الاسترجاع.',
       reset: 'مسح كل البيانات', resetAsk: 'ده هيمسح كل المرضى والمواعيد من الجهاز. متأكد؟',
       license: 'الترخيص', licName: 'اسم العيادة (زي ما في الكود)', licCode: 'كود الترخيص', licBtn: 'فعّل', licOk: 'تم التفعيل لـ ', licOn: 'الترخيص مفعّل لـ ', licOff: 'نسخة تجريبية: لحد ' + TRIAL_LIMIT + ' مريض. السعر وطريقة الشراء على الموقع.',
@@ -62,7 +62,7 @@
       rToday: 'Today', r7: 'Last 7 days', rMonth: 'This month', income: 'Collected', visitsN: 'Visits', noshowRate: 'No-show rate', avgFee: 'Average fee', chart14: 'Collected, last 14 days', outstanding: 'Unpaid balance', byType: 'By visit type',
       clinicName: 'Clinic name', doctor: 'Doctor name', startH: 'Opening hour', endH: 'Closing hour', slot: 'Visit length (minutes)', feeDef: 'Default exam fee (EGP)', feeConsult: 'Consultation fee', feeFollow: 'Follow-up fee',
       remText: 'Reminder message', remDefault: 'Hello {name}, a reminder of your appointment at {clinic} on {date} at {time}. Please let us know if you cannot make it.',
-      remHelp: 'Variables: {name} {clinic} {date} {time}', appearance: 'Appearance', language: 'Language',
+      remPrivacy: 'The message opens in WhatsApp and you press send there. Do not put a diagnosis or medical details in the text.', backupWarn: 'The backup file holds patient names, phones and notes, unencrypted. Keep it somewhere safe and do not share it.', restoreAsk: 'Restore replaces all current patients and appointments with this backup. Sure?', remHelp: 'Variables: {name} {clinic} {date} {time}', appearance: 'Appearance', language: 'Language',
       backup: 'Backup', export: 'Download backup', import: 'Restore from backup', csv: 'Export patients CSV', importBad: 'That file is not a valid backup.', importOk: 'Restored.',
       reset: 'Erase all data', resetAsk: 'This erases all patients and appointments from this device. Sure?',
       license: 'License', licName: 'Clinic name (as in the code)', licCode: 'License code', licBtn: 'Activate', licOk: 'Activated for ', licOn: 'License active for ', licOff: 'Trial: up to ' + TRIAL_LIMIT + ' patients. Price and how to buy are on the website.',
@@ -331,13 +331,13 @@
       '<label class="f">' + esc(t('startH')) + '<select id="sStart">' + opt(s.startH) + '</select></label><label class="f">' + esc(t('endH')) + '<select id="sEnd">' + opt(s.endH) + '</select></label>' +
       '<label class="f">' + esc(t('slot')) + '<input id="sSlot" type="number" min="5" max="120" step="5" value="' + esc(s.slot) + '"></label></div>' +
       '<div class="grid2" style="margin-top:10px"><label class="f">' + esc(t('feeDef')) + '<input id="sFeeE" type="number" min="0" value="' + esc(s.fee.exam) + '"></label><label class="f">' + esc(t('feeConsult')) + '<input id="sFeeC" type="number" min="0" value="' + esc(s.fee.consult) + '"></label><label class="f">' + esc(t('feeFollow')) + '<input id="sFeeF" type="number" min="0" value="' + esc(s.fee.follow) + '"></label></div>' +
-      '<label class="f" style="margin-top:10px">' + esc(t('remText')) + '<textarea id="sRem" placeholder="' + esc(t('remDefault')) + '">' + esc(s.remText) + '</textarea></label><p class="mini">' + esc(t('remHelp')) + '</p>' +
+      '<label class="f" style="margin-top:10px">' + esc(t('remText')) + '<textarea id="sRem" placeholder="' + esc(t('remDefault')) + '">' + esc(s.remText) + '</textarea></label><p class="mini">' + esc(t('remHelp')) + '</p><p class="mini">' + esc(t('remPrivacy')) + '</p>' +
       '<div class="row end" style="margin-top:8px"><button class="btn primary" id="sSave" type="button">' + esc(t('save')) + '</button><span class="mini" id="sMsg"></span></div></div>' +
       '<div class="card"><h2>' + esc(t('appearance')) + ' / ' + esc(t('language')) + '</h2><div class="row"><button class="btn" id="sTheme" type="button"></button><button class="btn" id="sLang" type="button"></button></div></div>' +
       '<div class="card"><h2>' + esc(t('license')) + '</h2>' + lic +
       '<div class="grid2"><label class="f">' + esc(t('licName')) + '<input id="licName" value="' + esc(DB.license.name) + '"></label><label class="f">' + esc(t('licCode')) + '<input id="licCode" dir="ltr" autocomplete="off" spellcheck="false"></label></div><div class="row end"><button class="btn primary" id="licBtn" type="button"><svg class="ic"><use href="#i-key"/></svg> ' + esc(t('licBtn')) + '</button></div><p class="mini" id="licMsg"></p></div>' +
       '<div class="card" id="updCard"><h2>' + esc(t('updates')) + '</h2><div class="row"><button class="btn primary" id="checkUpdBtn2" type="button"><svg class="ic"><use href="#i-refresh"/></svg> ' + esc(t('checkUpd')) + '</button><span class="mini" id="curVer"></span></div><p class="mini" id="updStatus"></p></div>' +
-      '<div class="card"><h2>' + esc(t('backup')) + '</h2><div class="row"><button class="btn" id="bExp" type="button">' + esc(t('export')) + '</button><button class="btn" id="bImp" type="button">' + esc(t('import')) + '</button><button class="btn" id="bCsv" type="button">' + esc(t('csv')) + '</button><input type="file" id="bFile" accept="application/json" hidden></div><p class="mini" id="bMsg"></p>' +
+      '<div class="card"><h2>' + esc(t('backup')) + '</h2><div class="row"><button class="btn" id="bExp" type="button">' + esc(t('export')) + '</button><button class="btn" id="bImp" type="button">' + esc(t('import')) + '</button><button class="btn" id="bCsv" type="button">' + esc(t('csv')) + '</button><input type="file" id="bFile" accept="application/json" hidden></div><p class="mini">' + esc(t('backupWarn')) + '</p><p class="mini" id="bMsg"></p>' +
       '<div class="row end"><button class="btn danger" id="bReset" type="button">' + esc(t('reset')) + '</button></div></div>';
     $('sTheme').textContent = t('appearance') + ': ' + t('theme_' + (localStorage.getItem('hadretak.theme') || 'auto'));
     $('sLang').textContent = lang === 'ar' ? 'English' : 'العربية';
@@ -421,9 +421,9 @@
   function openReminders() {
     const d = addDays(ymd(new Date()), 1);
     const list = apptsOn(d).filter((a) => a.status === 'booked');
-    openModal('<h2>' + esc(t('remTitle')) + ' · ' + esc(fmtDate(d)) + '</h2>' + (list.length ? list.map((a) => {
+    openModal('<h2>' + esc(t('remTitle')) + ' · ' + esc(fmtDate(d)) + '</h2><p class="mini">' + esc(t('remPrivacy')) + '</p>' + (list.length ? list.map((a) => {
       const p = pat(a.pid); if (!p) return '';
-      return '<div class="appt" style="grid-template-columns:1fr auto"><div><div class="nm">' + esc(p.name) + '</div><div class="meta">' + esc(fmtTime(a.time)) + ' · ' + esc(p.phone || '') + '</div></div><div class="act">' + (p.phone && phoneOk(p.phone) ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink(a, p)) + '">' + esc(t('send')) + '</a>' : '<span class="mini">' + esc(t('phoneBad')) + '</span>') + '</div></div>';
+      return '<div class="appt" style="grid-template-columns:1fr auto"><div><div class="nm">' + esc(p.name) + '</div><div class="meta">' + esc(fmtTime(a.time)) + ' · ' + esc(p.phone || '') + '</div><div class="mini" style="margin-top:4px">' + esc(decodeURIComponent(waLink(a, p).split('?text=')[1] || '')) + '</div></div><div class="act">' + (p.phone && phoneOk(p.phone) ? '<a class="btn wa sm" target="_blank" rel="noopener" href="' + esc(waLink(a, p)) + '">' + esc(t('send')) + '</a>' : '<span class="mini">' + esc(t('phoneBad')) + '</span>') + '</div></div>';
     }).join('') : '<div class="empty">' + esc(t('remNone')) + '</div>') + '<div class="row end"><button class="btn" id="mClose" type="button">' + esc(t('close')) + '</button></div>');
     $('mClose').onclick = closeModal;
   }
@@ -448,6 +448,10 @@
       try {
         const o = JSON.parse(String(r.result));
         if (!o || o.app !== 'hadretak' || !Array.isArray(o.patients) || !Array.isArray(o.appts)) throw new Error('bad');
+        const okP = o.patients.every((x) => x && typeof x.id === 'string' && typeof x.name === 'string');
+        const okA = o.appts.every((x) => x && typeof x.id === 'string' && typeof x.pid === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date)) && /^\d{2}:\d{2}$/.test(String(x.time)));
+        if (!okP || !okA) throw new Error('bad');
+        if (!confirm(t('restoreAsk'))) return;
         DB.patients = o.patients; DB.appts = o.appts; DB.settings = Object.assign(DB.settings, o.settings || {}); save(); render();
         const m = $('bMsg'); if (m) m.textContent = t('importOk');
       } catch (er) { const m = $('bMsg'); if (m) m.textContent = t('importBad'); }
