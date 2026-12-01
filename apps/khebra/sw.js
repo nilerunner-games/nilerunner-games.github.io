@@ -1,7 +1,7 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'khebra-v2';
+const CACHE = 'khebra-v3';
 const ASSETS = [
-  './', './index.html', './styles.css', './app.js', './update.js',
+  './', './index.html', './styles.css', './app.js', './update.js', './theme.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './favicon-32.png'
 ];
