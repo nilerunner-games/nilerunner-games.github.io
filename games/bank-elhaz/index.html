@@ -181,7 +181,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <script>
 "use strict";
 /* ================= DATA ================= */
-const VERSION="1.1.0";
+const VERSION="1.1.1";
 const FAST=!!new URLSearchParams(location.search).get('fast');
 const STEP=FAST?8:130;
 const GC=['#c0392b','#1f6fd1','#1f2d8d','#2e9e4f','#b8860b','#f7931e','#e84393'];
@@ -611,7 +611,8 @@ function loanTake(){const p=cur();if(p.debt>0)return;p.money+=500;p.debt=550;SFX
 function loanPay(){const p=cur();if(!(p.debt>0&&p.money>=p.debt))return;p.money-=p.debt;p.debt=0;SFX.pay();
   pushLog(p.name+(L=='en'?' repaid the bank loan':' سدّد قرض البنك'));renderAll();openLoan()}
 /* ================= RENDER ================= */
-function sqPos(i){ // 35 squares, 11 cols x 9 rows; البداية bottom-left, moving right
+function sqPos(i){ // 35 squares, 11 cols x 9 rows; البداية bottom-left (double height), moving right
+  if(i==0)return{row:8,col:1,side:'b',span:2};
   if(i<=10)return{row:9,col:1+i,side:'b'};
   if(i<=18)return{row:19-i,col:11,side:'r'};
   if(i<=28)return{row:1,col:29-i,side:'t'};
@@ -621,7 +622,7 @@ function buildBoard(){
   for(let i=0;i<35;i++){const b=BD[i],po=sqPos(i);
     const d=document.createElement('div');d.className='sq'+([0,10,18,28].includes(i)?' corner':'');d.id='sq'+i;
     const SX=100/11,SY=100/9;
-    d.style.left=(po.col-1)*SX+'%';d.style.top=(po.row-1)*SY+'%';d.style.width=SX+'%';d.style.height=SY+'%';
+    d.style.left=(po.col-1)*SX+'%';d.style.top=(po.row-1)*SY+'%';d.style.width=SX+'%';d.style.height=(po.span?po.span*SY:SY)+'%';
     const fs=Math.max(7,Math.round(window.innerWidth<500?6.5:8.5));
     let inner='';
     if(b.t=='prop')inner='<div class="bar" style="background:'+GC[b.g]+'"></div><div class="nm" style="font-size:'+fs+'px">'+T(b)+'</div><div class="pr" style="font-size:'+fs+'px">'+AR9(b.p)+'</div>';
