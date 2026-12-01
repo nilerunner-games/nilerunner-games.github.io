@@ -1,18 +1,18 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "released": "2026-12-01",
-  "notes_ar": "تحديث 1.0.5: إصلاح مشكلة الشاشة الفاضية بعد إعادة تشغيل البرنامج على ماك وويندوز.",
+  "notes_ar": "مظهر فاتح وغامق: تلقائي حسب جهازك، وزرار تبديل يدوي بيتحفظ.",
   "page": "https://nilerunner-games.github.io/apps/prayer/",
   "web": "https://nilerunner-games.github.io/apps/prayer/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.5/Mawaqit-Mac-Intel-1.0.5.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.5/Mawaqit-Mac-AppleSilicon-1.0.5.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.5/Mawaqit-Windows-1.0.5.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.5/Mawaqit-Android-1.0.5.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.6/Mawaqit-Mac-Intel-1.0.6.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.6/Mawaqit-Mac-AppleSilicon-1.0.6.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.6/Mawaqit-Windows-1.0.6.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/prayer-v1.0.6/Mawaqit-Android-1.0.6.apk",
     "ios": "https://nilerunner-games.github.io/apps/prayer/",
     "web": "https://nilerunner-games.github.io/apps/prayer/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/prayer-v1.0.5"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/prayer-v1.0.6"
 }
