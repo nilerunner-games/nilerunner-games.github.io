@@ -1,19 +1,19 @@
 {
-  "version": "1.0.20",
+  "version": "1.0.21",
   "released": "2026-12-01",
-  "notes_ar": "مظهر فاتح وغامق: تلقائي حسب جهازك، وزرار تبديل يدوي بيتحفظ. وشاشة الترخيص بقت بنفس المظهر.",
+  "notes_ar": "إصلاح تفعيل الكود على بعض الأجهزة والمتصفحات القديمة.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.20/Rahhal-Mac-Intel-1.0.20.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.20/Rahhal-Mac-AppleSilicon-1.0.20.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.20/Rahhal-Windows-1.0.20.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.20/Rahhal-Android-1.0.20.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Mac-Intel-1.0.21.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Mac-AppleSilicon-1.0.21.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Windows-1.0.21.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Android-1.0.21.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.20",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.21",
   "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
