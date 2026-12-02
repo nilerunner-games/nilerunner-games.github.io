@@ -1,19 +1,19 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "released": "2026-12-01",
-  "notes_ar": "إصلاح تفعيل الكود على بعض الأجهزة والمتصفحات القديمة.",
+  "notes_ar": "التفعيل من جوه البرنامج بقى بيفتح البرنامج مباشرة في المرة الجاية من غير شاشة الكود.",
   "page": "https://nilerunner-games.github.io/apps/crm/",
   "web": "https://nilerunner-games.github.io/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Mac-Intel-1.0.21.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Mac-AppleSilicon-1.0.21.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Windows-1.0.21.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.21/Rahhal-Android-1.0.21.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-Intel-1.0.22.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-AppleSilicon-1.0.22.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Windows-1.0.22.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Android-1.0.22.apk",
     "ios": "https://nilerunner-games.github.io/apps/crm/",
     "web": "https://nilerunner-games.github.io/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.21",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.22",
   "buy": "https://nilerunner-games.github.io/buy/?p=crm"
 }
