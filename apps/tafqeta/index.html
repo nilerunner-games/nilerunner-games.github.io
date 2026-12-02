@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تفقيطة — المبلغ بالحروف للشيكات والفواتير، أوفلاين</title>
+<meta name="description" content="اكتب المبلغ بالحروف بالعربي والإنجليزي بقواعد صح: جنيه وقروش، ريال، درهم، دولار. شيك جاهز للطباعة وقائمة مبالغ دفعة واحدة. مجاني وأوفلاين.">
+<meta name="theme-color" content="#0b1220">
+<script src="theme.js?v=1.0.0" data-key="tafqeta" data-mount=".updchk" data-class="" data-style="background:var(--btn);border:1px solid var(--btnb);color:var(--btnfg);border-radius:10px;padding:8px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer" data-light="#f3f6fb" data-dark="#0b1220"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden>
+  <span id="updTxt">فيه نسخة جديدة من التطبيق.</span>
+  <button id="updBtn" type="button">تحديث</button>
+</div>
+
+<header class="top">
+  <div class="updchk" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-inline-start:auto"><span id="curVer" style="font-size:.72rem;opacity:.75">الإصدار الحالي</span><button id="checkUpdBtn" type="button" style="background:var(--btn);border:1px solid var(--btnb);color:var(--btnfg);border-radius:10px;padding:8px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer">🔄 التحديثات</button><span id="updStatus" style="font-size:.72rem;opacity:.8"></span></div>
+  <div class="brand">
+    <img src="icon-192.png" alt="" width="40" height="40">
+    <div>
+      <h1>تفقيطة</h1>
+      <p>المبلغ بالحروف صح من أول مرة</p>
+    </div>
+  </div>
+  <a class="ghost" href="https://nilerunner-games.github.io/" target="_blank" rel="noopener">كل التطبيقات</a>
+</header>
+
+<main>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-t="one" type="button">مبلغ واحد</button>
+    <button class="tab" data-t="chq" type="button">شيك للطباعة</button>
+    <button class="tab" data-t="bulk" type="button">قائمة مبالغ</button>
+  </nav>
+
+  <section class="panel" id="opts">
+    <div class="grid">
+      <div><label for="cur">العملة</label><select id="cur"></select></div>
+      <div><label for="lang">لغة الكتابة</label><select id="lang"><option value="ar">عربي</option><option value="en">English</option></select></div>
+      <div id="modeBox"><label for="mode">الإعراب</label><select id="mode"><option value="raf">رفع (ثلاثة جنيهات)</option><option value="jar">جر ونصب (جنيهين)</option></select></div>
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" id="wrap" checked> <span id="wrapLbl">«فقط … لا غير»</span></label>
+      <label id="adjBox"><input type="checkbox" id="adj"> <span>اكتب «مصري» بعد الجنيه</span></label>
+    </div>
+  </section>
+
+  <section id="pane-one">
+    <div class="panel">
+      <label for="amt">المبلغ بالأرقام</label>
+      <input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="1250.50" dir="ltr">
+      <p class="note" id="amtNote" hidden></p>
+    </div>
+    <div class="out" id="outBox">
+      <div class="outlbl" id="outLbl">المبلغ بالحروف</div>
+      <div class="outtxt" id="out" aria-live="polite">اكتب المبلغ فوق وهيظهر هنا</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="copyBtn" type="button">انسخ النص</button>
+      <button class="ghost" id="saveBtn" type="button">احفظ في السجل</button>
+    </div>
+    <div class="panel" id="histBox" hidden>
+      <div class="histhead"><b>آخر المبالغ</b><button class="ghost" id="histClear" type="button">امسح السجل</button></div>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+
+  <section id="pane-chq" hidden>
+    <div class="panel">
+      <div class="grid">
+        <div><label for="cAmt">المبلغ بالأرقام</label><input id="cAmt" type="text" inputmode="decimal" dir="ltr" placeholder="12500"></div>
+        <div><label for="cPayee">اسم المستفيد</label><input id="cPayee" type="text" placeholder="اسم الشخص أو الشركة"></div>
+        <div><label for="cDate">تاريخ الشيك</label><input id="cDate" type="date" dir="ltr"></div>
+      </div>
+    </div>
+    <div class="cheque" id="chequeSheet">
+      <div class="cq-row cq-top"><span>التاريخ: <b id="qDate">—</b></span><span class="cq-box" id="qNum">—</span></div>
+      <div class="cq-row"><span class="cq-l">ادفعوا لأمر</span><span class="cq-line" id="qPayee">&nbsp;</span></div>
+      <div class="cq-row"><span class="cq-l">مبلغ وقدره</span><span class="cq-line cq-words" id="qWords">&nbsp;</span></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="printBtn" type="button">اطبع الشيك</button>
+      <button class="ghost" id="copyChq" type="button">انسخ المبلغ بالحروف</button>
+      <span class="total">المقاس والمكان بيختلفوا من بنك لبنك، فاعمل تجربة على ورقة عادية الأول.</span>
+    </div>
+  </section>
+
+  <section id="pane-bulk" hidden>
+    <div class="panel">
+      <label for="bulk">كل سطر مبلغ (ولو عايز اسم قبله: اسم ، مبلغ)</label>
+      <textarea id="bulk" rows="6" dir="auto" placeholder="1500&#10;شركة النيل ، 25000.75&#10;300"></textarea>
+    </div>
+    <div class="actions">
+      <button class="primary" id="bulkCopy" type="button">انسخ الكل</button>
+      <button class="ghost" id="bulkCsv" type="button">نزّل CSV</button>
+      <span class="total" id="bulkCount"></span>
+    </div>
+    <div class="tblwrap"><table class="tbl" id="bulkTbl"><thead><tr><th>#</th><th>الاسم</th><th>المبلغ</th><th>بالحروف</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<div class="dlrow">
+  <span class="dllabel">نزّل البرنامج على جهازك:</span>
+  <a class="dl" id="dlMacIntel" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Mac-Intel-1.0.0.zip">ماك Intel</a>
+  <a class="dl" id="dlMacArm" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Mac-AppleSilicon-1.0.0.zip">ماك Apple Silicon</a>
+  <a class="dl" id="dlWin" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Windows-1.0.0.zip">ويندوز</a>
+  <a class="dl" id="dlMobile" href="https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Android-1.0.0.apk">أندرويد (APK)</a>
+</div>
+
+<footer class="foot">
+  <span>مجاني بالكامل · بيشتغل أوفلاين · مفيش بيانات بتطلع من جهازك · <b id="verTag">الإصدار 1.0.0</b></span>
+  <span class="credit">Designed by Mohamed Elaidy · 01099606525</span>
+</footer>
+
+<script src="engine.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+<script src="update.js?v=1.0.0"></script>
+</body>
+</html>
