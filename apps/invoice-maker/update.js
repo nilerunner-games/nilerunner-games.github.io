@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/invoice-maker/version.json';
 
 (function () {
@@ -100,7 +100,7 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/invoice-maker/versi
   setInterval(function () { checkFeed(); }, 6 * 60 * 60 * 1000);
 
   function initSW() {
-    if (!('serviceWorker' in navigator)) return;
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (refreshing) location.reload();
     });
