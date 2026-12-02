@@ -147,9 +147,7 @@
     const signedStr = new TextEncoder().encode(parts[0]);
     for (const k of LICENSE_KEYS) {
       try {
-        const key = await crypto.subtle.importKey('spki', b64ToBytes(k), { name: 'Ed25519' }, false, ['verify']);
-        if (await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, signedStr)) { good = true; break; }
-        if (await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, payloadBytes)) { good = true; break; }
+        if (await edVerify(k, sig, signedStr) || await edVerify(k, sig, payloadBytes)) { good = true; break; }
       } catch (e) {}
     }
     if (!good) return { ok: false, reason: 'signature' };
@@ -193,14 +191,59 @@
   function b64ToBytes(b64) { const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
   function b64urlToBytes(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return b64ToBytes(s); }
 
+  /* Ed25519 verify in plain BigInt: Electron 33 / older WebViews have no Ed25519 in WebCrypto. */
+  const ED = (function () {
+    const P = (1n << 255n) - 19n, L = (1n << 252n) + 27742317777372353535851937790883648493n;
+    const mod = (a) => { const r = a % P; return r >= 0n ? r : r + P; };
+    function pow(b, e) { let r = 1n; b = mod(b); while (e > 0n) { if (e & 1n) r = mod(r * b); b = mod(b * b); e >>= 1n; } return r; }
+    const inv = (a) => pow(a, P - 2n);
+    const D = mod(-121665n * inv(121666n));
+    const I = pow(2n, (P - 1n) / 4n);
+    function add(a, b) {
+      const x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1];
+      const t = mod(D * x1 * x2 * y1 * y2);
+      return [mod((x1 * y2 + x2 * y1) * inv(1n + t)), mod((y1 * y2 + x1 * x2) * inv(1n - t))];
+    }
+    function mul(k, pt) { let r = [0n, 1n], q = pt; while (k > 0n) { if (k & 1n) r = add(r, q); q = add(q, q); k >>= 1n; } return r; }
+    const le = (u8) => { let n = 0n; for (let i = u8.length - 1; i >= 0; i--) n = (n << 8n) | BigInt(u8[i]); return n; };
+    function decode(u8) {
+      const b = Uint8Array.from(u8); const sign = (b[31] >> 7) & 1; b[31] &= 127;
+      const y = le(b); if (y >= P) return null;
+      const y2 = mod(y * y); const x2 = mod((y2 - 1n) * inv(D * y2 + 1n));
+      let x = pow(x2, (P + 3n) / 8n);
+      if (mod(x * x) !== x2) x = mod(x * I);
+      if (mod(x * x) !== x2) return null;
+      if (x === 0n && sign) return null;
+      if (Number(x & 1n) !== sign) x = mod(-x);
+      return [x, y];
+    }
+    const B = decode(Uint8Array.from([0x58, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66, 0x66]));
+    async function verify(pub, sig, msg) {
+      if (sig.length !== 64 || pub.length !== 32) return false;
+      const A = decode(pub), R = decode(sig.slice(0, 32)); const S = le(sig.slice(32));
+      if (!A || !R || S >= L) return false;
+      const buf = new Uint8Array(64 + msg.length); buf.set(sig.slice(0, 32), 0); buf.set(pub, 32); buf.set(msg, 64);
+      const h = le(new Uint8Array(await crypto.subtle.digest('SHA-512', buf))) % L;
+      const l = mul(S, B), r = add(R, mul(h, A));
+      return l[0] === r[0] && l[1] === r[1];
+    }
+    return { verify };
+  })();
+  async function edVerify(keyB64, sig, msg) {
+    try {
+      const key = await crypto.subtle.importKey('spki', b64ToBytes(keyB64), { name: 'Ed25519' }, false, ['verify']);
+      return await crypto.subtle.verify({ name: 'Ed25519' }, key, sig, msg);
+    } catch (e) {
+      return ED.verify(b64ToBytes(keyB64).slice(-32), sig, msg);
+    }
+  }
   async function verifyLicense(code) {
     const clean = String(code || '').replace(/[\s"'`]+/g, '');
     const parts = clean.split('.');
     if (parts.length !== 2 || !parts[0] || !parts[1]) return { ok: false, reason: 'format', msg: lang === 'ar' ? 'صيغة الكود غير صحيحة — انسخه زي ما هو.' : 'Wrong code format.' };
     try {
       if (!(window.crypto && crypto.subtle)) return { ok: false, reason: 'nocrypto', msg: lang === 'ar' ? 'المتصفح ده مش بيدعم التحقق — استخدم نسخة البرنامج.' : 'This browser cannot verify codes — use the desktop app.' };
-      const key = await crypto.subtle.importKey('spki', b64ToBytes(LICENSE_PUBKEY_DER), { name: 'Ed25519' }, false, ['verify']);
-      const good = await crypto.subtle.verify({ name: 'Ed25519' }, key, b64urlToBytes(parts[1]), new TextEncoder().encode(parts[0]));
+      const good = await edVerify(LICENSE_PUBKEY_DER, b64urlToBytes(parts[1]), new TextEncoder().encode(parts[0]));
       if (!good) return { ok: false, reason: 'signature', msg: lang === 'ar' ? 'الكود مش صحيح. راجع إنك نسخته كامل.' : 'Invalid code.' };
       const data = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
       if (data.p !== PRODUCT_ID) return { ok: false, reason: 'product', msg: lang === 'ar' ? 'الكود ده مش لبرنامج كاشير.' : 'This code is not for Kashed.' };
