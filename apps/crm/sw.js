@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'rahhal-v11';
+const CACHE = 'rahhal-v12';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './update.js', './theme.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
