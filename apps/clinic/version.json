@@ -1,18 +1,18 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "released": "2026-12-01",
-  "notes_ar": "خصوصية وأمان: تنبيه في رسالة التذكير، معاينة الرسالة قبل الإرسال، تحذير النسخة الاحتياطية، وتأكيد قبل الاسترجاع.",
+  "notes_ar": "سعر الاشتراك ظاهر في شاشة الترخيص: 149 جنيه في الشهر أو 1,490 جنيه في السنة.",
   "page": "https://nilerunner-games.github.io/apps/clinic/",
   "web": "https://nilerunner-games.github.io/apps/clinic/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.1/Hadretak-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.1/Hadretak-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.1/Hadretak-Windows-1.0.1.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.1/Hadretak-Android-1.0.1.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Windows-1.0.2.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Android-1.0.2.apk",
     "ios": "https://nilerunner-games.github.io/apps/clinic/",
     "web": "https://nilerunner-games.github.io/apps/clinic/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.1"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.2"
 }
