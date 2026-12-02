@@ -1,18 +1,18 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "released": "2026-12-01",
-  "notes_ar": "سعر الاشتراك ظاهر في شاشة الترخيص: 149 جنيه في الشهر أو 1,490 جنيه في السنة.",
+  "notes_ar": "إصلاح تفعيل الترخيص على سطح المكتب وبعض الموبايلات.",
   "page": "https://nilerunner-games.github.io/apps/clinic/",
   "web": "https://nilerunner-games.github.io/apps/clinic/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Mac-Intel-1.0.2.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Mac-AppleSilicon-1.0.2.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Windows-1.0.2.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.2/Hadretak-Android-1.0.2.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Mac-Intel-1.0.3.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Mac-AppleSilicon-1.0.3.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Windows-1.0.3.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Android-1.0.3.apk",
     "ios": "https://nilerunner-games.github.io/apps/clinic/",
     "web": "https://nilerunner-games.github.io/apps/clinic/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.2"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.3"
 }
