@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.15';
+const VERSION = '1.0.16';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pos/version.json';
 
 (function () {
