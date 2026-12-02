@@ -1,7 +1,7 @@
 /* كاش التطبيق — بيشتغل أوفلاين، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'invoice-v9';
+const CACHE = 'invoice-v10';
 const ASSETS = [
-  './', './index.html', './styles.css', './app.js', './update.js',
+  './', './index.html', './styles.css', './app.js', './update.js', './theme.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './favicon-32.png', './version.json'
 ];
