@@ -1,18 +1,18 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "released": "2026-12-01",
-  "notes_ar": "مظهر فاتح وغامق: تلقائي حسب جهازك، وزرار تبديل يدوي بيتحفظ. وإصلاح الشاشة الفاضية بعد إعادة التشغيل.",
+  "notes_ar": "إصلاح: كود QR كان بيظهر فاضي في نسخة سطح المكتب والأندرويد. ومظهر فاتح وغامق كامل.",
   "page": "https://nilerunner-games.github.io/apps/qr-maker/",
   "web": "https://nilerunner-games.github.io/apps/qr-maker/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.3/QR-Maker-Mac-Intel-1.0.3.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.3/QR-Maker-Mac-AppleSilicon-1.0.3.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.3/QR-Maker-Windows-1.0.3.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.3/QR-Maker-Android-1.0.3.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.4/QR-Maker-Mac-Intel-1.0.4.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.4/QR-Maker-Mac-AppleSilicon-1.0.4.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.4/QR-Maker-Windows-1.0.4.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.4/QR-Maker-Android-1.0.4.apk",
     "ios": "https://nilerunner-games.github.io/apps/qr-maker/",
     "web": "https://nilerunner-games.github.io/apps/qr-maker/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.3"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.4"
 }
