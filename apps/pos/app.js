@@ -761,7 +761,11 @@
       let res;
       if (SHORT_CODE.test(code)) {
         $('licMsg').textContent = lang === 'ar' ? 'بفعّل الكود على النت…' : 'Activating…';
-        res = await activateOnline(code);
+        if (window.rahhalLicense && window.rahhalLicense.activateShort) {
+          const r = await window.rahhalLicense.activateShort(code);
+          const em = { used: 'الكود ده مستخدم قبل كده على جهاز تاني.', product: 'الكود ده مش للبرنامج ده.', network: 'مش قادر أوصل لسيرفر التفعيل — اتأكد من النت وجرّب تاني.' };
+          res = r && r.ok ? { ok: true, name: r.name, expires: r.expires || null, msg: 'تم التفعيل لـ ' + (r.name || name || ''), token: '' } : { ok: false, msg: em[r && r.reason] || 'الكود مش صحيح — راجع الحروف والأرقام.' };
+        } else { res = await activateOnline(code); }
       } else {
         res = await verifyLicense(code);
       }
@@ -770,6 +774,7 @@
         $('licMsg').textContent = 'الكود مسجل باسم "' + res.name + '" — اكتب نفس الاسم.'; return;
       }
       DB.license = { name: res.name || name, code, active: true, expires: res.expires || null, token: res.token || '' };
+      try { if (res.token && window.rahhalLicense && window.rahhalLicense.check) window.rahhalLicense.check(res.token); } catch (e) {}
       save(); $('licMsg').textContent = res.msg; renderSettings(); updateLicUI();
     });
 
