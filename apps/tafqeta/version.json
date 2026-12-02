@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-01",
+  "notes_ar": "أول إصدار: تفقيط المبلغ بالعربي والإنجليزي، شيك للطباعة، وقائمة مبالغ.",
+  "page": "https://nilerunner-games.github.io/apps/tafqeta/",
+  "web": "https://nilerunner-games.github.io/apps/tafqeta/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.0/Tafqeta-Android-1.0.0.apk",
+    "ios": "https://nilerunner-games.github.io/apps/tafqeta/",
+    "web": "https://nilerunner-games.github.io/apps/tafqeta/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/tafqeta-v1.0.0"
+}
