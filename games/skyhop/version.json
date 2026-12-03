@@ -1,8 +1,8 @@
 {
   "name": "Skyhop",
   "id": "skyhop",
-  "version": "1.0.1",
-  "released": "2026-11-30",
+  "version": "1.0.2",
+  "released": "2026-12-03",
   "page": "https://nilerunner-games.github.io/games/skyhop/",
   "downloads": {
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.1/Skyhop-Mac-Intel-1.0.1.zip",
