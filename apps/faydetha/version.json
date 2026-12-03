@@ -1,18 +1,18 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-12-01",
-  "notes_ar": "أول إصدار: الفايدة الحقيقية لأي عرض تقسيط أو قرض فايدة ثابتة، ومقارنة عرضين.",
+  "notes_ar": "تحسين عرض النسب.",
   "page": "https://nilerunner-games.github.io/apps/faydetha/",
   "web": "https://nilerunner-games.github.io/apps/faydetha/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.0/Faydetha-Mac-Intel-1.0.0.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.0/Faydetha-Mac-AppleSilicon-1.0.0.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.0/Faydetha-Windows-1.0.0.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.0/Faydetha-Android-1.0.0.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.1/Faydetha-Mac-Intel-1.0.1.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.1/Faydetha-Mac-AppleSilicon-1.0.1.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.1/Faydetha-Windows-1.0.1.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.1/Faydetha-Android-1.0.1.apk",
     "ios": "https://nilerunner-games.github.io/apps/faydetha/",
     "web": "https://nilerunner-games.github.io/apps/faydetha/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/faydetha-v1.0.0"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/faydetha-v1.0.1"
 }
