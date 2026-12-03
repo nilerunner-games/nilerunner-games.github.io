@@ -17,7 +17,7 @@ function num(v) {
   return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN;
 }
 const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
-const pct = (x) => (x * 100).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%';
+const pct = (x) => '\u2066' + (x * 100).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + '%\u2069';
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function kv(parent, k, v, strong) { const r = el('div', 'kv'); r.appendChild(el('span', 'k', k)); const b = el('b', strong ? 'v hi' : 'v', v); b.dir = 'rtl'; r.appendChild(b); parent.appendChild(r); }
 
