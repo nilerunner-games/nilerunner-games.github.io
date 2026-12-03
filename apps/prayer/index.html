@@ -253,7 +253,7 @@
 /* Adsterra: Social Bar + Popunder once per session per page; Popunder again on the first download click. Web pages only. Never blocks a link. */
 (function(){if(!/^https?:$/.test(location.protocol))return;var S=window.sessionStorage,g=function(n){try{return S.getItem(n)}catch(e){return null}},w=function(n){try{S.setItem(n,"1")}catch(e){}};
 function add(u){var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");s.src=u;document.body.appendChild(s)}
-var SB="https://bellnewyork.org/14/9ed2cfbb61d1df7f8d2f880140e0f0ee",PU="https://accountut.com/1/de3a4682d29d4225e56ddc71dc63d96d",K="fz_entry_"+location.pathname;
+var SB="https://bellnewyork.org/14/4279b4ae405e714c64182d7c2bc6d2cb",PU="https://accountut.com/1/88b32c26badb11e833ce3bc91e46b084",K="fz_entry_"+location.pathname;
 if(!g(K)){w(K);setTimeout(function(){add(SB);add(PU)},1200)}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||g("fz_dl"))return;
 if(/\/releases\/download\/|\.(apk|zip|dmg|exe)(\?|$)/i.test(a.getAttribute("href")||"")){w("fz_dl");setTimeout(function(){add(PU)},0)}},true)})();
