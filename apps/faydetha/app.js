@@ -46,7 +46,7 @@ function card(o, title) {
   kv(c, 'الفايدة الفعلية بعد التراكم الشهري', isNaN(o.eff) ? '—' : pct(o.eff));
   kv(c, 'فايدة «على الورق» (زي ما بتتقال)', pct(o.flat) + ' في السنة');
   kv(c, 'هتدفع كله', fmt(o.total) + ' ج');
-  kv(c, 'الزيادة عن الكاش', fmt(o.extra) + ' ج (' + pct(o.extraPct) + ')');
+  kv(c, 'الزيادة عن الكاش', fmt(o.extra) + ' ج · ' + pct(o.extraPct));
   kv(c, 'الممول فعلاً', fmt(o.financed) + ' ج');
   return c;
 }
