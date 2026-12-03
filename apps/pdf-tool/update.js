@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.9';
+const VERSION = '1.0.10';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/pdf-tool/version.json';
 
 (function () {
