@@ -44,3 +44,5 @@ footer{max-width:1180px;margin:0 auto;padding:14px 20px 30px;color:var(--muted);
 .dl{display:flex;gap:8px;flex-wrap:wrap}
 .dl a{background:var(--btn);border:1px solid var(--btnb);color:var(--btnfg);border-radius:10px;padding:6px 11px;text-decoration:none;font-size:.78rem;font-weight:600}
 .dl a.p{background:var(--accent);border-color:var(--accent);color:#04211d}
+
+@media(max-width:860px){.cardhead .btn{white-space:nowrap;font-size:.74rem;padding:6px 9px}}
