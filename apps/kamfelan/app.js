@@ -26,7 +26,7 @@
       vCmp: function (w, d) { return w + ' هو الأرخص، وبيوفرلك حوالي ' + d + ' على المدة كلها.'; },
       vTie: 'العرضين تكلفتهم متقاربة جداً.',
       sMonth: 'الشهر', sPay: 'القسط', sInt: 'فايدة', sPrin: 'أصل', sBal: 'المتبقي', schedHint: 'التوزيع بالفايدة الحقيقية',
-      bad: 'اكتب أرقام صحيحة أكبر من صفر.', noRate: 'الأقساط مجموعها أقل من أو يساوي المبلغ، يعني مفيش فايدة.',
+      maxm: 'أقصى مدة 600 شهر.', bad: 'اكتب أرقام صحيحة أكبر من صفر.', noRate: 'الأقساط مجموعها أقل من أو يساوي المبلغ، يعني مفيش فايدة.',
       sum: 'ملخص'
     },
     en: {
@@ -51,7 +51,7 @@
       vCmp: function (w, d) { return w + ' is cheaper and saves you about ' + d + ' over the full term.'; },
       vTie: 'The two offers cost almost the same.',
       sMonth: 'Month', sPay: 'Payment', sInt: 'Interest', sPrin: 'Principal', sBal: 'Balance', schedHint: 'Split at the real rate',
-      bad: 'Enter valid numbers above zero.', noRate: 'The installments add up to no more than the amount, so there is no interest.',
+      maxm: 'Maximum term is 600 months.', bad: 'Enter valid numbers above zero.', noRate: 'The installments add up to no more than the amount, so there is no interest.',
       sum: 'Summary'
     }
   };
@@ -139,6 +139,8 @@
     var t = T(), R = $('result'), n = function (k) { return parseFloat(val(k)); }, mode = S.mode;
     var need = MODES[mode].f.filter(function (k) { return k.charAt(0) !== '#' && !/_type$/.test(k); });
     var okv = need.every(function (k) { var x = n(k); return isFinite(x) && x >= 0; });
+    var cap = ['months', 'n'].every(function (k) { return need.indexOf(k) < 0 || n(k) <= 600; });
+    if (!cap) { R.innerHTML = '<div class="empty">' + t.maxm + '</div>'; $('tableCard').hidden = true; lastSummary = ''; return; }
     var pos = ['amount', 'months', 'n', 'cashPrice', 'monthly'].every(function (k) { return need.indexOf(k) < 0 || n(k) > 0; });
     if (!okv || !pos) { R.innerHTML = '<div class="empty">' + t.bad + '</div>'; $('tableCard').hidden = true; lastSummary = ''; return; }
     var h = '', sum = '', o;
