@@ -1,18 +1,18 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "released": "2026-12-04",
-  "notes_ar": "أيقونة جديدة احترافية، وتحسينات صغيرة.",
+  "notes_ar": "إصلاح مهم: التحميل بقى يحفظ الملف فعلاً على جهازك. وأيقونة جديدة.",
   "page": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Mac-Intel-1.0.11.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Mac-AppleSilicon-1.0.11.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Windows-1.0.11.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Android-1.0.11.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Mac-Intel-1.0.12.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Mac-AppleSilicon-1.0.12.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Windows-1.0.12.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Android-1.0.12.apk",
     "ios": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.11"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.12"
 }
