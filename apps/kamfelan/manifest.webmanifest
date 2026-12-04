@@ -1,0 +1,12 @@
+{
+  "name": "كام فعلاً؟ — التكلفة الحقيقية للقسط",
+  "short_name": "كام فعلاً",
+  "description": "اعرف الفايدة الحقيقية لأي قسط أو قرض وقارن بين العروض. مجاناً وأوفلاين.",
+  "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#0d3b3a", "theme_color": "#0d3b3a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
