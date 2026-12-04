@@ -1,18 +1,18 @@
 {
-  "version": "1.0.2",
-  "released": "2026-12-01",
-  "notes_ar": "تحسينات عامة.",
+  "version": "1.0.3",
+  "released": "2026-12-04",
+  "notes_ar": "شيلنا إعلانات الطرف التالت من صفحة البرنامج نفسه: مفيش أي حاجة بتخرج من جهازك، ولا بيانات سيرتك.",
   "page": "https://nilerunner-games.github.io/apps/khebra/",
   "web": "https://nilerunner-games.github.io/apps/khebra/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.2/Khebra-Mac-Intel-1.0.2.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.2/Khebra-Mac-AppleSilicon-1.0.2.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.2/Khebra-Windows-1.0.2.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.2/Khebra-Android-1.0.2.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Mac-Intel-1.0.3.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Mac-AppleSilicon-1.0.3.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Windows-1.0.3.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Android-1.0.3.apk",
     "ios": "https://nilerunner-games.github.io/apps/khebra/",
     "web": "https://nilerunner-games.github.io/apps/khebra/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/khebra-v1.0.2"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/khebra-v1.0.3"
 }
