@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'qr-maker-v11';
+const CACHE = 'qr-maker-v12';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './update.js', './theme.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
