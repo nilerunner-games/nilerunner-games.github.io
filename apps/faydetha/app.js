@@ -68,7 +68,7 @@ function renderFlat() {
   const c = el('div', 'out');
   c.appendChild(el('div', 'outlbl', 'الفايدة الحقيقية في السنة'));
   const big = el('div', 'bigpct', isNaN(o.apr) ? '—' : pct(o.apr)); big.dir = 'ltr'; c.appendChild(big);
-  kv(c, 'الفايدة المعلنة (ثابتة)', flat.toLocaleString('en-US') + '% في السنة');
+  kv(c, 'الفايدة المعلنة (اسمية، ثابتة)', flat.toLocaleString('en-US') + '% في السنة');
   kv(c, 'القسط الشهري', fmt(o.pmt) + ' ج × ' + o.n + ' شهر');
   kv(c, 'إجمالي الفوايد', fmt(o.interest) + ' ج');
   if (o.fee > 0) kv(c, 'المصاريف', fmt(o.fee) + ' ج');
