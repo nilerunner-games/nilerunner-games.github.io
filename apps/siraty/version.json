@@ -1,18 +1,23 @@
 {
-  "version": "1.0.0",
-  "released": "2026-12-01",
-  "notes_ar": "أول إصدار: سيرة ذاتية عربي/إنجليزي، 3 قوالب متوافقة مع ATS، فحص توافق، PDF نصي.",
+  "version": "1.0.1",
+  "released": "2026-12-04",
+  "notes_ar": "أيقونة جديدة، والتحديث بقى من جوه البرنامج، وإصلاح حفظ الملفات.",
   "page": "https://nilerunner-games.github.io/apps/siraty/",
   "web": "https://nilerunner-games.github.io/apps/siraty/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.0/Siraty-Mac-Intel-1.0.0.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.0/Siraty-Mac-AppleSilicon-1.0.0.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.0/Siraty-Windows-1.0.0.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.0/Siraty-Android-1.0.0.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.1/Siraty-Mac-Intel-1.0.1.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.1/Siraty-Mac-AppleSilicon-1.0.1.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.1/Siraty-Windows-1.0.1.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/siraty-v1.0.1/Siraty-Android-1.0.1.apk",
     "ios": "https://nilerunner-games.github.io/apps/siraty/",
     "web": "https://nilerunner-games.github.io/apps/siraty/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/siraty-v1.0.0"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/siraty-v1.0.1",
+  "sha256": {
+    "mac_intel": "3b70dfd7598760104449eb5625f87b49cde376f1634dd82777fd0607be01bd38",
+    "mac_arm": "9e94aa9f3fe6824447fceafa7a499e6e3aaf1111d0053e1caff67829392bb468",
+    "windows": "c27daf80044224f455262875e237951051ec39be9be1fc6a23bedf07fef7aecc"
+  }
 }
