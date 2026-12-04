@@ -1,18 +1,18 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "released": "2026-12-04",
-  "notes_ar": "أول إصدار: اعرف الفايدة الحقيقية لأي قسط أو قرض، وقارن بين عرضين، وجدول سداد وطباعة PDF.",
+  "notes_ar": "توضيح الفايدة الاسمية والفعلية، وعرض المصاريف الإدارية جنب كل نتيجة، والمصاريف الافتراضية بقت صفر.",
   "page": "https://nilerunner-games.github.io/apps/kamfelan/",
   "web": "https://nilerunner-games.github.io/apps/kamfelan/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.1/KamFelan-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.1/KamFelan-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.1/KamFelan-Windows-1.0.1.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.1/KamFelan-Android-1.0.1.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.2/KamFelan-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.2/KamFelan-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.2/KamFelan-Windows-1.0.2.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/kamfelan-v1.0.2/KamFelan-Android-1.0.2.apk",
     "ios": "https://nilerunner-games.github.io/apps/kamfelan/",
     "web": "https://nilerunner-games.github.io/apps/kamfelan/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/kamfelan-v1.0.1"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/kamfelan-v1.0.2"
 }
