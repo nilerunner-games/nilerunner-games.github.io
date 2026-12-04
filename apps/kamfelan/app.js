@@ -18,8 +18,8 @@
       amount: 'المبلغ المطلوب', flatRate: 'الفايدة المسطحة في السنة %', rate: 'الفايدة في السنة %', months: 'المدة بالشهور', fee: 'مصاريف إدارية % (بتتخصم من أول المبلغ)',
       cashPrice: 'سعر الكاش', down: 'المقدم', monthly: 'القسط الشهري', n: 'عدد الأقساط', type: 'نوع الفايدة', flat: 'مسطحة', dec: 'متناقصة',
       offer: 'العرض', offerA: 'العرض الأول', offerB: 'العرض التاني', common: 'بيانات مشتركة',
-      installment: 'القسط الشهري', totalPaid: 'إجمالي اللي هتدفعه', cost: 'تكلفة التمويل', realRate: 'الفايدة الحقيقية في السنة', eff: 'بالفايدة المركبة (EAR)',
-      received: 'اللي هيوصلك فعلاً', extra: 'الزيادة عن سعر الكاش', extraPct: 'نسبة الزيادة', financed: 'المبلغ الممول',
+      installment: 'القسط الشهري', totalPaid: 'إجمالي اللي هتدفعه (شامل المصاريف)', cost: 'تكلفة التمويل', realRate: 'الفايدة الحقيقية في السنة (اسمية)', eff: 'الفايدة الفعلية في السنة (مركبة شهرياً)',
+      received: 'الصافي بعد المصاريف', extra: 'الزيادة عن سعر الكاش', extraPct: 'نسبة الزيادة', financed: 'المبلغ الممول',
       vFlat: function (q, r) { return 'الفايدة المسطحة ' + q + ' بتساوي فايدة حقيقية حوالي ' + r + ' في السنة. العرض أغلى مما شكله.'; },
       vCash: function (r) { return 'زيادة التقسيط دي بتعادل فايدة حقيقية حوالي ' + r + ' في السنة.'; },
       vDec: function (r) { return 'الفايدة الحقيقية شاملة المصاريف حوالي ' + r + ' في السنة.'; },
@@ -27,7 +27,7 @@
       vTie: 'العرضين تكلفتهم متقاربة جداً.',
       sMonth: 'الشهر', sPay: 'القسط', sInt: 'فايدة', sPrin: 'أصل', sBal: 'المتبقي', schedHint: 'التوزيع بالفايدة الحقيقية',
       maxm: 'أقصى مدة 600 شهر.', bad: 'اكتب أرقام صحيحة أكبر من صفر.', noRate: 'الأقساط مجموعها أقل من أو يساوي المبلغ، يعني مفيش فايدة.',
-      sum: 'ملخص'
+      sum: 'ملخص', asBase: 'الحساب على أقساط بتتدفع آخر كل شهر. الاسمية = الفايدة الشهرية × 12، والفعلية بتحسب التراكم الشهري.', asFee0: 'بدون مصاريف إدارية.', asFee: function (p, a) { return 'المصاريف الإدارية ' + p + '% (' + a + ') مدفوعة مقدماً وداخلة في التكلفة.'; }, asCash: 'بدون مصاريف إضافية، والمقدم مخصوم من السعر قبل حساب الفايدة.'
     },
     en: {
       appName: 'Kam Fe3lan?', tagline: 'The real cost of installments and loans', checkUpd: 'Updates',
@@ -43,7 +43,7 @@
       amount: 'Amount', flatRate: 'Flat rate per year %', rate: 'Rate per year %', months: 'Term in months', fee: 'Admin fee % (taken from the amount upfront)',
       cashPrice: 'Cash price', down: 'Down payment', monthly: 'Monthly installment', n: 'Number of installments', type: 'Rate type', flat: 'Flat', dec: 'Declining',
       offer: 'Offer', offerA: 'Offer 1', offerB: 'Offer 2', common: 'Shared details',
-      installment: 'Monthly installment', totalPaid: 'Total you will pay', cost: 'Cost of financing', realRate: 'Real yearly rate', eff: 'Compounded (EAR)',
+      installment: 'Monthly installment', totalPaid: 'Total you will pay (fees included)', cost: 'Cost of financing', realRate: 'Real yearly rate (nominal)', eff: 'Effective yearly rate (compounded monthly)',
       received: 'You actually receive', extra: 'Extra over cash price', extraPct: 'Markup', financed: 'Amount financed',
       vFlat: function (q, r) { return 'The quoted flat rate of ' + q + ' equals a real rate of about ' + r + ' per year. It is dearer than it looks.'; },
       vCash: function (r) { return 'That installment markup equals a real rate of about ' + r + ' per year.'; },
@@ -52,7 +52,7 @@
       vTie: 'The two offers cost almost the same.',
       sMonth: 'Month', sPay: 'Payment', sInt: 'Interest', sPrin: 'Principal', sBal: 'Balance', schedHint: 'Split at the real rate',
       maxm: 'Maximum term is 600 months.', bad: 'Enter valid numbers above zero.', noRate: 'The installments add up to no more than the amount, so there is no interest.',
-      sum: 'Summary'
+      sum: 'Summary', asBase: 'Assumes payments at the end of each month. Nominal = monthly rate × 12; effective includes monthly compounding.', asFee0: 'No admin fee.', asFee: function (p, a) { return 'Admin fee ' + p + '% (' + a + ') paid upfront and counted in the cost.'; }, asCash: 'No extra fees; the down payment is taken off the price before the rate is worked out.'
     }
   };
   var ui = 'ar', S = { mode: 'flat', v: {} };
@@ -60,8 +60,8 @@
   var T = function () { return TX[ui]; };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-  var DEF = { amount: 100000, flatRate: 15, months: 36, fee: 1, cashPrice: 30000, down: 5000, monthly: 1300, n: 24, rate: 22,
-    a_type: 'flat', a_rate: 15, a_fee: 0, b_type: 'dec', b_rate: 27, b_fee: 1 };
+  var DEF = { amount: 100000, flatRate: 15, months: 36, fee: 0, cashPrice: 30000, down: 5000, monthly: 1300, n: 24, rate: 22,
+    a_type: 'flat', a_rate: 15, a_fee: 0, b_type: 'dec', b_rate: 27, b_fee: 0 };
   var MODES = {
     flat: { t: 'tFlat', h: 'hFlat', f: ['amount', 'flatRate', 'months', 'fee'] },
     cash: { t: 'tCash', h: 'hCash', f: ['cashPrice', 'down', 'monthly', 'n'] },
@@ -83,8 +83,8 @@
     var r = rate / 100, f = fee / 100, net = P * (1 - f), pay, total;
     if (type === 'flat') { total = P + P * r * n / 12; pay = total / n; }
     else { pay = pmt(P, r / 12, n); total = pay * n; }
-    var i = solve(net, pay, n);
-    return { pay: pay, total: total, net: net, i: i, apr: i * 12, ear: Math.pow(1 + i, 12) - 1, cost: total - net, P: P, n: n };
+    var feeAmt = P * f, i = solve(net, pay, n);
+    return { pay: pay, total: total + feeAmt, net: net, fee: feeAmt, feePct: fee, i: i, apr: i * 12, ear: Math.pow(1 + i, 12) - 1, cost: total + feeAmt - P, P: P, n: n };
   }
   function sched(net, pay, i, n) {
     var rows = [], bal = net;
@@ -147,10 +147,10 @@
     if (mode === 'flat' || mode === 'dec') {
       var mo = Math.round(n('months')); if (mo < 1) mo = 1;
       o = offer(mode, n('amount'), n(mode === 'flat' ? 'flatRate' : 'rate'), mo, n('fee'));
-      h = '<h2>' + t.sum + '</h2><p class="hint">' + moneyHtmlLine(n('amount'), mo) + '</p><div class="kpis">' + offerKpis(o, t, n('fee') > 0) + '</div>';
+      h = '<h2>' + t.sum + '</h2><p class="hint">' + moneyHtmlLine(n('amount'), mo) + '</p><div class="kpis">' + offerKpis(o, t, n('fee') > 0) + '</div>' + assump(feeLine(o));
       var vt = mode === 'flat' ? t.vFlat(pctH(n('flatRate') / 100), pctH(o.apr)) : t.vDec(pctH(o.apr));
       h += '<div class="verdict">' + vt + '</div>';
-      sum = t[MODES[mode].t] + ': ' + moneyT(n('amount')) + ' / ' + mo + ' ' + t.mo + '\n' + t.installment + ': ' + moneyT(o.pay) + '\n' + t.totalPaid + ': ' + moneyT(o.total) + '\n' + t.realRate + ': ' + pctT(o.apr);
+      sum = t[MODES[mode].t] + ': ' + moneyT(n('amount')) + ' / ' + mo + ' ' + t.mo + '\n' + t.installment + ': ' + moneyT(o.pay) + '\n' + t.totalPaid + ': ' + moneyT(o.total) + '\n' + t.realRate + ': ' + pctT(o.apr) + '\n' + t.eff + ': ' + pctT(o.ear) + '\n' + feeLine(o);
       showTable(o);
     } else if (mode === 'cash') {
       var C = n('cashPrice'), D = n('down'), M = n('monthly'), k = Math.round(n('n')); if (k < 1) k = 1;
@@ -158,7 +158,7 @@
       if (P <= 0) { R.innerHTML = '<div class="empty">' + t.bad + '</div>'; $('tableCard').hidden = true; lastSummary = ''; return; }
       var total = D + M * k, i = solve(P, M, k);
       o = { pay: M, total: total, net: P, i: i, apr: i * 12, ear: Math.pow(1 + i, 12) - 1, cost: total - C, n: k };
-      h = '<h2>' + t.sum + '</h2><div class="kpis">' + kpi(t.financed, money(P)) + kpi(t.totalPaid, money(total)) + kpi(t.extra, money(total - C)) + kpi(t.extraPct, pctH((total - C) / C)) + kpi(t.realRate, pctH(o.apr), true) + kpi(t.eff, pctH(o.ear)) + '</div>';
+      h = '<h2>' + t.sum + '</h2><div class="kpis">' + kpi(t.financed, money(P)) + kpi(t.totalPaid, money(total)) + kpi(t.extra, money(total - C)) + kpi(t.extraPct, pctH((total - C) / C)) + kpi(t.realRate, pctH(o.apr), true) + kpi(t.eff, pctH(o.ear)) + '</div>' + assump(t.asCash);
       h += '<div class="verdict' + (i === 0 ? ' good' : '') + '">' + (i === 0 ? t.noRate : t.vCash(pctH(o.apr))) + '</div>';
       sum = t.tCash + ': ' + moneyT(C) + ', ' + t.down + ' ' + moneyT(D) + ', ' + moneyT(M) + ' x ' + k + '\n' + t.extra + ': ' + moneyT(total - C) + '\n' + t.realRate + ': ' + pctT(o.apr);
       if (i > 0) showTable(o); else $('tableCard').hidden = true;
@@ -167,14 +167,16 @@
       var A = offer(val('a_type'), n('amount'), n('a_rate'), mo2, n('a_fee')), B = offer(val('b_type'), n('amount'), n('b_rate'), mo2, n('b_fee'));
       var d = Math.abs(A.cost - B.cost), tie = d < Math.max(1, n('amount') * 0.0005), aw = A.cost < B.cost;
       h = '<h2>' + t.sum + '</h2><div class="cmpgrid">' +
-        '<div class="offer' + (!tie && aw ? ' win' : '') + '"><h3>' + t.offerA + ' · ' + (val('a_type') === 'flat' ? t.flat : t.dec) + '</h3><div class="kpis">' + offerKpis(A, t, n('a_fee') > 0) + '</div></div>' +
-        '<div class="offer' + (!tie && !aw ? ' win' : '') + '"><h3>' + t.offerB + ' · ' + (val('b_type') === 'flat' ? t.flat : t.dec) + '</h3><div class="kpis">' + offerKpis(B, t, n('b_fee') > 0) + '</div></div></div>';
+        '<div class="offer' + (!tie && aw ? ' win' : '') + '"><h3>' + t.offerA + ' · ' + (val('a_type') === 'flat' ? t.flat : t.dec) + '</h3><div class="kpis">' + offerKpis(A, t, n('a_fee') > 0) + '</div>' + assump(feeLine(A)) + '</div>' +
+        '<div class="offer' + (!tie && !aw ? ' win' : '') + '"><h3>' + t.offerB + ' · ' + (val('b_type') === 'flat' ? t.flat : t.dec) + '</h3><div class="kpis">' + offerKpis(B, t, n('b_fee') > 0) + '</div>' + assump(feeLine(B)) + '</div></div>';
       h += '<div class="verdict good">' + (tie ? t.vTie : t.vCmp(aw ? t.offerA : t.offerB, money(d))) + '</div>';
       sum = t.tCmp + ': ' + moneyT(n('amount')) + ' / ' + mo2 + ' ' + t.mo + '\n' + t.offerA + ': ' + t.installment + ' ' + moneyT(A.pay) + ', ' + t.realRate + ' ' + pctT(A.apr) + '\n' + t.offerB + ': ' + t.installment + ' ' + moneyT(B.pay) + ', ' + t.realRate + ' ' + pctT(B.apr);
       $('tableCard').hidden = true;
     }
     R.innerHTML = h; lastSummary = sum;
   }
+  function feeLine(o) { var t = T(); return o.fee > 0 ? t.asFee(pctT(o.feePct / 100).replace(/\.00%$/, '').replace('%', ''), moneyT(o.fee)) : t.asFee0; }
+  function assump(extra) { return '<p class="hint assump">' + extra + ' ' + T().asBase + '</p>'; }
   function moneyHtmlLine(a, m) { return money(a) + ' · <bdi dir="ltr">' + m + '</bdi> ' + T().mo; }
 
   function applyUI() {
