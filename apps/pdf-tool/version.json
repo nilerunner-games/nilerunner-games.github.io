@@ -1,18 +1,23 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.13",
   "released": "2026-12-04",
-  "notes_ar": "إصلاح مهم: التحميل بقى يحفظ الملف فعلاً على جهازك. وأيقونة جديدة.",
+  "notes_ar": "التحديث بقى من جوه البرنامج نفسه، وإصلاح حفظ الملفات.",
   "page": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Mac-Intel-1.0.12.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Mac-AppleSilicon-1.0.12.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Windows-1.0.12.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.12/PDF-Toolkit-Android-1.0.12.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.13/PDF-Toolkit-Mac-Intel-1.0.13.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.13/PDF-Toolkit-Mac-AppleSilicon-1.0.13.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.13/PDF-Toolkit-Windows-1.0.13.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.13/PDF-Toolkit-Android-1.0.13.apk",
     "ios": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.12"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.13",
+  "sha256": {
+    "mac_intel": "1b1fb986b54a70d4bcf0c8da2e296cb53a502125b4eefcfe13a4a4d73c4a66fa",
+    "mac_arm": "2ab0f9dae4e5d9af0f5c9950377963c8ec465a16021999ae226f04664bc4d1d7",
+    "windows": "1e374c902f5bd40f4df439ca6a3b02dc4188079aa65bffb08deba99fc49a8f69"
+  }
 }
