@@ -1,18 +1,23 @@
 {
-  "version": "1.0.9",
+  "version": "1.0.10",
   "released": "2026-12-04",
-  "notes_ar": "إصلاح مهم: التحميل بقى يحفظ الملف فعلاً على جهازك. وأيقونة جديدة.",
+  "notes_ar": "التحديث بقى من جوه البرنامج، وإصلاح حفظ الملفات.",
   "page": "https://nilerunner-games.github.io/apps/img-compress/",
   "web": "https://nilerunner-games.github.io/apps/img-compress/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.9/Image-Compressor-Mac-Intel-1.0.9.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.9/Image-Compressor-Mac-AppleSilicon-1.0.9.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.9/Image-Compressor-Windows-1.0.9.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.9/Image-Compressor-Android-1.0.9.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.10/Image-Compressor-Mac-Intel-1.0.10.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.10/Image-Compressor-Mac-AppleSilicon-1.0.10.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.10/Image-Compressor-Windows-1.0.10.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.10/Image-Compressor-Android-1.0.10.apk",
     "ios": "https://nilerunner-games.github.io/apps/img-compress/",
     "web": "https://nilerunner-games.github.io/apps/img-compress/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.9"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.10",
+  "sha256": {
+    "mac_intel": "1f518e3ac641305aebac35e15342f592790b91ceb5ad351dab5b892b86ad92ef",
+    "mac_arm": "4e3a909d85529c039fca5abc6d638547091eec21c7f857428c750fe07e7384f2",
+    "windows": "52529275a36c94fe046cae44571d1e0ffba87d71cf56193b1008426c9ae64c23"
+  }
 }
