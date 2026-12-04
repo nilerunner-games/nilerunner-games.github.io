@@ -13,6 +13,6 @@
     "web": "https://nilerunner-games.github.io/games/skyhop/"
   },
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/skyhop-v1.0.2",
-  "credit": "Designed by Mohamed Elaidy · 01099606525",
+  "credit": "Designed by Mohamed Elaidy",
   "notes_ar": "ضبط الإحساس زي الأصل: مهلة الكومبو 3 ثواني، نقاط الكومبو x²+10x، وسرعة الصعود بتزيد كل 30 ثانية مع تحذير Hurry up."
 }
