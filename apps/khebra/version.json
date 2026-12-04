@@ -1,18 +1,23 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "released": "2026-12-04",
-  "notes_ar": "شيلنا إعلانات الطرف التالت من صفحة البرنامج نفسه: مفيش أي حاجة بتخرج من جهازك، ولا بيانات سيرتك.",
+  "notes_ar": "إصلاح مهم: تنزيل السيرة بقى يحفظ الملف فعلاً، والتحديث بقى من جوه البرنامج.",
   "page": "https://nilerunner-games.github.io/apps/khebra/",
   "web": "https://nilerunner-games.github.io/apps/khebra/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Mac-Intel-1.0.3.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Mac-AppleSilicon-1.0.3.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Windows-1.0.3.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.3/Khebra-Android-1.0.3.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.4/Khebra-Mac-Intel-1.0.4.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.4/Khebra-Mac-AppleSilicon-1.0.4.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.4/Khebra-Windows-1.0.4.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/khebra-v1.0.4/Khebra-Android-1.0.4.apk",
     "ios": "https://nilerunner-games.github.io/apps/khebra/",
     "web": "https://nilerunner-games.github.io/apps/khebra/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/khebra-v1.0.3"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/khebra-v1.0.4",
+  "sha256": {
+    "mac_intel": "fa35733c93d4585a6f13287b8910932e57953c576f4677d50e06c4bdd92d013d",
+    "mac_arm": "650343b37b039dc003c5141b40f57bbd656e8afdd52434cd69c0f385437d23ec",
+    "windows": "74602965724242fda1108ade672e1e95c322fc5c1f3d4c27abdd56a3779e9871"
+  }
 }
