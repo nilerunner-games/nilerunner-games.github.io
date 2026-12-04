@@ -1,18 +1,23 @@
 {
-  "version": "1.0.3",
-  "released": "2026-12-01",
-  "notes_ar": "تحسينات عامة.",
+  "version": "1.0.4",
+  "released": "2026-12-04",
+  "notes_ar": "التحديث بقى من جوه البرنامج نفسه.",
   "page": "https://nilerunner-games.github.io/apps/faydetha/",
   "web": "https://nilerunner-games.github.io/apps/faydetha/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.3/Faydetha-Mac-Intel-1.0.3.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.3/Faydetha-Mac-AppleSilicon-1.0.3.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.3/Faydetha-Windows-1.0.3.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.3/Faydetha-Android-1.0.3.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.4/Faydetha-Mac-Intel-1.0.4.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.4/Faydetha-Mac-AppleSilicon-1.0.4.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.4/Faydetha-Windows-1.0.4.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/faydetha-v1.0.4/Faydetha-Android-1.0.4.apk",
     "ios": "https://nilerunner-games.github.io/apps/faydetha/",
     "web": "https://nilerunner-games.github.io/apps/faydetha/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/faydetha-v1.0.3"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/faydetha-v1.0.4",
+  "sha256": {
+    "mac_intel": "d9a810a9c0fbae63c3f41c7c9bf3dfe5b3be1e34acac9d55c82418acbe104a2d",
+    "mac_arm": "b993515a1ed2b5f758b66c729de90dc9a56bb2e7d93d515d91e29fd9348b5da9",
+    "windows": "bfc3893ca4308ac01d8638493b014dc150c23a59f270ea5de88954196318eccd"
+  }
 }
