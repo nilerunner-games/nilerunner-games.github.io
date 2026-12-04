@@ -1,23 +1,23 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "released": "2026-12-04",
-  "notes_ar": "أول إصدار: شاشة موبايل في شريط القوائم، أيقونات لتطبيقات الويب، وكل تطبيق بجلسة دخول لوحده.",
+  "notes_ar": "تحسين شكل الشاشة على الشاشات الكبيرة، وأيقونات أوضح لو الموقع مش بيبعت أيقونة.",
   "page": "https://nilerunner-games.github.io/apps/fonebar/",
   "web": "https://nilerunner-games.github.io/apps/fonebar/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.0/FoneBar-Mac-Intel-1.0.0.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.0/FoneBar-Mac-AppleSilicon-1.0.0.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.0/FoneBar-Windows-1.0.0.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.0/FoneBar-1.0.0.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Mac-Intel-1.0.1.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Mac-AppleSilicon-1.0.1.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Windows-1.0.1.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-1.0.1.apk",
     "ios": "https://nilerunner-games.github.io/apps/fonebar/",
     "web": "https://nilerunner-games.github.io/apps/fonebar/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/fonebar-v1.0.0",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/fonebar-v1.0.1",
   "sha256": {
-    "mac_intel": "8f70d62e7c051ad40f81f5234eb17e5b0e06c645c087d0687fdd771938f01b6f",
-    "mac_arm": "08160ebfacd08922af24d10c22e42fe838a2d255469658b75bc5d613e9dcc086",
-    "windows": "0aca1eb01f07a03a579ab8df1521ec1b5b0f213babce2146b41a9288c1d7c151"
+    "mac_intel": "caf200b6d69abe9585d3ae3fc4e440868b4d51145879fd2b7aca84bec48a9310",
+    "mac_arm": "3c8d5cfcde6fd00d41cc55cc48fa848937776371c4ed3b2503e903081612fcf1",
+    "windows": "764f72038bb04a8d291adbec0a29615fafe766b69b916aa01a522935b088983e"
   }
 }
