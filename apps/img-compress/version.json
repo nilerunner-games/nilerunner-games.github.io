@@ -1,18 +1,18 @@
 {
-  "version": "1.0.7",
-  "released": "2026-12-01",
-  "notes_ar": "تحسينات عامة.",
+  "version": "1.0.8",
+  "released": "2026-12-04",
+  "notes_ar": "أيقونة جديدة احترافية، وتحسينات صغيرة.",
   "page": "https://nilerunner-games.github.io/apps/img-compress/",
   "web": "https://nilerunner-games.github.io/apps/img-compress/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.7/Image-Compressor-Mac-Intel-1.0.7.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.7/Image-Compressor-Mac-AppleSilicon-1.0.7.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.7/Image-Compressor-Windows-1.0.7.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.7/Image-Compressor-Android-1.0.7.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.8/Image-Compressor-Mac-Intel-1.0.8.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.8/Image-Compressor-Mac-AppleSilicon-1.0.8.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.8/Image-Compressor-Windows-1.0.8.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/img-compress-v1.0.8/Image-Compressor-Android-1.0.8.apk",
     "ios": "https://nilerunner-games.github.io/apps/img-compress/",
     "web": "https://nilerunner-games.github.io/apps/img-compress/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "credit": "Designed by Mohamed Elaidy · 01099606525",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.7"
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/img-compress-v1.0.8"
 }
