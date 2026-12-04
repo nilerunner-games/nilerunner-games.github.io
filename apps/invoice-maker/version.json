@@ -1,18 +1,23 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "released": "2026-12-04",
-  "notes_ar": "إصلاح مهم: التحميل بقى يحفظ الملف فعلاً على جهازك. وأيقونة جديدة.",
+  "notes_ar": "التحديث بقى من جوه البرنامج، وإصلاح حفظ الملفات.",
   "page": "https://nilerunner-games.github.io/apps/invoice-maker/",
   "web": "https://nilerunner-games.github.io/apps/invoice-maker/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.7/Invoice-Maker-Mac-Intel-1.0.7.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.7/Invoice-Maker-Mac-AppleSilicon-1.0.7.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.7/Invoice-Maker-Windows-1.0.7.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.7/Invoice-Maker-Android-1.0.7.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.8/Invoice-Maker-Mac-Intel-1.0.8.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.8/Invoice-Maker-Mac-AppleSilicon-1.0.8.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.8/Invoice-Maker-Windows-1.0.8.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/invoice-maker-v1.0.8/Invoice-Maker-Android-1.0.8.apk",
     "ios": "https://nilerunner-games.github.io/apps/invoice-maker/",
     "web": "https://nilerunner-games.github.io/apps/invoice-maker/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/invoice-maker-v1.0.7"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/invoice-maker-v1.0.8",
+  "sha256": {
+    "mac_intel": "a6ea53233ae5c32e6a476bb559fd0d1aa2be2efd40ef50a5a1aa0d6bd84aaf60",
+    "mac_arm": "d59d9a899171673b1d3ad1342d07390ce1dc8020c8261981152727c87ad18049",
+    "windows": "206fe0a6e9e2bf8c4bed800533818f2670d40282e75fe6d599d9019acca9944c"
+  }
 }
