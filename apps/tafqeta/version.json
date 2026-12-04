@@ -1,18 +1,23 @@
 {
-  "version": "1.0.1",
-  "released": "2026-12-01",
-  "notes_ar": "تحسينات عامة.",
+  "version": "1.0.2",
+  "released": "2026-12-04",
+  "notes_ar": "التحديث بقى من جوه البرنامج نفسه.",
   "page": "https://nilerunner-games.github.io/apps/tafqeta/",
   "web": "https://nilerunner-games.github.io/apps/tafqeta/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.1/Tafqeta-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.1/Tafqeta-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.1/Tafqeta-Windows-1.0.1.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.1/Tafqeta-Android-1.0.1.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.2/Tafqeta-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.2/Tafqeta-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.2/Tafqeta-Windows-1.0.2.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tafqeta-v1.0.2/Tafqeta-Android-1.0.2.apk",
     "ios": "https://nilerunner-games.github.io/apps/tafqeta/",
     "web": "https://nilerunner-games.github.io/apps/tafqeta/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/tafqeta-v1.0.1"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/tafqeta-v1.0.2",
+  "sha256": {
+    "mac_intel": "88c94e39694ee6a3f1a48c6a24a326c6fe2d058532f991355f7c93ce49214337",
+    "mac_arm": "5c4c718f75e3c1063a2012df0f4bc645adec44cb8c74c087e6ee62069d27b376",
+    "windows": "37c8a7016bf2c643c72dd1dadb8a4bee877fc992791b384f23026698ea9b7ecd"
+  }
 }
