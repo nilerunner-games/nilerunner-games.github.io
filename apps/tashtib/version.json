@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "notes_ar": "أول إصدار: احسب كمية الدهان والسيراميك والأسمنت والرمل لشقتك قبل ما تشتري.",
+  "page": "https://nilerunner-games.github.io/apps/tashtib/",
+  "web": "https://nilerunner-games.github.io/apps/tashtib/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tashtib-v1.0.0/Tashtib-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tashtib-v1.0.0/Tashtib-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tashtib-v1.0.0/Tashtib-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tashtib-v1.0.0/Tashtib-1.0.0.apk",
+    "ios": "https://nilerunner-games.github.io/apps/tashtib/",
+    "web": "https://nilerunner-games.github.io/apps/tashtib/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/tashtib-v1.0.0",
+  "sha256": {
+    "mac_intel": "11421016a889d5c613f2baec0007fcb72a12343d4839dd8b7bffc4acc9328772",
+    "mac_arm": "7ea228f9b426852efbdca2c9e46a48a82b32fa637329e88330c999fb00b0daaf",
+    "windows": "4a63d848dc29452ae496672a3a5da29a2482ca5f89f95d881fb5b52f741b99d6"
+  }
+}
