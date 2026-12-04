@@ -5,14 +5,14 @@
   "released": "2026-12-03",
   "page": "https://nilerunner-games.github.io/games/skyhop/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.1/Skyhop-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.1/Skyhop-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.1/Skyhop-Windows-1.0.1.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.2/Skyhop-Mac-Intel-1.0.2.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.2/Skyhop-Mac-AppleSilicon-1.0.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/skyhop-v1.0.2/Skyhop-Windows-1.0.2.zip",
     "android": "https://nilerunner-games.github.io/games/skyhop/",
     "ios": "https://nilerunner-games.github.io/games/skyhop/",
     "web": "https://nilerunner-games.github.io/games/skyhop/"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/skyhop-v1.0.1",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/skyhop-v1.0.2",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "notes_ar": "ضبط الإحساس زي الأصل: مهلة الكومبو 3 ثواني، نقاط الكومبو x²+10x، وسرعة الصعود بتزيد كل 30 ثانية مع تحذير Hurry up."
 }
