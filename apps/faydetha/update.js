@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/faydetha/version.json';
 
 (function () {
@@ -22,6 +22,21 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/faydetha/version.js
 
   if (btn) {
     btn.addEventListener('click', function () {
+      if (window.desktop && window.desktop.updateInstall) {
+        btn.disabled = true; btn.textContent = 'بينزّل التحديث…';
+        if (window.desktop.onUpdateProgress) {
+          window.desktop.onUpdateProgress(function (p) {
+            var m = { download: 'بينزّل', extract: 'بيفك الملف', apply: 'بيجهّز التبديل', restart: 'بيعيد التشغيل' };
+            btn.textContent = (m[p.stage] || 'بيحدّث') + (p.stage === 'download' ? ' ' + p.pct + '%' : '');
+          });
+        }
+        window.desktop.updateInstall().then(function (r) {
+          if (r && r.ok) { btn.textContent = 'بيعيد التشغيل…'; return; }
+          btn.disabled = false; btn.textContent = 'تحميل';
+          setBar('التحديث من جوه البرنامج مش متاح هنا. اضغط تحميل.', dlUrl);
+        }).catch(function () { btn.disabled = false; btn.textContent = 'تحميل'; });
+        return;
+      }
       if (dlUrl) { window.open(dlUrl, '_blank'); return; }
       if (waiting) {
         refreshing = true;
