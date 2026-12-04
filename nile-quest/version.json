@@ -1,12 +1,12 @@
 {
- "version": "0.2.0",
- "released": "2026-11-30",
+ "version": "0.2.1",
+ "released": "2026-12-03",
  "notes_ar": "٦٠ مرحلة في ٥ عوالم، ونسخ ماك (Intel و Apple Silicon) وويندوز كتطبيقات مستقلة.",
  "page": "https://nilerunner-games.github.io/play/",
  "downloads": {
-  "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.0/NileQuest-Mac-Intel-0.2.0.zip",
-  "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.0/NileQuest-Mac-AppleSilicon-0.2.0.zip",
-  "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.0/NileQuest-Windows-0.2.0.zip",
+  "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.1/NileQuest-Mac-Intel-0.2.1.zip",
+  "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.1/NileQuest-Mac-AppleSilicon-0.2.1.zip",
+  "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/nile-quest-v0.2.1/NileQuest-Windows-0.2.1.zip",
   "web": "https://nilerunner-games.github.io/play/",
   "android": "https://nilerunner-games.github.io/downloads/NileQuest.apk",
   "ios": "https://nilerunner-games.github.io/play/"
