@@ -921,7 +921,7 @@ function drawMenu(time){drawMenuBG(time);btns=[];var hx=W*.5+((time*60)%(W+160))
  langBtn();button(12,12,200,38,'\u2B07 '+Q('Check for updates','تحقق من التحديثات'),function(){state='settings';chkUpd(true);},'#2f8a5a',15);
  var hero={x:Math.min(W-90,hx>W?hx-W-160:hx),y:GR*TS+8,vx:200,dir:1,anim:time*9,atk:0,vy:0};if(hero.x<60)hero.x=60;heroBody(hero.x,hero.y,1,hero.anim,true,false,0,time,hero);
  ctx.fillStyle='rgba(30,12,50,.6)';rrect(W/2-170,H-70,340,30,15);ctx.fill();ctx.strokeStyle='#e0a82e';ctx.lineWidth=2;ctx.stroke();
- text(Q('Game by Mohamed Elaidy · 01099606525','صانع اللعبة: محمد العايدي · 01099606525'),W/2,H-55,17,'#ffe27a','center','#2a1040');
+ text(Q('Game by Mohamed Elaidy','صانع اللعبة: محمد العايدي'),W/2,H-55,17,'#ffe27a','center','#2a1040');
  text(Q('All art, music and names are original.','كل الرسومات والموسيقى والأسماء أصلية.'),W/2,H-18,13,'#fff3c4','center','#3a1a08');}
 function drawLevels(time){drawMenuBG(time);overlay(.3);btns=[];var wpn=WORLDS.length-1;panelTitle(Q('World ','العالم ')+(wpage+1)+': '+WORLDS[wpage][S.lang==='ar'?1:0],40);langBtn();
  var n=12,o=wpage*12,per=6,pts=[];for(var i=0;i<n;i++){var row=Math.floor(i/per),k=i%per,fx=(row?per-1-k:k)/(per-1);pts.push({x:W*.1+fx*W*.8,y:row?262+Math.sin(k*1.3)*14:150+Math.sin(k*1.3+1)*14});}
