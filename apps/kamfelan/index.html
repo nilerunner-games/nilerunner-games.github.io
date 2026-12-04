@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كام فعلاً؟ — اعرف التكلفة الحقيقية للقسط والقرض</title>
+<meta name="description" content="الفايدة المسطحة بتخدعك. اعرف الفايدة الحقيقية السنوية لأي قسط أو قرض، وقارن بين عرضين، وشوف جدول السداد. مجاناً وأوفلاين وبياناتك على جهازك.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d3b3a">
+<script src="theme.js?v=1.0.0" data-key="kamfelan" data-mount=".actions" data-class="ghost" data-light="#0d3b3a" data-dark="#08201f"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="appName">كام فعلاً؟</h1><p data-i18n="tagline">التكلفة الحقيقية للقسط والقرض</p></div></div>
+  <div class="actions">
+    <span id="curVer" class="ver"></span>
+    <button id="checkUpdBtn" class="ghost" type="button" data-i18n="checkUpd">التحديثات</button>
+    <span id="updStatus" class="ver"></span>
+    <button id="uiLang" class="ghost" type="button">EN</button>
+  </div>
+</header>
+<nav class="modes" id="modes" role="tablist">
+  <button data-mode="flat" class="on" data-i18n="mFlat">فايدة مسطحة</button>
+  <button data-mode="cash" data-i18n="mCash">كاش مقابل تقسيط</button>
+  <button data-mode="dec" data-i18n="mDec">فايدة متناقصة</button>
+  <button data-mode="cmp" data-i18n="mCmp">قارن عرضين</button>
+</nav>
+<main class="wrap">
+  <section class="card" id="inputs">
+    <h2 id="inTitle"></h2>
+    <p class="hint" id="inHint"></p>
+    <div class="row" id="fields"></div>
+  </section>
+  <section class="card out" id="result" aria-live="polite"></section>
+  <section class="card" id="tableCard" hidden>
+    <div class="thead"><h2 data-i18n="schedule">جدول السداد</h2>
+      <div class="tools"><button id="copyBtn" class="ghost" type="button" data-i18n="copy">نسخ الملخص</button><button id="pdfBtn" class="primary" type="button" data-i18n="pdf">طباعة / PDF</button></div></div>
+    <div class="tw"><table id="sched"></table></div>
+  </section>
+  <p class="hint note" data-i18n="note">الحسابات تقديرية على أساس سداد شهري منتظم، والبنك أو الشركة ممكن يضيف مصاريف تانية. راجع العقد قبل ما توقّع.</p>
+</main>
+<footer class="foot"><span data-i18n="privacy">كل الحسابات بتتم على جهازك. مفيش حاجة بتتبعت لأي مكان.</span><br><span>Designed by Mohamed Elaidy · 01099606525</span></footer>
+<script src="update.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
