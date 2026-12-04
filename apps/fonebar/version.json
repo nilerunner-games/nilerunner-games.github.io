@@ -1,23 +1,24 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "released": "2026-12-04",
-  "notes_ar": "تحسين شكل الشاشة على الشاشات الكبيرة، وأيقونات أوضح لو الموقع مش بيبعت أيقونة.",
-  "page": "https://nilerunner-games.github.io/apps/fonebar/",
-  "web": "https://nilerunner-games.github.io/apps/fonebar/",
+  "notes_ar": "واجهة أندرويد كاملة: شريط حالة حقيقي، شريط تنقل (رجوع/رئيسية/المستخدمة حديثًا/التطبيقات)، شاشة رئيسية بدوك وفولدرز، دراور، لوحة تحكم سريعة، مستخدمة حديثًا، خلفيات، وأيقونات أصلية واضحة لكل التطبيقات الافتراضية.",
+  "notes_en": "Full Android-style UI: real status bar, nav bar (back/home/recents/apps), home screen with dock and folders, app drawer, quick settings shade, recents switcher, wallpapers, and sharp original icons for every default app.",
+  "page": "https://freezone-hub.pages.dev/apps/fonebar/",
+  "web": "https://freezone-hub.pages.dev/apps/fonebar/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Mac-Intel-1.0.1.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Mac-AppleSilicon-1.0.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-Windows-1.0.1.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.0.1/FoneBar-1.0.1.apk",
-    "ios": "https://nilerunner-games.github.io/apps/fonebar/",
-    "web": "https://nilerunner-games.github.io/apps/fonebar/",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.1.0/FoneBar-Mac-Intel-1.1.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.1.0/FoneBar-Mac-AppleSilicon-1.1.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.1.0/FoneBar-Windows-1.1.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/fonebar-v1.1.0/FoneBar-1.1.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/fonebar/",
+    "web": "https://freezone-hub.pages.dev/apps/fonebar/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/fonebar-v1.0.1",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/fonebar-v1.1.0",
   "sha256": {
-    "mac_intel": "caf200b6d69abe9585d3ae3fc4e440868b4d51145879fd2b7aca84bec48a9310",
-    "mac_arm": "3c8d5cfcde6fd00d41cc55cc48fa848937776371c4ed3b2503e903081612fcf1",
-    "windows": "764f72038bb04a8d291adbec0a29615fafe766b69b916aa01a522935b088983e"
+    "mac_intel": "737d1775a0094e5188945bebd34f717b7d78599d2c7bae85f58755e2bd5a5a04",
+    "mac_arm": "8cfa941dbc4787d46b6deb3c91430d8990c5c02ddaef2b55621a218efc60fe91",
+    "windows": "a1a201e5536ddc3c40285328ba12ba2511c125a304389952b49eb004e22c7e66"
   }
 }
