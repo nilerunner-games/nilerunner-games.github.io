@@ -1,18 +1,18 @@
 {
-  "version": "1.0.10",
-  "released": "2026-12-01",
-  "notes_ar": "تحسينات عامة.",
+  "version": "1.0.11",
+  "released": "2026-12-04",
+  "notes_ar": "أيقونة جديدة احترافية، وتحسينات صغيرة.",
   "page": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
   "credit": "Designed by Mohamed Elaidy · 01099606525",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.10/PDF-Toolkit-Mac-Intel-1.0.10.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.10/PDF-Toolkit-Mac-AppleSilicon-1.0.10.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.10/PDF-Toolkit-Windows-1.0.10.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.10/PDF-Toolkit-Android-1.0.10.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Mac-Intel-1.0.11.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Mac-AppleSilicon-1.0.11.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Windows-1.0.11.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/pdf-tool-v1.0.11/PDF-Toolkit-Android-1.0.11.apk",
     "ios": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "web": "https://nilerunner-games.github.io/apps/pdf-tool/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.10"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/pdf-tool-v1.0.11"
 }
