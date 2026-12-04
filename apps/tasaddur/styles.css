@@ -1,0 +1,29 @@
+:root{--bg:#f5f7fb;--card:#fff;--ink:#0f172a;--muted:#5b6478;--line:#e2e8f0;--accent:#0f766e;--accent-ink:#fff}
+:root[data-theme=dark]{--bg:#0b1220;--card:#121a2b;--ink:#e8edf7;--muted:#93a0b8;--line:#1f2a40;--accent:#14b8a6;--accent-ink:#04211d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{border-radius:11px}
+.brand h1{margin:0;font-size:1.35rem}
+.brand p{margin:0;color:var(--muted);font-size:.84rem}
+.tools{display:flex;gap:8px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hero{padding:26px 0 8px}
+.hero h2{font-size:1.9rem;line-height:1.35;margin:0 0 10px}
+.hero p{color:var(--muted);max-width:640px;margin:0 0 18px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.note{color:var(--muted);font-size:.8rem}
+.shots{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;margin:26px 0;align-items:start}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:.88rem}
+.upd{background:var(--accent);color:var(--accent-ink);padding:8px 14px;font-size:.84rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.upd[hidden]{display:none}
+.upd button{background:rgba(255,255,255,.22);border:0;color:inherit;border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:720px){.shots,.grid{grid-template-columns:1fr}.hero h2{font-size:1.5rem}}
