@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoneBar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="description" content="فون بار: شاشة موبايل في شريط القوائم للماك، وشاشة موبايل على الموبايل، تفتح فيها مواقعك وألعابك المفضلة بضغطة. مجاني، بدون حساب.">
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="statusbar">
+  <span id="clock" class="clock">9:41</span>
+  <span class="brand">فون بار</span>
+  <span class="sb-actions">
+    <button id="btnSettings" class="iconbtn" title="الإعدادات">&#9881;</button>
+    <button id="btnHide" class="iconbtn" title="اقفل">&times;</button>
+  </span>
+</div>
+<section id="home" class="home">
+  <div class="hero"><div id="hello" class="hello">أهلاً</div><div id="hint" class="hint">اضغط على أي أيقونة تفتح الموقع جوه شاشة الموبايل</div></div>
+  <div id="grid" class="grid"></div>
+  <div class="dock"><button id="btnAdd" class="addtile">+</button><span id="addLbl" class="addlbl">ضيف تطبيق</span></div>
+</section>
+<section id="view" class="view" hidden>
+  <div class="navbar">
+    <button id="navHome" class="iconbtn" title="الرئيسية">&#8962;</button>
+    <span id="urlChip" class="urlchip">-</span>
+    <button id="navReload" class="iconbtn" title="تحديث">&#8635;</button>
+    <button id="navExt" class="iconbtn" title="افتح في المتصفح">&#8599;</button>
+  </div>
+  <div id="note" class="note" hidden></div>
+  <div id="webwrap" class="webwrap"></div>
+  <div class="tabbar">
+    <button id="navBack" class="tabbtn">رجوع</button>
+    <button id="navHome2" class="tabbtn">الرئيسية</button>
+    <button id="navMenu" class="tabbtn">الحجم والجهاز</button>
+  </div>
+  <div id="devMenu" class="devmenu" hidden>
+    <div class="devrow"><span>حجم الشاشة</span><span id="sizeBtns" class="seg"></span></div>
+    <div class="devrow"><span>الجهاز (UA)</span><span id="uaBtns" class="seg"></span></div>
+    <div class="devrow"><span>خليها فوق</span><button id="pinBtn" class="mini">مقفول</button></div>
+    <div class="devrow"><button id="devFull" class="mini">افتح نافذة كبيرة</button></div>
+  </div>
+</section>
+<section id="settings" class="sheet" hidden>
+  <div class="sheet-head"><h2 id="setTitle">الإعدادات</h2><button id="setClose" class="iconbtn">&times;</button></div>
+  <div class="setrow"><span id="lLang">اللغة</span><button id="langBtn" class="mini">EN</button></div>
+  <div class="setrow"><span id="lTheme">الوضع</span><button id="themeBtn" class="mini">تلقائي</button></div>
+  <div class="setrow"><span id="lAd">حجب الإعلانات</span><button id="adBtn" class="mini">مفتوح</button></div>
+  <div class="setrow"><span id="lSize">الحجم</span><button id="sizeBtn" class="mini">موبايل</button></div>
+  <div class="setrow"><span id="lUa">الجهاز</span><button id="uaBtn" class="mini">أندرويد</button></div>
+  <div class="setrow"><span id="lPin">النافذة فوق الكل</span><button id="pinBtn2" class="mini">مقفول</button></div>
+  <div class="setrow"><span id="lVer">الإصدار</span><span id="verVal" class="val">-</span></div>
+  <button id="updBtn" class="wide">تحقق من التحديثات</button>
+  <div id="updMsg" class="updmsg"></div>
+  <div id="limitNote" class="updmsg"></div>
+  <div id="dlrow" class="dlrow" hidden></div>
+  <div class="about">Designed by Mohamed Elaidy</div>
+</section>
+<section id="add" class="sheet" hidden>
+  <div class="sheet-head"><h2 id="addTitle">ضيف تطبيق</h2><button id="addClose" class="iconbtn">&times;</button></div>
+  <label class="fld"><span id="lName">الاسم</span><input id="fName" autocomplete="off"></label>
+  <label class="fld"><span id="lUrl">الرابط</span><input id="fUrl" placeholder="https://" autocomplete="off" dir="ltr"></label>
+  <label class="fld"><span id="lIcon">أيقونة (اختياري)</span><input id="fIcon" placeholder="https://.../icon.png" autocomplete="off" dir="ltr"></label>
+  <div class="sheet-actions"><button id="addSave" class="wide">حفظ</button><button id="addDel" class="wide ghost" hidden>امسح</button></div>
+</section>
+<script src="app.js?v=1.0.0"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
