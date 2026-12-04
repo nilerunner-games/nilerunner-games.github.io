@@ -1,13 +1,18 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "released": "2026-12-04",
-  "notes_ar": "إصلاح حالة الشحن: كان بيكتب «بيتشحن» وهو على البطارية. دلوقتي بيقرا مصدر الطاقة الحقيقي، وبيعرض على البطارية مع الوقت المتبقي، وموصل مش بيشحن، ومليانة.",
+  "notes_ar": "زرار «حدّث الآن» جوه التطبيق: بينزّل النسخة الجديدة ويتحقق منها ويستبدل التطبيق ويعيد تشغيله لوحده. وأيقونة جديدة.",
   "page": "https://nilerunner-games.github.io/apps/island/",
   "downloads": {
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.1/Island-Mac-AppleSilicon-1.3.1.zip",
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.1/Island-Mac-Intel-1.3.1.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.1/Island-Windows-1.3.1.zip"
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.2/Island-Mac-AppleSilicon-1.3.2.zip",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.2/Island-Mac-Intel-1.3.2.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/v1.3.2/Island-Windows-1.3.2.zip"
   },
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/v1.3.1",
+  "sha256": {
+    "mac_arm": "908c90d6857160ca23073c089725f8e90c1dc794f6f58e23f15e320c0e9fb2d8",
+    "mac_intel": "2be9ed2b3eeee5191791ad682bf58c5ed86ed939a354e9a7fe90df1f5a2a47d3",
+    "windows": "5e78873aeb42c0985ea1f7558805840eea10ea56eae27aa916a9ae589f01fba0"
+  },
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/v1.3.2",
   "credit": "Designed by Mohamed Elaidy · 01099606525"
 }
