@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nilerunner-games.github.io/sitemap.xml
+Sitemap: https://freezone-hub.pages.dev/sitemap.xml
