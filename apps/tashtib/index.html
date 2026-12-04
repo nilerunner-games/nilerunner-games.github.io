@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تشطيب — حاسبة كميات الدهان والسيراميك والأسمنت</title>
+<meta name="description" content="احسب كمية الدهان والسيراميك والأسمنت والرمل لشقتك قبل ما تشتري: مساحات الحوائط والأرضيات، الوصولات، ونسبة الهالك. بمعدلات تقدر تعدّلها، من غير ما حد يزوّد عليك.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f2937">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{var t=localStorage.getItem("tashtib.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="name">تشطيب</h1><p data-i18n="tag">كميات الدهان والسيراميك والأسمنت قبل ما تشتري</p></div></div>
+  <div class="tools">
+    <span class="ver" id="curVer"></span>
+    <button class="btn" id="checkUpdBtn" type="button" data-i18n="upd">التحديثات</button>
+    <button class="btn" id="langBtn" type="button">EN</button>
+    <button class="btn" id="themeBtn" type="button" data-i18n="theme">الوضع</button>
+  </div>
+</header>
+<main>
+  <section class="card rooms">
+    <div class="cardhead"><h2 data-i18n="rooms">الأوضة والسقف</h2><button class="btn" id="addRoom" type="button" data-i18n="addRoom">+ أوضة</button></div>
+    <div class="rhead"><span data-i18n="cName">الاسم</span><span data-i18n="cL">الطول (م)</span><span data-i18n="cW">العرض (م)</span><span data-i18n="cH">الارتفاع (م)</span><span></span></div>
+    <div id="roomList"></div>
+    <p class="hint" data-i18n="roomsHint">اكتب مقاسات الأوضة بالمتر. الارتفاع من الأرض للسقف. بنشيل باب (٢ م²) وشباك (١.٥ م²) من كل أوضة، وتقدر تعدّل الأرقام دي تحت.</p>
+  </section>
+  <section class="card">
+    <div class="cardhead"><h2 data-i18n="rates">المعدلات (عدّلها على مزاجك)</h2><button class="btn" id="resetRates" type="button" data-i18n="reset">رجّع الأصلي</button></div>
+    <div class="rates">
+      <label><span data-i18n="rCov">تغطية الدهان (م²/لتر)</span><input id="rCov" type="number" step="0.1" min="1" value="10"></label>
+      <label><span data-i18n="rCoats">عدد الأوجه</span><input id="rCoats" type="number" step="1" min="1" value="2"></label>
+      <label><span data-i18n="rDoor">خصم الباب (م²)</span><input id="rDoor" type="number" step="0.1" min="0" value="2"></label>
+      <label><span data-i18n="rWin">خصم الشباك (م²)</span><input id="rWin" type="number" step="0.1" min="0" value="1.5"></label>
+      <label><span data-i18n="rTile">مقاس السيراميك (سم)</span><input id="rTile" type="number" step="1" min="10" value="60"></label>
+      <label><span data-i18n="rWaste">نسبة الهالك %</span><input id="rWaste" type="number" step="1" min="0" value="10"></label>
+      <label><span data-i18n="rTileBox">م² في كرتونة السيراميك</span><input id="rTileBox" type="number" step="0.01" min="0.1" value="1.44"></label>
+      <label><span data-i18n="rCem">أسمنت لكل م² أرضية (شيكارة)</span><input id="rCem" type="number" step="0.01" min="0" value="0.2"></label>
+      <label><span data-i18n="rSand">رمل لكل م² أرضية (م³)</span><input id="rSand" type="number" step="0.01" min="0" value="0.04"></label>
+      <label><span data-i18n="rDoorsN">عدد الأبواب</span><input id="rDoorsN" type="number" step="1" min="0" value="1"></label>
+      <label><span data-i18n="rWinsN">عدد الشبابيك</span><input id="rWinsN" type="number" step="1" min="0" value="1"></label>
+    </div>
+    <div class="prices">
+      <label><span data-i18n="pPaint">سعر لتر الدهان</span><input id="pPaint" type="number" step="1" min="0" value="0"></label>
+      <label><span data-i18n="pTile">سعر كرتونة السيراميك</span><input id="pTile" type="number" step="1" min="0" value="0"></label>
+      <label><span data-i18n="pCem">سعر شيكارة الأسمنت</span><input id="pCem" type="number" step="1" min="0" value="0"></label>
+      <label><span data-i18n="pSand">سعر متر الرمل</span><input id="pSand" type="number" step="1" min="0" value="0"></label>
+    </div>
+  </section>
+  <section class="card out">
+    <div class="cardhead"><h2 data-i18n="out">النتيجة</h2><button class="btn" id="copyBtn" type="button" data-i18n="copy">انسخ القايمة</button></div>
+    <div class="stats" id="stats"></div>
+    <ul class="shop" id="shop"></ul>
+    <div class="total" id="total"></div>
+    <p class="hint" data-i18n="outHint">الحساب تقريبي، وبيعتمد على المعدلات اللي فوق. خلي البائع يأكد الكمية النهائية، واطلب زيادة صغيرة أحسن من نقص.</p>
+  </section>
+</main>
+<footer><span>Designed by Mohamed Elaidy</span><div class="dl" id="dl"></div><span id="verFoot"></span></footer>
+<script src="app.js?v=1.0.0"></script>
+<script src="update.js?v=1.0.0"></script>
+</body>
+</html>
