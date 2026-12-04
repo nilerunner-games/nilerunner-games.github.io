@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تصدّر — ترتيب تطبيقك في App Store من شريط القوائم</title>
+<meta name="description" content="تصدّر: برنامج مجاني لماك وويندوز بيتابع ترتيب تطبيقك الحقيقي لكل كلمة بحث في App Store، من شريط القوائم. أرقام حقيقية من نتائج البحث، بدون تقديرات.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{var t=localStorage.getItem('tasaddur.theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var l=localStorage.getItem('tasaddur.ui')||'ar';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt"></span><button id="updBtn" type="button"></button></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="44" height="44"><div><h1 data-i18n="name">تصدّر</h1><p data-i18n="tag">ترتيب تطبيقك في App Store من شريط القوائم</p></div></div>
+  <div class="tools"><button class="btn" id="langBtn" type="button">EN</button><button class="btn" id="themeBtn" type="button" data-i18n="theme">الوضع</button></div>
+</header>
+<section class="hero">
+  <h2 data-i18n="h">اعرف تطبيقك واقف فين فعلاً في نتائج بحث App Store</h2>
+  <p data-i18n="sub">اختار تطبيقك، ضيف كلمات البحث اللي تهمك، وتصدّر بيقولك ترتيبك الحقيقي لكل كلمة وإيه أقرب منافس فوقك. أرقام من نتائج بحث App Store نفسها، مش تقديرات ولا أرقام متخمّنة.</p>
+  <div class="dl" id="dl"></div>
+  <div class="note" id="verNote"></div>
+</section>
+<section class="shots">
+  <img id="shotFull" src="shot-full-light.png" alt="">
+  <img id="shotPop" src="shot-pop-light.png" alt="">
+</section>
+<section class="grid">
+  <div class="card"><h3 data-i18n="c1t">من شريط القوائم</h3><p data-i18n="c1p">أيقونة في شريط القوائم بتفتح نافذة صغيرة: اختار التطبيق، تابع الكلمات، وافتح النافذة الكاملة لما تحتاج تفاصيل.</p></div>
+  <div class="card"><h3 data-i18n="c2t">ترتيب حقيقي</h3><p data-i18n="c2p">كل رقم هو مكان تطبيقك فعلاً في نتائج البحث وقت الفحص. لو التطبيق مش ظاهر في نتائج البحث (لحد ٢٠٠ نتيجة)، بنقولك كده بدل ما نخمّن.</p></div>
+  <div class="card"><h3 data-i18n="c3t">حركة ومنافس</h3><p data-i18n="c3p">بيحتفظ بتاريخ فحوصك على جهازك بس، فتشوف الترتيب طلع ولا نزل، وأقرب منافس فوقك في نفس الكلمة. تقدر تفحص في ٦ دول.</p></div>
+</section>
+<section class="card" style="margin-bottom:30px"><h3 data-i18n="lt">حدود واضحة</h3><p data-i18n="lp">أبل مابتنشرش حجم بحث الكلمات ولا اقتراحات الكتابة، فتصدّر مابيعرضش أرقام زيارات. بيقيس ترتيبك الحقيقي بس. بياناتك بتتحفظ على جهازك ومابنجمعش أي حاجة.</p></section>
+<footer><span>Designed by Mohamed Elaidy</span><span id="verFoot"></span></footer>
+</div>
+<script src="update.js?v=1.0.0"></script>
+</body>
+</html>
