@@ -108,7 +108,7 @@
     $('clearAll').addEventListener('click', function () { if (confirm(t('confirmClear'))) { S = blank(); save(); location.reload(); } });
   }
   function fname() { return (S.p.name || 'CV').trim().replace(/[^\p{L}\p{N}]+/gu, '_') + '_CV'; }
-  function dl(text, type, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function dl(text, type, name) { if (window.desktop && window.desktop.saveFile) { window.desktop.saveFile(name, new Blob(['\ufeff' + text], { type: type })).then(function (r) { if (window.__saved) window.__saved(r); }).catch(function () {}); return; } var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function range(it, T) { var a = (it.from || '').trim(), b = (it.to || '').trim(); if (!a && !b) return ''; return (a ? '<bdi>' + esc(a) + '</bdi>' : '') + (a && b ? ' – ' : '') + (b ? '<bdi>' + esc(b) + '</bdi>' : ''); }
 
   function contactBits() { var p = S.p; return [p.phone, p.email, p.city, p.link].map(function (x) { return (x || '').trim(); }).filter(Boolean); }
