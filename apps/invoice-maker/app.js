@@ -198,7 +198,7 @@ function drawSheet() {
   ctx.fillStyle = '#9ca3af';
   ctx.font = '15px "SF Arabic", Tahoma, Arial';
   ctx.textAlign = 'center';
-  ctx.fillText('Designed by Mohamed Elaidy · 01099606525', W / 2, H - 46);
+  ctx.fillText('Designed by Mohamed Elaidy', W / 2, H - 46);
 }
 
 function wrap(ctx, text, x, y, maxW, lh) {
