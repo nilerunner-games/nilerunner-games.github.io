@@ -1,18 +1,23 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "released": "2026-12-04",
-  "notes_ar": "إصلاح مهم: التحميل بقى يحفظ الملف فعلاً على جهازك. وأيقونة جديدة.",
+  "notes_ar": "التحديث بقى من جوه البرنامج، وإصلاح حفظ الملفات.",
   "page": "https://nilerunner-games.github.io/apps/qr-maker/",
   "web": "https://nilerunner-games.github.io/apps/qr-maker/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.6/QR-Maker-Mac-Intel-1.0.6.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.6/QR-Maker-Mac-AppleSilicon-1.0.6.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.6/QR-Maker-Windows-1.0.6.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.6/QR-Maker-Android-1.0.6.apk",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.7/QR-Maker-Mac-Intel-1.0.7.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.7/QR-Maker-Mac-AppleSilicon-1.0.7.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.7/QR-Maker-Windows-1.0.7.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qr-maker-v1.0.7/QR-Maker-Android-1.0.7.apk",
     "ios": "https://nilerunner-games.github.io/apps/qr-maker/",
     "web": "https://nilerunner-games.github.io/apps/qr-maker/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.6"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qr-maker-v1.0.7",
+  "sha256": {
+    "mac_intel": "b8b62ec80e0487f70ce9bc1f775a78a66c0278ab24242b339da6be5f4141ce03",
+    "mac_arm": "9ff8f2c67332179f9e7f8e24c7830cb70755237b9feab7ea507a8dfdc9b6eac7",
+    "windows": "9ee47dbd02a7bdece9fbfe7e76f037488328f434255e54d8dad1341180dd5446"
+  }
 }
