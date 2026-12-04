@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '1.0.3';
+const VERSION = '1.0.4';
 const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/khebra/version.json';
 
 (function () {
@@ -24,6 +24,21 @@ const UPDATE_FEED = 'https://nilerunner-games.github.io/apps/khebra/version.json
 
   if (btn) {
     btn.addEventListener('click', function () {
+      if (window.desktop && window.desktop.updateInstall) {
+        btn.disabled = true; btn.textContent = L('بينزّل التحديث…','Downloading update…');
+        if (window.desktop.onUpdateProgress) {
+          window.desktop.onUpdateProgress(function (p) {
+            var m = { download: L('بينزّل','Downloading'), extract: L('بيفك الملف','Unpacking'), apply: L('بيجهّز التبديل','Applying'), restart: L('بيعيد التشغيل','Restarting') };
+            btn.textContent = (m[p.stage] || L('بيحدّث','Updating')) + (p.stage === 'download' ? ' ' + p.pct + '%' : '');
+          });
+        }
+        window.desktop.updateInstall().then(function (r) {
+          if (r && r.ok) { btn.textContent = L('بيعيد التشغيل…','Restarting…'); return; }
+          btn.disabled = false; btn.textContent = L('تحميل','Download');
+          setBar(L('التحديث من جوه البرنامج مش متاح هنا. اضغط تحميل.','In-app update unavailable here. Use Download.'), dlUrl);
+        }).catch(function () { btn.disabled = false; btn.textContent = L('تحميل','Download'); });
+        return;
+      }
       if (dlUrl) { if (location.protocol === 'file:' && /Android/i.test(navigator.userAgent)) location.href = dlUrl; else window.open(dlUrl, '_blank'); return; }
       if (waiting) {
         refreshing = true;
