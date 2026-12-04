@@ -1,5 +1,5 @@
 'use strict';
-var VERSION = '1.0.0';
+var VERSION = '1.0.1';
 var FEED = 'https://nilerunner-games.github.io/apps/fonebar/version.json';
 var $ = function (id) { return document.getElementById(id); };
 function webShim() {
