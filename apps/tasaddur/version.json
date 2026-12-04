@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-04",
+  "notes_ar": "أول إصدار: متابعة ترتيب تطبيقك الحقيقي في App Store من شريط القوائم.",
+  "page": "https://nilerunner-games.github.io/apps/tasaddur/",
+  "web": "https://nilerunner-games.github.io/apps/tasaddur/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tasaddur-v1.0.0/Tasaddur-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tasaddur-v1.0.0/Tasaddur-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/tasaddur-v1.0.0/Tasaddur-Windows-1.0.0.zip"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/tasaddur-v1.0.0",
+  "sha256": {
+    "mac_intel": "de8d305b313e063b7c21488187ed80fceb57d3e53bc2fba71bad4ba727fd66ec",
+    "mac_arm": "b9d281fdcb15df46689d7cde3464cfe9d37ce7669019525f27670e85685e9069",
+    "windows": "4c10778ff11599d189904836b6060cb5ab846b6cd8530308eaa9d9773fa583bd"
+  }
+}
