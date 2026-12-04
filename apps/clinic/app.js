@@ -39,7 +39,7 @@
       reset: 'مسح كل البيانات', resetAsk: 'ده هيمسح كل المرضى والمواعيد من الجهاز. متأكد؟',
       license: 'الترخيص', licName: 'اسم العيادة (زي ما في الكود)', licCode: 'كود الترخيص', licBtn: 'فعّل', licOk: 'تم التفعيل لـ ', licOn: 'الترخيص مفعّل لـ ', licOff: 'نسخة تجريبية: لحد ' + TRIAL_LIMIT + ' مريض. الاشتراك: 149 جنيه في الشهر أو 1,490 جنيه في السنة. طريقة الشراء على الموقع.',
       licWorking: 'بفعّل الكود…', licNet: 'مش قادر أوصل لسيرفر التفعيل. اتأكد من النت وجرّب تاني.', licInvalid: 'الكود مش صحيح. راجع الحروف والأرقام.', licUsed: 'الكود ده مستخدم على جهاز تاني.', licProduct: 'الكود ده مش للبرنامج ده.', licExpired: 'الترخيص انتهى. جدّد من الموقع.', licNameMismatch: 'الكود مسجل باسم تاني. اكتب نفس الاسم.',
-      updates: 'التحديثات', checkUpd: 'تحقق من التحديثات', credit: 'تصميم محمد العايدي · 01099606525', privacy: 'بياناتك على جهازك ومحدش بيشوفها',
+      updates: 'التحديثات', checkUpd: 'تحقق من التحديثات', credit: 'تصميم محمد العايدي', privacy: 'بياناتك على جهازك ومحدش بيشوفها',
       egp: 'ج.م', waMsgPre: 'تذكير', ok: 'تمام', today_: 'النهارده', tomorrow_: 'بكرة', printDay: 'اطبع جدول اليوم'
     },
     en: {
@@ -67,7 +67,7 @@
       reset: 'Erase all data', resetAsk: 'This erases all patients and appointments from this device. Sure?',
       license: 'License', licName: 'Clinic name (as in the code)', licCode: 'License code', licBtn: 'Activate', licOk: 'Activated for ', licOn: 'License active for ', licOff: 'Trial: up to ' + TRIAL_LIMIT + ' patients. Subscription: 149 EGP per month or 1,490 EGP per year. How to buy is on the website.',
       licWorking: 'Activating…', licNet: 'Cannot reach the activation server. Check your connection and retry.', licInvalid: 'Invalid code. Check the characters.', licUsed: 'This code is already used on another device.', licProduct: 'This code is not for this app.', licExpired: 'The license has expired. Renew from the website.', licNameMismatch: 'The code is registered to a different name. Enter the same name.',
-      updates: 'Updates', checkUpd: 'Check for updates', credit: 'Designed by Mohamed Elaidy · 01099606525', privacy: 'Your data stays on your device',
+      updates: 'Updates', checkUpd: 'Check for updates', credit: 'Designed by Mohamed Elaidy', privacy: 'Your data stays on your device',
       egp: 'EGP', waMsgPre: 'Reminder', ok: 'OK', today_: 'Today', tomorrow_: 'Tomorrow', printDay: 'Print today\'s list'
     }
   };
