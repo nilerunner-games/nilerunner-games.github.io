@@ -34,16 +34,17 @@ h1{margin:0;font-size:clamp(28px,9vw,44px);color:#fff;text-shadow:0 3px 0 #1c5d8
 <div id="top"><span></span><button class="btn g" id="lg" style="padding:6px 14px">EN</button></div>
 <div class="pad" id="pl"><div id="bl">◀</div><div id="br">▶</div></div>
 <div class="pad" id="pr"><div id="bj" style="width:84px;height:84px;font-size:18px;font-weight:800">▲</div></div>
-<div class="ov" id="menu"><h1 id="t1"></h1><div class="sub" id="d1"></div><button class="btn" id="go"></button><div class="sub" id="best"></div><div class="cred">Designed by Mohamed Elaidy</div></div>
+<div class="ov" id="menu"><h1 id="t1"></h1><div class="sub" id="d1"></div><button class="btn" id="go"></button><div class="sub" id="best"></div><div class="cred">Designed by Mohamed Elaidy · <span id="ver"></span><br><button class="btn g" id="updBtn" style="margin-top:8px;font-size:12px;padding:6px 12px">تحديث</button></div></div>
 <div class="ov hide" id="over"><div id="t2" style="font-size:26px;font-weight:800"></div><div class="big" id="sc"></div><div class="sub" id="sd"></div><button class="btn" id="re"></button><button class="btn g" id="mn"></button></div>
 </div></div>
 <script>
 (()=>{
+const VERSION="1.1.1";
 const T={ar:{title:"اطلع فوق",desc:"اقفز من رصيف لرصيف وإنت طالع فوق البرج. كل ما تتخطى أدوار أكتر في قفزة واحدة الكومبو يزيد. إوعى تقع!",play:"العب",best:"أفضل نتيجة: ",over:"وقعت!",floor:"الدور ",again:"العب تاني",menu:"القائمة",combo:"كومبو ×",ctrl:"الأسهم أو A/D للحركة، مسافة للقفز. الجري بسرعة يعني قفزة أعلى.",score:"النقاط ",new:"رقم قياسي جديد!"},
 en:{title:"Sky Climber",desc:"Climb the tower, ledge by ledge. Skip several floors in one jump to build combos. Don't fall!",play:"Play",best:"Best: ",over:"You fell!",floor:"Floor ",again:"Play again",menu:"Menu",combo:"Combo ×",ctrl:"Arrows or A/D to move, Space to jump. Run faster to jump higher.",score:"Score ",new:"New record!"}};
 let lang=localStorage.getItem('sl_lang')||((navigator.language||'').startsWith('ar')?'ar':'en');
 const $=i=>document.getElementById(i);
-function setL(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';const t=T[lang];$('t1').textContent=t.title;$('d1').innerHTML=t.desc+'<br><small>'+t.ctrl+'</small>';$('go').textContent=t.play;$('re').textContent=t.again;$('mn').textContent=t.menu;$('t2').textContent=t.over;$('lg').textContent=lang=='ar'?'EN':'عربي';$('best').textContent=t.best+best;localStorage.setItem('sl_lang',lang)}
+function setL(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';const t=T[lang];$('t1').textContent=t.title;$('d1').innerHTML=t.desc+'<br><small>'+t.ctrl+'</small>';$('go').textContent=t.play;$('re').textContent=t.again;$('mn').textContent=t.menu;$('t2').textContent=t.over;$('lg').textContent=lang=='ar'?'EN':'عربي';$('best').textContent=t.best+best;const vv=$('ver');if(vv)vv.textContent='v'+VERSION;const ub=$('updBtn');if(ub)ub.textContent=lang=='ar'?'تحديث':'Update';localStorage.setItem('sl_lang',lang)}
 let best=+localStorage.getItem('sl_best')||0;
 $('lg').onclick=()=>{lang=lang=='ar'?'en':'ar';setL()};
 const cv=$('c'),x=cv.getContext('2d'),W=360,H=640,WL=36,WR=W-36,PW=WR-WL;
@@ -112,6 +113,14 @@ addEventListener('keyup',e=>{const k=kmap[e.key];if(k)K[k]=0});
 function hold(id,k){const e=$(id);const on=v=>ev=>{ev.preventDefault();K[k]=v;e.classList.toggle('on',!!v)};e.addEventListener('pointerdown',on(1));['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,on(0)))}
 hold('bl','l');hold('br','r');hold('bj','j');
 $('go').onclick=start;$('re').onclick=start;$('mn').onclick=()=>{$('over').classList.add('hide');$('menu').classList.remove('hide');setL()};
+/* update checker */
+function updLabel(s){const b=$('updBtn');if(b)b.textContent=s}
+async function doUpd(){try{const r=await fetch('version.json?cb='+Date.now(),{cache:'no-store'});const j=await r.json();
+if(j.version&&j.version!=VERSION){updLabel(lang=='ar'?'جارٍ التحديث...':'Updating...');try{if('caches' in window){const ks=await caches.keys();for(const k of ks)await caches.delete(k)}}catch(e){}setTimeout(()=>location.reload(),900)}
+else updLabel(lang=='ar'?'أحدث إصدار ('+VERSION+')':'Latest ('+VERSION+')')}catch(e){updLabel(lang=='ar'?'تعذّر التحقق':'Check failed')}}
+$('updBtn').onclick=doUpd;
+async function autoUpd(){try{const r=await fetch('version.json?cb='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.version&&j.version!=VERSION)updLabel(lang=='ar'?'نسخة جديدة - اضغط':'New version - tap')}catch(e){}}
+addEventListener('load',()=>setTimeout(autoUpd,3000));
 setL();P=null;start();st='menu';$('menu').classList.remove('hide');
 requestAnimationFrame(loop);
 })();
