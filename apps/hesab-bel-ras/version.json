@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-05",
+  "notes_ar": "أول إصدار: تمرين حساب ذهني في ٦٠ أو ١٢٠ ثانية — جمع وطرح وضرب وقسمة وجداول الضرب ومختلط، بثلاث مستويات. أفضل نتيجة لكل تمرين بتتحفظ على جهازك، وفي الآخر بتشوف الأخطاء اللي تراجعها.",
+  "notes_en": "First release: 60 or 120-second mental-math drills — add, subtract, multiply, divide, times tables and mixed, at three levels. Best score per drill is saved on your device, and you see the facts you missed to review.",
+  "page": "https://freezone-hub.pages.dev/apps/hesab-bel-ras/",
+  "web": "https://freezone-hub.pages.dev/apps/hesab-bel-ras/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hesab-bel-ras-v1.0.0/hesab-bel-ras-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hesab-bel-ras-v1.0.0/hesab-bel-ras-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hesab-bel-ras-v1.0.0/hesab-bel-ras-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hesab-bel-ras-v1.0.0/HesabBelRas-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/hesab-bel-ras/",
+    "web": "https://freezone-hub.pages.dev/apps/hesab-bel-ras/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/hesab-bel-ras-v1.0.0",
+  "sha256": {
+    "mac_arm": "e5f9901dc42f57cb169f7c6d80da3d45129241e13896a70f71a3235fe893311e",
+    "mac_intel": "4767e1312d1db9114d5ef195c885ff88f7babea23d1ea8b0fa0cd1cc6ed3bfc7",
+    "windows": "f3402af9c6d4491121c82a9fa84afe5857d27a9727a70fb09a21d3381f27a7ba",
+    "android": "6375d3bf00ed86939c834d2f4548621e53a78a6f9b0530b71f2e280f97442348"
+  }
+}
