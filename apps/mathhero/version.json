@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-05",
+  "notes_ar": "أول إصدار: تمرين حساب ذهني في ٦٠ أو ١٢٠ ثانية — جمع وطرح وضرب وقسمة وجداول الضرب ومختلط، بثلاث مستويات. أفضل نتيجة لكل تمرين بتتحفظ على جهازك، وفي الآخر بتشوف الأخطاء اللي تراجعها.",
+  "notes_en": "First release: 60 or 120-second mental-math drills — add, subtract, multiply, divide, times tables and mixed, at three levels. Best score per drill is saved on your device, and you see the facts you missed to review.",
+  "page": "https://freezone-hub.pages.dev/apps/mathhero/",
+  "web": "https://freezone-hub.pages.dev/apps/mathhero/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/mathhero-v1.0.0/mathhero-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/mathhero-v1.0.0/mathhero-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/mathhero-v1.0.0/mathhero-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/mathhero-v1.0.0/MathHero-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/mathhero/",
+    "web": "https://freezone-hub.pages.dev/apps/mathhero/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/mathhero-v1.0.0",
+  "sha256": {
+    "mac_intel": "5bfab3d15ccda182338d0947d3149951b8b86bc4fb467e7f538044b0579551e5",
+    "mac_arm": "a75e41fb671935305a7f3e93cee0f990858972c01a736881f2e6011f5540f701",
+    "windows": "8d23eb585fff745c941543023764f5bdda37974f69f2af1dc5b8ac7bf9fa7130"
+  }
+}
