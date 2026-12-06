@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-06",
+  "notes_ar": "أول إصدار: دفتر جمعيتك — سجّل الأعضاء وترتيب القبض والقسط، والتطبيق يحدد لك دور مين دلوقتي، وتعلّم مين دفع في كل دور، وتنسخ رسالة تذكير للواتساب وجدول القبض كله. مجاني، أوفلاين، ومن غير حساب.",
+  "notes_en": "First release: your gameya notebook — add members, payout order and installment; the app shows whose turn it is now, lets you tick who paid each turn, and copies a WhatsApp-ready reminder plus the full payout schedule. Free, offline, no account.",
+  "page": "https://freezone-hub.pages.dev/apps/yalla-naqbad/",
+  "web": "https://freezone-hub.pages.dev/apps/yalla-naqbad/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/yalla-naqbad-v1.0.0/yalla-naqbad-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/yalla-naqbad-v1.0.0/yalla-naqbad-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/yalla-naqbad-v1.0.0/yalla-naqbad-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/yalla-naqbad-v1.0.0/YallaNaqbad-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/yalla-naqbad/",
+    "web": "https://freezone-hub.pages.dev/apps/yalla-naqbad/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/yalla-naqbad-v1.0.0",
+  "sha256": {
+    "mac_intel": "1958b4879ad9ff22fbf9b77ef5fe27868d24c131e0e9714faf32a1651cea8208",
+    "mac_arm": "fe2fe47d9534e68b1d06a455ea6f5023c2adcd757ede6b20a27d3f45b04bd7e7",
+    "windows": "d9cf2d323fbcaaf7f85217585cc7f5fe9004a5437ed252133176d28909306a49",
+    "android": "7c9ec338378ef1a12d6ce696d3c289b3a5b434390180e0a3be1fbc20ed971458"
+  }
+}
