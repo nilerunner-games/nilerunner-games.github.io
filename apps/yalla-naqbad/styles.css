@@ -63,6 +63,7 @@ footer{max-width:720px;margin:0 auto;padding:14px 16px 22px;display:flex;flex-wr
 .btns .wide{flex:1 1 auto}
 :root[data-theme=dark] .wide,:root[data-theme=dark] .chip.on,:root[data-theme=dark] .upd,:root[data-theme=dark] .dl a.p{color:#04201c}
 .field{display:block;margin-bottom:12px}
+.field[hidden],.row[hidden],.empty[hidden],#detail[hidden]{display:none}
 .field span{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-bottom:5px}
 .field input,.field select,.mrow input{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--btnb);border-radius:11px;padding:10px 12px;font:inherit;font-size:.95rem}
 .field input:focus,.mrow input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
