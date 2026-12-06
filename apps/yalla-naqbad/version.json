@@ -17,9 +17,9 @@
   "credit": "Designed by Mohamed Elaidy",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/yalla-naqbad-v1.0.0",
   "sha256": {
-    "mac_intel": "1958b4879ad9ff22fbf9b77ef5fe27868d24c131e0e9714faf32a1651cea8208",
-    "mac_arm": "fe2fe47d9534e68b1d06a455ea6f5023c2adcd757ede6b20a27d3f45b04bd7e7",
-    "windows": "d9cf2d323fbcaaf7f85217585cc7f5fe9004a5437ed252133176d28909306a49",
-    "android": "7c9ec338378ef1a12d6ce696d3c289b3a5b434390180e0a3be1fbc20ed971458"
+    "mac_intel": "594c238bac5f9cd9e6e74c73ced88106848099e113881b41a5a0581e465c0e13",
+    "mac_arm": "b7c6d12c33a1c0bbcd8c35da6c741ef254386ea62c167591fe8f406c6ab15cf5",
+    "windows": "5b14fd1294f4ef7cca7ce4b2f3e7cae9fea1bcb1c580a703dedfe14fdf8546fc",
+    "android": "dddc61b7da49526aac97c5d2b4b4a90f980507d77edcc0144d9f986f6ead2d18"
   }
 }
