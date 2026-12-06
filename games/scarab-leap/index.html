@@ -31,34 +31,37 @@ h1{margin:0;font-size:clamp(28px,9vw,44px);color:#fff;text-shadow:0 3px 0 #1c5d8
 </style><style>:root{color-scheme:light only}</style>
 </head><body>
 <div id="wrap"><div id="stage"><canvas id="c" width="360" height="640"></canvas>
-<div id="top"><span></span><button class="btn g" id="lg" style="padding:6px 14px">EN</button></div>
+<div id="top"><span></span><span style="display:flex;gap:8px"><button class="btn g" id="set" style="padding:6px 14px">⚙</button><button class="btn g" id="lg" style="padding:6px 14px">EN</button></span></div>
 <div class="pad" id="pl"><div id="bl">◀</div><div id="br">▶</div></div>
 <div class="pad" id="pr"><div id="bj" style="width:84px;height:84px;font-size:18px;font-weight:800">▲</div></div>
 <div class="ov" id="menu"><h1 id="t1"></h1><div class="sub" id="d1"></div><button class="btn" id="go"></button><div class="sub" id="best"></div><div class="cred">Designed by Mohamed Elaidy · <span id="ver"></span><br><button class="btn g" id="updBtn" style="margin-top:8px;font-size:12px;padding:6px 12px">تحديث</button></div></div>
 <div class="ov hide" id="over"><div id="t2" style="font-size:26px;font-weight:800"></div><div class="big" id="sc"></div><div class="sub" id="sd"></div><button class="btn" id="re"></button><button class="btn g" id="mn"></button></div>
+<div class="ov hide" id="settings"><h1 style="font-size:26px" id="sh"></h1><button class="btn g" id="sndBtn" style="font-size:16px;padding:10px 22px"></button><div class="sub" id="sgp"></div><button class="btn" id="sclose"></button></div>
 </div></div>
 <script>
 (()=>{
-const VERSION="1.1.1";
-const T={ar:{title:"اطلع فوق",desc:"اقفز من رصيف لرصيف وإنت طالع فوق البرج. كل ما تتخطى أدوار أكتر في قفزة واحدة الكومبو يزيد. إوعى تقع!",play:"العب",best:"أفضل نتيجة: ",over:"وقعت!",floor:"الدور ",again:"العب تاني",menu:"القائمة",combo:"كومبو ×",ctrl:"الأسهم أو A/D للحركة، مسافة للقفز. الجري بسرعة يعني قفزة أعلى.",score:"النقاط ",new:"رقم قياسي جديد!"},
-en:{title:"Sky Climber",desc:"Climb the tower, ledge by ledge. Skip several floors in one jump to build combos. Don't fall!",play:"Play",best:"Best: ",over:"You fell!",floor:"Floor ",again:"Play again",menu:"Menu",combo:"Combo ×",ctrl:"Arrows or A/D to move, Space to jump. Run faster to jump higher.",score:"Score ",new:"New record!"}};
+const VERSION="1.1.2";
+const T={ar:{title:"اطلع فوق",desc:"اقفز من رصيف لرصيف وإنت طالع فوق البرج. كل ما تتخطى أدوار أكتر في قفزة واحدة الكومبو يزيد. إوعى تقع!",play:"العب",best:"أفضل نتيجة: ",over:"وقعت!",floor:"الدور ",again:"العب تاني",menu:"القائمة",combo:"كومبو ×",ctrl:"الأسهم أو A/D للحركة، مسافة للقفز. الجري بسرعة يعني قفزة أعلى.",set:"الإعدادات",snd:"الصوت: ",on:"شغال",off:"مقفول",close:"رجوع",gpad:"دراع التحكم (gamepad) شغال تلقائي لو موصول",score:"النقاط ",new:"رقم قياسي جديد!"},
+en:{title:"Sky Climber",desc:"Climb the tower, ledge by ledge. Skip several floors in one jump to build combos. Don't fall!",play:"Play",best:"Best: ",over:"You fell!",floor:"Floor ",again:"Play again",menu:"Menu",combo:"Combo ×",ctrl:"Arrows or A/D to move, Space to jump. Run faster to jump higher.",set:"Settings",snd:"Sound: ",on:"On",off:"Off",close:"Back",gpad:"A gamepad works automatically when one is connected",score:"Score ",new:"New record!"}};
+let sndOn=localStorage.getItem('sl_snd')!=='0';
 let lang=localStorage.getItem('sl_lang')||((navigator.language||'').startsWith('ar')?'ar':'en');
 const $=i=>document.getElementById(i);
-function setL(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';const t=T[lang];$('t1').textContent=t.title;$('d1').innerHTML=t.desc+'<br><small>'+t.ctrl+'</small>';$('go').textContent=t.play;$('re').textContent=t.again;$('mn').textContent=t.menu;$('t2').textContent=t.over;$('lg').textContent=lang=='ar'?'EN':'عربي';$('best').textContent=t.best+best;const vv=$('ver');if(vv)vv.textContent='v'+VERSION;const ub=$('updBtn');if(ub)ub.textContent=lang=='ar'?'تحديث':'Update';localStorage.setItem('sl_lang',lang)}
+function setL(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';const t=T[lang];$('t1').textContent=t.title;$('d1').innerHTML=t.desc+'<br><small>'+t.ctrl+'</small>';$('go').textContent=t.play;$('re').textContent=t.again;$('mn').textContent=t.menu;$('t2').textContent=t.over;$('lg').textContent=lang=='ar'?'EN':'عربي';$('best').textContent=t.best+best;const vv=$('ver');if(vv)vv.textContent='v'+VERSION;const ub=$('updBtn');if(ub)ub.textContent=lang=='ar'?'تحديث':'Update';$('sh').textContent=t.set;$('sgp').textContent=t.gpad;$('sndBtn').textContent=t.snd+(sndOn?t.on:t.off);$('sclose').textContent=t.close;localStorage.setItem('sl_lang',lang)}
 let best=+localStorage.getItem('sl_best')||0;
 $('lg').onclick=()=>{lang=lang=='ar'?'en':'ar';setL()};
 const cv=$('c'),x=cv.getContext('2d'),W=360,H=640,WL=36,WR=W-36,PW=WR-WL;
 let trail=0,hurry=0,st='menu',P,plats,cam,speed,score,floorMax,combo,comboT,comboBest,parts,shake,t=0,seed;
-const K={l:0,r:0,j:0};
-let AC;function snd(f,d,ty,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const K={l:0,r:0,j:0};const G={l:0,r:0,j:0};
+function gp(){try{if(!navigator.getGamepads)return;const g=navigator.getGamepads()[0];if(!g)return;const ax=g.axes[0]||0;G.l=ax<-.35?1:0;G.r=ax>.35?1:0;const b=g.buttons;G.j=((b[0]&&b[0].pressed)||(b[12]&&b[12].pressed))?1:0}catch(e){}}
+let AC;function snd(f,d,ty,v){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function rnd(a,b){return a+Math.random()*(b-a)}
 function mk(n){const w=n%100==0?PW:Math.max(50,rnd(70,150)-n*.4);const xx=n%100==0?WL:rnd(WL,WR-w);return{n,x:xx,w,y:H-30-n*70}}
 function start(){trail=0;hurry=0;P={last:0,x:W/2-12,y:H-64,vx:0,vy:0,g:true,face:1,sq:0,spin:0};plats=[];for(let i=0;i<=12;i++)plats.push(mk(i));plats[0]={n:0,x:WL,w:PW,y:H-30};cam=0;speed=0;score=0;floorMax=0;combo=0;comboT=0;comboBest=0;parts=[];shake=0;st='play';['menu','over'].forEach(i=>$(i).classList.add('hide'))}
 function end(){st='over';snd(120,.5,'sawtooth',.08);const nb=floorMax>best;if(nb){best=floorMax;localStorage.setItem('sl_best',best)}const tt=T[lang];$('sc').textContent=tt.floor+floorMax;$('sd').textContent=(comboBest>1?tt.combo+comboBest+' · ':'')+tt.score+score+' · '+(nb?tt.new:tt.best+best);$('over').classList.remove('hide');setL()}
 function jump(){if(!P.g||st!='play')return;const m=Math.abs(P.vx);P.vy=-(11.5+m*.85);P.g=false;P.sq=1;if(m>6)P.spin=1;snd(420+m*30,.12,'square',.04)}
-function step(){t++;if(st!='play')return;
-const a=.75,fr=P.g?.86:.97;if(K.l){P.vx-=a;P.face=-1}if(K.r){P.vx+=a;P.face=1}P.vx*=fr;P.vx=Math.max(-12,Math.min(12,P.vx));
-if(K.j)jump();
+function step(){t++;if(st!='play')return;if(!$('settings').classList.contains('hide'))return;gp();
+const a=.75,fr=P.g?.86:.97;if(K.l||G.l){P.vx-=a;P.face=-1}if(K.r||G.r){P.vx+=a;P.face=1}P.vx*=fr;P.vx=Math.max(-12,Math.min(12,P.vx));
+if(K.j||G.j)jump();
 P.x+=P.vx;if(P.x<WL){P.x=WL;P.vx=Math.abs(P.vx)*.98;snd(200,.05,'triangle')}if(P.x>WR-24){P.x=WR-24;P.vx=-Math.abs(P.vx)*.98;snd(200,.05,'triangle')}
 const py=P.y;P.vy+=.55;P.y+=P.vy;P.sq*=.85;P.spin=Math.max(0,P.spin-.03);
 const was=P.g;let hit=null;if(P.vy>=0){for(const p of plats){if(py+34<=p.y+3&&P.y+34>=p.y&&P.x+20>p.x&&P.x+4<p.x+p.w){hit=p;break}}}
@@ -121,6 +124,9 @@ else updLabel(lang=='ar'?'أحدث إصدار ('+VERSION+')':'Latest ('+VERSION+
 $('updBtn').onclick=doUpd;
 async function autoUpd(){try{const r=await fetch('version.json?cb='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.version&&j.version!=VERSION)updLabel(lang=='ar'?'نسخة جديدة - اضغط':'New version - tap')}catch(e){}}
 addEventListener('load',()=>setTimeout(autoUpd,3000));
+$('set').onclick=()=>{$('settings').classList.remove('hide');setL()};
+$('sclose').onclick=()=>{$('settings').classList.add('hide')};
+$('sndBtn').onclick=()=>{sndOn=!sndOn;try{localStorage.setItem('sl_snd',sndOn?'1':'0')}catch(e){};setL()};
 setL();P=null;start();st='menu';$('menu').classList.remove('hide');
 requestAnimationFrame(loop);
 })();
