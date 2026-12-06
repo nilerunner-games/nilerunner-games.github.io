@@ -94,6 +94,16 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 .pl .jtag{color:var(--red);font-size:11px}
 #log{font-size:12.5px;font-weight:600;max-height:150px;overflow-y:auto;text-align:start}
 #log div{padding:2px 4px;border-bottom:1px solid #eee0b3}
+/* ---------- in-game menu & player setup ---------- */
+#menuBtn{width:100%;margin:0 0 8px;padding:11px;font-size:16px;font-weight:900;background:#fff;border:2.5px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+#menuBtn:active{transform:translateY(2px);box-shadow:none}
+#popMenu .card,#popSetup .card{width:min(94vw,370px)}
+.setRow{display:flex;align-items:center;gap:5px;margin:6px 0}
+.setRow input[type=text]{flex:1;min-width:0;font-size:15px;font-weight:700;padding:8px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.setRow select{font-size:14px;font-weight:700;padding:8px 2px;border:2px solid var(--ink);border-radius:8px;background:#fff;max-width:96px}
+.setRow .del{width:36px;height:36px;flex:none;font-size:15px;font-weight:900;background:#ef9a9a;border:2px solid var(--ink);border-radius:8px}
+.setRow .bot{flex:none;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px}
+.setRow .bot input{width:20px;height:20px}
 /* ---------- popups ---------- */
 .pop{position:fixed;inset:0;background:rgba(30,20,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
 .pop .card{background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:18px;width:min(94vw,380px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.3);max-height:88vh;overflow-y:auto}
@@ -124,6 +134,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 @media (min-width:900px){#game{flex-wrap:nowrap;align-items:flex-start}}
 @media (max-width:480px){.die{width:44px;height:44px}.logo{font-size:36px}}
 @media (max-height:520px) and (orientation:landscape){
+ #menuBtn{padding:7px;font-size:14px;min-height:36px;margin-bottom:5px}
  #game{flex-wrap:nowrap !important;align-items:flex-start;max-width:100%;padding:4px;gap:6px}
  #side{width:248px !important;flex:none;max-height:calc(100vh - 10px);overflow-y:auto}
  #board{width:min(calc(100vw - 268px),calc((100vh - 10px)*11/9)) !important}
@@ -168,7 +179,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <div id="game" class="hidden">
   <div id="boardWrap"><div id="board"></div></div>
   <div id="side">
-    <div class="panel"><div id="turnInfo"></div>
+    <div class="panel"><button id="menuBtn">☰ القائمة</button><div id="turnInfo"></div>
       <button class="ubtn" id="btnRoll">🎲 ارمِ النرد</button>
       <button class="ubtn green hidden" id="btnEnd">✔️ إنهاء الدور</button>
       <button class="ubtn white" id="btnManage">🏠 إدارة العقارات</button>
@@ -212,6 +223,31 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <div class="pop hidden" id="popMp"><div class="card"><h2 id="mpTitle">غرفة أونلاين</h2><div class="big" id="mpCode"></div><div id="mpList"></div>
   <button class="ubtn green hidden" id="mpStart">ابدأ اللعبة</button>
   <button class="ubtn red" id="mpLeave">مغادرة</button></div></div>
+<div class="pop hidden" id="popMenu"><div class="card">
+  <h2 id="menuTitle">☰ القائمة</h2>
+  <button class="ubtn green" id="menuResume">▶️ متابعة اللعب</button>
+  <button class="ubtn white" id="menuUndo">↩️ إعادة الدور الحالي</button>
+  <button class="ubtn white" id="menuUndoRound">⏮️ إعادة الجولة من أولها</button>
+  <button class="ubtn white" id="menuRestart">🔄 لعبة جديدة بنفس اللاعبين</button>
+  <button class="ubtn white" id="menuPlayers">👥 تغيير اللاعبين والألوان</button>
+  <button class="ubtn white" id="menuSound">🔊 الصوت: مفتوح</button>
+  <button class="ubtn white" id="menuRules">📜 القوانين</button>
+  <button class="ubtn white" id="menuHome">🏠 القائمة الرئيسية</button>
+  <button class="ubtn red" id="menuHub">🌐 الرجوع لموقع فري زون</button>
+  <button id="updBtn2" style="margin-top:8px;font-size:12px;padding:6px 12px;background:#fff;border:2px solid var(--ink);border-radius:8px;font-weight:700">🔄 التحقق من التحديثات</button>
+  <div class="credit" id="menuCredit">Designed by Mohamed Elaidy<br>تصميم محمد العايدي</div>
+</div></div>
+<div class="pop hidden" id="popSetup"><div class="card">
+  <h2 id="setupTitle">اللاعبون</h2>
+  <div id="setupList"></div>
+  <button class="ubtn white" id="setupAdd" style="margin-top:8px">+ إضافة لاعب</button>
+  <div class="row" style="align-items:center;margin-top:6px">
+    <label style="font-weight:800;font-size:13px" id="setupCapLbl">نهاية اللعبة:</label>
+    <select id="setupCap" class="mini"><option value="0">حتى الإفلاس</option><option value="20">بعد ٢٠ جولة</option><option value="40">بعد ٤٠ جولة</option></select>
+  </div>
+  <button class="ubtn green" id="setupStart" style="margin-top:8px">▶️ ابدأ اللعبة</button>
+  <button class="ubtn white" id="setupCancel">إلغاء</button>
+</div></div>
 <div class="pop hidden" id="popRules"><div class="card" style="text-align:start"><h2 style="text-align:center">📜 القوانين</h2>
   <div id="rulesBody" style="font-size:13.5px;font-weight:600;line-height:1.7"></div>
   <button class="ubtn" id="rulesClose">إغلاق</button></div></div>
@@ -220,7 +256,7 @@ button{font-family:inherit;cursor:pointer;border:none;border-radius:10px}
 <script>
 "use strict";
 /* ================= DATA ================= */
-const VERSION="1.3.5";
+const VERSION="1.3.7";
 const FAST=!!new URLSearchParams(location.search).get('fast');
 const STEP=FAST?8:130;
 const GC=['#c0392b','#29b6f6','#1f6fd1','#2e9e4f','#e6c200','#f7931e','#9c27b0','#1f2d8d'];
@@ -347,12 +383,36 @@ function toast(msg,ms=2200){$('toastText').textContent=msg;$('popToast').classLi
 /* G: game state. p.money, p.pos, p.jail(0/1), p.jt(jail tries), p.jf(cards), p.debt,
    own: {sqIdx:{b:0-5,m:0/1}} buildings/mortgaged */
 let G=null, MP=null; // MP set by mp.js when online
+let GEN=0;           // bumped whenever the game state is replaced, so stale async turns stop
 let ME=0;            // my seat index on this device (local play: -1 = whoever's turn)
-function newGame(names,aiFlags,cap){
-  G={players:names.map((n,i)=>({name:n,ai:!!aiFlags[i],col:i,money:2000,pos:0,jail:0,jt:0,jf:0,debt:0,own:{},out:0})),
-     turn:0,round:1,cap:cap||0,dbl:0,phase:'roll',dice:[1,1],pending:null,cardQ:[],log:[],started:Date.now(),over:0};
+function newGame(names,aiFlags,cap,cols){
+  GEN++;
+  G={players:names.map((n,i)=>({name:n,ai:!!aiFlags[i],col:(cols&&cols[i]!==undefined)?cols[i]:i,money:2000,pos:0,jail:0,jt:0,jf:0,debt:0,own:{},out:0})),
+     turn:0,round:1,cap:cap||0,dbl:0,phase:'roll',dice:[1,1],pending:null,cardQ:[],log:[],started:Date.now(),over:0,gen:GEN};
+  G.players.forEach((p,pi)=>{if(p.ai)aiAnnouncePlan(pi)});
   pushLog(L=='en'?'Game started. Good luck!':'بدأت اللعبة. بالتوفيق للجميع!');
+  takeSnap();
 }
+/* ================= SNAPSHOTS (restart turn / round) ================= */
+function snapState(){return JSON.stringify({players:G.players,turn:G.turn,round:G.round,dbl:G.dbl,cap:G.cap,halfRentOnce:G.halfRentOnce||0})}
+function takeSnap(turnOnly){
+  if(!G)return;
+  G.snapTurn=snapState();
+  if(!turnOnly)G.snapRound=snapState()}
+function restoreSnap(which){
+  if(!G)return;
+  const raw=which=='round'?G.snapRound:G.snapTurn;
+  if(!raw)return;
+  const d=JSON.parse(raw);
+  GEN++;G.gen=GEN;
+  G.players=d.players;G.turn=d.turn;G.round=d.round;G.dbl=d.dbl;G.cap=d.cap;G.halfRentOnce=d.halfRentOnce;
+  G.pending=null;G.deal=null;G.over=0;
+  ['popBuy','popBuild','popCard','popJail','popDeal','popManage','popLoan','popOver','popMenu','popSetup'].forEach(hide);
+  G.phase=cur().jail?'jail':'roll';
+  takeSnap(true);
+  pushLog(L=='en'?'Went back: turn restarted.':'تم الإرجاع: بدأ الدور من جديد.');
+  renderAll();renderButtons();
+  if(cur().ai)aiStep()}
 function alive(){return G.players.filter(p=>!p.out)}
 function cur(){return G.players[G.turn]}
 function pushLog(m){G.log.unshift(m);if(G.log.length>60)G.log.pop()}
@@ -412,35 +472,37 @@ function gameOver(w,byCap){
 /* ================= TURN ENGINE ================= */
 async function doRoll(){
   if(!G||G.over||G.phase!='roll')return;
-  const p=cur();
+  const p=cur(),gen=GEN;
   G.phase='moving';renderButtons();
   const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
   G.dice=[a,b];renderDice(true);SFX.roll();await sleep(FAST?40:650);
   const dbl=a==b;
   if(p.jail){ // rolled while jailed (chose to try doubles)
-    if(dbl){p.jail=0;p.jt=0;pushLog(p.name+(L=='en'?' rolled doubles and left jail!':' خرج من السجن بأرقام متطابقة!'));SFX.dbl();await movePawn(G.turn,a+b)}
+    if(dbl){p.jail=0;p.jt=0;pushLog(p.name+(L=='en'?' rolled doubles and left jail!':' خرج من السجن بأرقام متطابقة!'));SFX.dbl();await movePawn(G.turn,a+b,gen)}
     else{p.jt++;pushLog(p.name+(L=='en'?' failed to roll doubles (try ':' لم يحصل على أرقام متطابقة (محاولة ')+p.jt+'/3)');
       if(p.jt>=3){pushLog(L=='en'?'Third try failed: pays 50 and moves.':'فشلت المحاولة الثالثة: يدفع ٥٠ ويتحرك.');
         if(!pay(G.turn,50,-1,L=='en'?'Jail fine 50':'غرامة السجن ٥٠')){endTurn();return}
-        p.jail=0;p.jt=0;await movePawn(G.turn,a+b)}
+        p.jail=0;p.jt=0;await movePawn(G.turn,a+b,gen)}
       else{endTurn();return}}
   }else{
     if(dbl){G.dbl++;SFX.dbl();
       if(G.dbl>=3){pushLog(p.name+(L=='en'?' rolled doubles 3 times: to jail!':' حصل على أرقام متطابقة ٣ مرات: إلى السجن!'));gotoJail(G.turn);endTurn();return}}
     else G.dbl=0;
-    await movePawn(G.turn,a+b);
+    await movePawn(G.turn,a+b,gen);
   }
   await resolveSquare(a+b);
 }
-async function movePawn(pi,steps){
+async function movePawn(pi,steps,gen){
   const p=G.players[pi];
   for(let s=0;s<steps;s++){
+    if(gen!==undefined&&GEN!==gen)return;
     p.pos=(p.pos+1)%35;
     if(p.pos==0){p.money+=250;pushLog(p.name+(L=='en'?' passed Start +250':' مرّ بالبداية +٢٥٠'));SFX.get()}
     renderPawns();SFX.step();await sleep(STEP);
   }
 }
 async function resolveSquare(roll){
+  if(G.phase!='moving')return; // a restart happened mid-move
   const i=cur().pos,b=BD[i],p=cur();
   if(b.t=='go'){await afterAction();return}
   if(b.t=='park'||b.t=='jail'){await afterAction();return}
@@ -558,13 +620,77 @@ function showBuildOffer(i){const b=BD[i],p=cur(),o=p.own[i],lv=o.b||0;
   $('buildYes').textContent=(L=='en'?'Build ':'ابنِ ')+names[lv+1];show('popBuild');renderButtons()}
 $('buildYes').onclick=()=>{const i=G.pending&&G.pending.sq;hide('popBuild');G.pending=null;if(i!==undefined)actBuild(i);afterAction()};
 $('buildNo').onclick=()=>{hide('popBuild');G.pending=null;afterAction()};
-function aiBuy(i){const p=cur(),b=BD[i];
-  const want=p.money>b.p+80||(ownsGroupAlmost(G.turn,b.g));
-  if(want&&p.money>=b.p){p.money-=b.p;p.own[i]={b:0,m:0};pushLog(p.name+(L=='en'?' bought ':' اشترى ')+T(b)+' ('+AR9(b.p)+')');SFX.buy()}
-  else pushLog(p.name+(L=='en'?' passed on ':' رفض شراء ')+T(b));
+/* ================= AI: priorities first, then buy ================= */
+/* The computer player no longer buys everything it lands on. At the start of the game
+   it picks the two colour groups it is going for (its priorities), works out how much
+   cash it must keep back for rent and for buildings, then only buys when a city is
+   worth it. Everything else it passes on, and the log says why. */
+function aiLandWeight(i){ // squares are not all landed on equally often
+  if(i>=1&&i<=6)return 1.15;      // right after Start
+  if(i>=11&&i<=17)return 1.12;    // right after Jail
+  if(i>=7&&i<=9)return 1.05;
+  return .95}
+function aiCityScore(i){const b=BD[i];
+  if(b.t=='st')return 1.8;        // station: cheap to hold
+  if(b.t=='util')return 1.2;
+  const grp=GR[b.g];
+  const rent=grp.reduce((s,x)=>s+BD[x].r[3],0);
+  const cost=grp.reduce((s,x)=>s+BD[x].p+3*BC(x),0);
+  const size=grp.length<=2?1.15:1; // short groups are finished quickly
+  return (rent/cost)*100*size*aiLandWeight(i)}
+function aiPlan(pi){const p=G.players[pi];
+  if(p.aiPlan)return p.aiPlan;
+  // each computer player has its own taste, so two bots do not chase the same groups
+  const ranked=GR.map((grp,g)=>({g,s:grp.reduce((a,i)=>a+aiCityScore(i),0)})).sort((a,b)=>b.s-a.s).map(o=>o.g);
+  const k=(pi*2)%ranked.length;   // different seat, different target groups
+  const groups=[ranked[k],ranked[(k+1)%ranked.length]];
+  p.aiPlan={groups};
+  return p.aiPlan}
+function aiGroupName(g){return GR[g].map(i=>T(BD[i])).join(L=='en'?', ':'، ')}
+function aiAnnouncePlan(pi){const plan=aiPlan(pi);
+  pushLog(G.players[pi].name+(L=='en'?': my priorities are ':' أولوياته: ')+plan.groups.map(aiGroupName).join(L=='en'?' and ':' و '))}
+function aiRentRisk(pi){ // worst rent it could have to pay if an opponent's square hits it
+  let worst=0;
+  for(let q=0;q<G.players.length;q++){if(q==pi||G.players[q].out)continue;const opp=G.players[q];
+    for(const k in opp.own){const i=+k,o=opp.own[i];if(o.m)continue;const b=BD[i];
+      if(b.t=='prop'){const base=ownsGroup(q,b.g)?b.r[0]*2:b.r[0];worst=Math.max(worst,o.b>0?b.r[o.b]:base)}
+      else if(b.t=='st'){const n=STN.filter(s=>opp.own[s]).length;if(n)worst=Math.max(worst,25*Math.pow(2,n-1))}
+      else if(b.t=='util')worst=Math.max(worst,48)}}
+  return worst}
+function aiKeepCash(pi){ // what it refuses to spend: next rent + the buildings it still needs
+  const p=G.players[pi],plan=aiPlan(pi);
+  let build=0;
+  for(const g of plan.groups){const grp=GR[g];
+    if(grp.every(i=>p.own[i]&&!p.own[i].m))build+=Math.min.apply(null,grp.map(i=>BC(i)))}
+  return Math.round(Math.min(800,Math.max(220,aiRentRisk(pi)+150,build)))}
+function aiWhy(why){const m={cash:{ar:'الكاش مش كفاية',en:'not enough cash'},
+  reserve:{ar:'بيحتفظ بالكاش للإيجار والمباني',en:'keeping cash back for rent and buildings'},
+  focus:{ar:'مش من أولوياته',en:'not one of its priorities'}};
+  return (m[why]||m.focus)[L=='en'?'en':'ar']}
+function aiBuyDecision(i){
+  const pi=G.turn,p=G.players[pi],b=BD[i],plan=aiPlan(pi);
+  const price=b.p,left=p.money-price,keep=aiKeepCash(pi);
+  if(p.money<price)return{buy:false,why:'cash'};
+  const grp=b.g!==undefined?GR[b.g]:null;
+  const mine=grp?grp.filter(x=>p.own[x]).length:0;
+  const theirs=grp?grp.filter(x=>{const o=ownerOf(x);return o>=0&&o!=pi}).length:0;
+  const completes=!!grp&&mine==grp.length-1;          // finishes a group: always worth it
+  const blocks=!!grp&&theirs==grp.length-1;           // stops an opponent finishing theirs
+  const target=!!grp&&plan.groups.indexOf(b.g)>=0;    // one of its priorities
+  if(completes&&left>=120)return{buy:true,why:'group'};
+  if(blocks&&left>=keep*.6)return{buy:true,why:'block'};
+  if(target&&left>=keep)return{buy:true,why:'priority'};
+  if(b.t!='prop')return left>=keep+price*.5?{buy:true,why:'spare'}:{buy:false,why:'reserve'};
+  // outside its plan: only a bargain, and only while the cash pile is still comfortable
+  const spare=p.money-keep;
+  if(price<=keep*.6&&spare>=price*1.5)return{buy:true,why:'bargain'};
+  return{buy:false,why:left<keep?'reserve':'focus'}}
+function aiBuy(i){const pi=G.turn,p=G.players[pi],b=BD[i],d=aiBuyDecision(i);
+  if(d.buy){p.money-=b.p;p.own[i]={b:0,m:0};
+    const tag=(d.why=='priority'||d.why=='group')?(L=='en'?' - a priority':' - من أولوياته'):'';
+    pushLog(p.name+(L=='en'?' bought ':' اشترى ')+T(b)+' ('+AR9(b.p)+')'+tag);SFX.buy()}
+  else pushLog(p.name+(L=='en'?' passed on ':' رفض شراء ')+T(b)+' ('+aiWhy(d.why)+')');
   afterAction()}
-function ownsGroupAlmost(pi,g){const b=BD[cur().pos];if(b.g===undefined)return false;
-  const grp=GR[b.g];const have=grp.filter(i=>G.players[pi].own[i]).length;return have>=grp.length-1}
 /* ================= JAIL UI ================= */
 function jailTurn(){const p=cur();
   $('jailInfo').textContent=(L=='en'?'Tries left: ':'محاولات متبقية: ')+(3-p.jt);
@@ -628,6 +754,7 @@ $('dealYes').onclick=()=>dealAnswer(true);
 $('dealNo').onclick=()=>dealAnswer(false);
 function endTurn(){
   if(!G||G.over)return;
+  const prevRound=G.round;
   G.dbl=0;G.pending=null;
   let n=G.turn;
   for(let k=0;k<G.players.length;k++){n=(n+1)%G.players.length;
@@ -638,13 +765,15 @@ function endTurn(){
   checkWin();if(G.over)return;
   const p=cur();
   G.phase=p.jail?'jail':'roll';
+  takeSnap(G.round===prevRound);
   renderAll();
   if(p.ai)aiStep();
 }
 /* ================= AI ================= */
 async function aiStep(){
   if(!G||G.over)return;const p=cur();if(!p.ai)return;
-  await sleep(FAST?30:700);if(!G||G.over||!cur().ai)return;
+  const gen=GEN;
+  await sleep(FAST?30:700);if(!G||G.over||!cur().ai||GEN!==gen)return;
   if(G.phase=='jail'){
     if(p.jf>0)jailChoice('card');
     else if(p.money>300)jailChoice('pay');
@@ -833,6 +962,91 @@ $('rulesClose').onclick=()=>hide('popRules');
 $('overAgain').onclick=()=>location.reload();
 $('overMenu').onclick=()=>location.reload();
 $('btnQuit').onclick=()=>{if(confirm(L=='en'?'Quit game?':'إنهاء اللعبة؟'))location.reload()};
+/* ================= IN-GAME MENU ================= */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colorName=k=>L=='en'?PNAMEN[k]:PNAM[k];
+function online(){return !!(MP&&MP.online&&MP.online())}
+function applyMenuLang(){
+  const ar=L!='en';
+  $('menuBtn').textContent=ar?'☰ القائمة':'☰ Menu';
+  $('menuTitle').textContent=ar?'☰ القائمة':'☰ Menu';
+  $('menuResume').textContent=ar?'▶️ متابعة اللعب':'▶️ Resume game';
+  $('menuUndo').textContent=ar?'↩️ إعادة الدور الحالي':'↩️ Restart this turn';
+  $('menuUndoRound').textContent=ar?'⏮️ إعادة الجولة من أولها':'⏮️ Restart this round';
+  $('menuRestart').textContent=ar?'🔄 لعبة جديدة بنفس اللاعبين':'🔄 New game, same players';
+  $('menuPlayers').textContent=ar?'👥 تغيير اللاعبين والألوان':'👥 Change players & colours';
+  $('menuSound').textContent=ar?(mute?'🔇 الصوت: مقفول':'🔊 الصوت: مفتوح'):(mute?'🔇 Sound: off':'🔊 Sound: on');
+  $('menuRules').textContent=ar?'📜 القوانين':'📜 Rules';
+  $('menuHome').textContent=ar?'🏠 القائمة الرئيسية':'🏠 Main menu';
+  $('menuHub').textContent=ar?'🌐 الرجوع لموقع فري زون':'🌐 Back to FreeZone site';
+  $('updBtn2').textContent=ar?'🔄 التحقق من التحديثات':'🔄 Check for updates';
+  $('menuCredit').innerHTML=ar?'Designed by Mohamed Elaidy<br>تصميم محمد العايدي':'Designed by Mohamed Elaidy';
+  $('setupTitle').textContent=ar?'اللاعبون':'Players';
+  $('setupAdd').textContent=ar?'+ إضافة لاعب':'+ Add player';
+  $('setupStart').textContent=ar?'▶️ ابدأ اللعبة':'▶️ Start game';
+  $('setupCancel').textContent=ar?'إلغاء':'Cancel';
+  $('setupCapLbl').textContent=ar?'نهاية اللعبة:':'Game ends:'}
+function openMenu(){
+  if(!G){hide('game');show('menu');return}
+  const undoOk=!online();
+  $('menuUndo').disabled=!undoOk||!G.snapTurn;
+  $('menuUndoRound').disabled=!undoOk||!G.snapRound;
+  applyMenuLang();show('popMenu')}
+function backToMainMenu(){
+  GEN++;G=null;ME=0;
+  ['popMenu','popSetup','popBuy','popBuild','popCard','popJail','popDeal','popManage','popLoan','popOver'].forEach(hide);
+  hide('game');show('menu')}
+function restartSame(){
+  if(!G)return;
+  const names=G.players.map(p=>p.name),flags=G.players.map(p=>!!p.ai),cols=G.players.map(p=>p.col),cap=G.cap;
+  newGame(names,flags,cap,cols);enterGame()}
+/* player setup */
+let setupRows=[];
+function openSetup(){
+  setupRows=(G?G.players:[]).map(p=>({name:p.name,col:p.col,ai:!!p.ai}));
+  if(setupRows.length<2)setupRows=[{name:L=='en'?'You':'أنت',col:0,ai:false},{name:(L=='en'?'Bot ':'كمبيوتر ')+'1',col:1,ai:true}];
+  if(G&&G.cap)$('setupCap').value=String(G.cap);
+  renderSetup();applyMenuLang();show('popSetup')}
+function renderSetup(){
+  const used=setupRows.map(r=>r.col);
+  let h='';
+  setupRows.forEach((r,i)=>{
+    const opts=PCOL.map((c,k)=>'<option value="'+k+'"'+(r.col==k?' selected':'')+((used.indexOf(k)>=0&&r.col!=k)?' disabled':'')+'>'+colorName(k)+'</option>').join('');
+    h+='<div class="setRow"><input type="text" data-ni="'+i+'" maxlength="14" value="'+esc(r.name)+'">'+
+      '<select data-ci="'+i+'">'+opts+'</select>'+
+      '<label class="bot"><input type="checkbox" data-ai="'+i+'"'+(r.ai?' checked':'')+'>🤖</label>'+
+      '<button class="del" data-del="'+i+'">✕</button></div>'});
+  $('setupList').innerHTML=h;
+  $('setupList').querySelectorAll('input[data-ni]').forEach(el=>{el.oninput=()=>{setupRows[+el.dataset.ni].name=el.value}});
+  $('setupList').querySelectorAll('select[data-ci]').forEach(el=>{el.onchange=()=>{setupRows[+el.dataset.ci].col=+el.value;renderSetup()}});
+  $('setupList').querySelectorAll('input[data-ai]').forEach(el=>{el.onchange=()=>{setupRows[+el.dataset.ai].ai=el.checked}});
+  $('setupList').querySelectorAll('button[data-del]').forEach(el=>{el.onclick=()=>{
+    if(setupRows.length<=2){toast(L=='en'?'At least 2 players':'٢ لاعبين على الأقل');return}
+    setupRows.splice(+el.dataset.del,1);renderSetup()}})}
+function setupStart(){
+  const rows=setupRows.slice(0,6);
+  if(rows.length<2){toast(L=='en'?'At least 2 players':'٢ لاعبين على الأقل');return}
+  const names=rows.map((r,i)=>(r.name||'').trim()||((L=='en'?'Player ':'لاعب ')+(i+1)));
+  const flags=rows.map(r=>!!r.ai),cols=rows.map(r=>r.col);
+  ME=flags[0]?-1:0;
+  hide('popSetup');
+  newGame(names,flags,parseInt($('setupCap').value)||0,cols);
+  enterGame()}
+$('menuBtn').onclick=()=>openMenu();
+$('menuResume').onclick=()=>hide('popMenu');
+$('menuUndo').onclick=()=>{hide('popMenu');restoreSnap('turn')};
+$('menuUndoRound').onclick=()=>{hide('popMenu');restoreSnap('round')};
+$('menuRestart').onclick=()=>{hide('popMenu');restartSame()};
+$('menuPlayers').onclick=()=>{hide('popMenu');openSetup()};
+$('menuSound').onclick=()=>setMute(!mute);
+$('menuRules').onclick=()=>{hide('popMenu');show('popRules')};
+$('menuHome').onclick=()=>{hide('popMenu');backToMainMenu()};
+$('menuHub').onclick=()=>{window.location.href='https://freezone-hub.pages.dev/'};
+$('setupAdd').onclick=()=>{if(setupRows.length>=6){toast(L=='en'?'6 players maximum':'٦ لاعبين كحد أقصى');return}
+  const used=setupRows.map(r=>r.col);let c=0;while(used.indexOf(c)>=0&&c<6)c++;
+  setupRows.push({name:(L=='en'?'Player ':'لاعب ')+(setupRows.length+1),col:c%6,ai:false});renderSetup()};
+$('setupStart').onclick=()=>setupStart();
+$('setupCancel').onclick=()=>hide('popSetup');
 /* rules */
 $('rulesBody').innerHTML=L=='en'?'':'<b>الهدف:</b> اجمع أكبر ثروة وأفلس منافسيك.<br>• من ٢ إلى ٤ لاعبين، كل لاعب يبدأ بـ ٢٠٠٠ جنيه حظ ويأخذ ٢٥٠ كلما مرّ بالبداية.<br>• عند الوقوف على مدينة حرة يمكنك شراءها؛ وإن كانت مملوكة تدفع الإيجار المكتوب في صكها.<br>• امتلاك كل مدن اللون الواحد يسمح بالبناء: جراج ثم استراحة ثم سوق.<br>• القطار إيجاره ٢٥، ومحطة البنزين ٤× نتيجة النرد. خانة المفلس: غرامة ٢٠.<br>• السجن: تدخله بكارت محكمة أو ٣ توأم متتالي. الخروج: دفع ٥٠، أو أرقام متطابقة خلال ٣ محاولات، أو بطاقة إعفاء.<br>• عند العجز عن الدفع تُباع المباني بنصف الثمن ثم تُرهن العقارات؛ وإلا تفلس وترجع عقاراتك للبنك.<br>• يمكنك أخذ قرض ٥٠٠ من البنك وسداده ٥٥٠.<br>• الفائز: آخر لاعب صامد، أو الأغنى عند نهاية الجولات المتفق عليها.';
 $('btnRules').onclick=()=>show('popRules');
@@ -841,9 +1055,12 @@ function applyLang(){
   document.documentElement.lang=L;document.documentElement.dir=L=='en'?'ltr':'rtl';
   $('langBtn').textContent=L=='en'?'العربية':'English';
   $('sndBtn').textContent=mute?'🔇':'🔊';
+  if(typeof applyMenuLang=='function')applyMenuLang();
   if(L=='en'){$('rulesBody').innerHTML='<b>Goal:</b> build the biggest fortune and bankrupt your rivals.<br>• Each player starts with 1,200 luck pounds and collects 200 passing Start.<br>• Land on a free city to buy it; land on an owned one and pay the rent on its deed.<br>• Owning a full colour group doubles rent and unlocks building: kiosks, then a rest-house triangle.<br>• Stations pay 25/50/100/200 by count owned. Utilities pay 4× or 10× the dice roll.<br>• Jail: the Go-To-Jail square, a card, or 3 straight doubles. Leave by paying 50, rolling doubles within 3 tries, or an exemption card. Jailed owners collect no rent.<br>• When you cannot pay, buildings sell at half price, then properties are mortgaged; otherwise you go bankrupt and your assets return to the bank.<br>• You may take a 500 bank loan and repay 550.<br>• Winner: last player standing, or richest when the agreed rounds end.'}}
 $('langBtn').onclick=()=>{L=L=='en'?'ar':'en';localStorage.setItem('bh_lang',L);applyLang();if(G){buildBoard();renderAll()}};
-$('sndBtn').onclick=()=>{mute=!mute;localStorage.setItem('bh_mute',mute?'1':'0');$('sndBtn').textContent=mute?'🔇':'🔊'};
+function setMute(v){mute=!!v;try{localStorage.setItem('bh_mute',mute?'1':'0')}catch(e){}
+  $('sndBtn').textContent=mute?'🔇':'🔊';applyMenuLang()}
+$('sndBtn').onclick=()=>setMute(!mute);
 /* menu */
 function startLocal(n,aiN,cap){
   const names=[L=='en'?'You':'أنت'],ai=[];
@@ -866,10 +1083,12 @@ async function autoUpd(){try{const r=await fetch('version.json?cb='+Date.now());
 window.addEventListener('load',()=>setTimeout(autoUpd,4000));
 window.addEventListener('resize',()=>{if(G&&!$('game').classList.contains('hidden'))renderPawns()});
 
-$('updBtn').onclick=async()=>{try{const r=await fetch('version.json?cb='+Date.now());const j=await r.json();
+async function checkUpd(){try{const r=await fetch('version.json?cb='+Date.now());const j=await r.json();
   if(j.version&&j.version!=VERSION){toast(L=='en'?'New version! Updating...':'يوجد تحديث! جارٍ التحديث...');if('caches'in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));setTimeout(()=>location.reload(),1200)}
   else toast(L=='en'?'You have the latest version ('+VERSION+')':'لديك أحدث إصدار ('+VERSION+')')}
-  catch(e){toast(L=='en'?'Could not check for updates':'تعذّر التحقق من التحديثات')}};
+  catch(e){toast(L=='en'?'Could not check for updates':'تعذّر التحقق من التحديثات')}}
+$('updBtn').onclick=checkUpd;
+$('updBtn2').onclick=checkUpd;
 /* ads */
 (function(){try{const s=document.createElement('script');s.async=true;s.dataset.cfasync='false';
   s.src='//bellnewyork.org/267d9bc6e52cd2eb620fcb90afcc90bb/invoke.js';
