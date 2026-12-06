@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var h=location.hostname||"";if(!/nilerunner-games\.github\.io$/.test(h))return;if(navigator.standalone===true)return;var m=window.matchMedia;if(m&&(m("(display-mode: standalone)").matches||m("(display-mode: fullscreen)").matches))return;var k="nr_stay";if(sessionStorage.getItem(k))return;try{sessionStorage.setItem(k,"1")}catch(e){}location.replace("https://freezone-hub.pages.dev"+location.pathname+location.search+location.hash);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يلا نقبض — مفكرة الجمعية الشهرية</title>
+<meta name="description" content="يلا نقبض: دفتر جمعيتك الشهرية أو الأسبوعية — مين بيقبض إمتى، مين دفع ومين لسه، وتنسخ رسالة التذكير للواتساب. مجاني وأوفلاين ومن غير حساب.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{var t=localStorage.getItem("yalla-naqbad.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="name">يلا نقبض</h1><p data-i18n="tag">دفتر الجمعية — من غير حساب ولا نت</p></div></div>
+  <div class="tools">
+    <span class="ver" id="curVer"></span>
+    <button class="btn" id="checkUpdBtn" type="button" data-i18n="upd">التحديثات</button>
+    <button class="btn" id="langBtn" type="button">EN</button>
+    <button class="btn" id="themeBtn" type="button" data-i18n="theme">الوضع</button>
+  </div>
+</header>
+<main>
+  <section class="card" id="listCard">
+    <div class="cardhead"><h2 data-i18n="myGam">جمعياتي</h2><button class="btn" id="newBtn" type="button" data-i18n="newGam">+ جمعية جديدة</button></div>
+    <label class="field" id="pickWrap" hidden><span data-i18n="chooseGam">اختار الجمعية</span><select id="gamSel"></select></label>
+    <div class="empty" id="emptyBox" data-i18n="empty">لسه مفيش جمعية. اضغط «جمعية جديدة» وسجّل الأعضاء والقسط.</div>
+  </section>
+
+  <section class="card" id="formCard" hidden style="margin-top:12px">
+    <div class="cardhead"><h2 data-i18n="newGam2">جمعية جديدة</h2></div>
+    <label class="field"><span data-i18n="gName">اسم الجمعية</span><input id="fName" type="text" maxlength="40" autocomplete="off"></label>
+    <div class="two">
+      <label class="field"><span data-i18n="gAmount">القسط (ج.م)</span><input id="fAmount" type="number" inputmode="numeric" min="1" step="1" dir="ltr"></label>
+      <label class="field"><span data-i18n="gPeriod">الدور كل</span><select id="fPeriod"><option value="m" data-i18n="perM">شهر</option><option value="w" data-i18n="perW">أسبوع</option></select></label>
+    </div>
+    <label class="field"><span data-i18n="gStart">تاريخ أول دور</span><input id="fStart" type="date" dir="ltr"></label>
+    <p class="sub" data-i18n="gMembers">الأعضاء بترتيب القبض</p>
+    <div id="mList"></div>
+    <div class="row">
+      <button class="btn" id="addM" type="button" data-i18n="addM">+ عضو</button>
+      <button class="btn" id="shufM" type="button" data-i18n="shuf">اسحب الترتيب عشوائي</button>
+    </div>
+    <p class="hint" id="fPreview"></p>
+    <p class="err" id="fErr"></p>
+    <div class="btns"><button class="wide" id="saveBtn" type="button" data-i18n="save">ابدأ الجمعية</button><button class="btn" id="cancelBtn" type="button" data-i18n="cancel">إلغاء</button></div>
+  </section>
+
+  <section id="detail" hidden style="margin-top:12px">
+    <div class="sum" id="sum"></div>
+    <div class="row">
+      <button class="btn" id="remBtn" type="button" data-i18n="remind">انسخ رسالة التذكير</button>
+      <button class="btn" id="schBtn" type="button" data-i18n="sched">انسخ جدول القبض</button>
+      <button class="btn danger" id="delBtn" type="button" data-i18n="del">امسح الجمعية</button>
+    </div>
+    <div id="turns"></div>
+    <p class="hint" data-i18n="saved">كل البيانات متخزنة على جهازك بس.</p>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<footer><span>Designed by Mohamed Elaidy</span><div class="dl" id="dl"></div><span id="verFoot"></span></footer>
+<script src="app.js?v=1.0.0"></script>
+<script src="update.js?v=1.0.0"></script>
+</body>
+</html>
