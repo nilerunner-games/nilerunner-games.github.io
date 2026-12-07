@@ -100,3 +100,4 @@ th{color:var(--muted);font-weight:600;font-size:.78rem}
 @media(min-width:760px){.modal{align-items:center}.sheet{border-radius:18px}body{padding-bottom:84px}}
 @media(max-width:560px){.appt{grid-template-columns:78px 1fr}.appt .act{grid-column:1/-1;justify-content:flex-start}.brand p{display:none}}
 @media print{.top,.tabs,.upd,.licbar,.no-print{display:none!important}body{background:#fff;color:#000;padding:0}.card{box-shadow:none;border-color:#999}}
+.mini.warn{color:var(--warn);font-weight:600}
