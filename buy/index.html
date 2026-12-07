@@ -1,59 +1,91 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الاشتراكات | Subscriptions - FreeZone</title>
-<meta name="description" content="صفحة اشتراك مستقلة لكل تطبيق مدفوع في FreeZone: رحّال وكاشير.">
-<meta name="robots" content="noindex"><link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0a0920">
+<title>الاشتراكات والأسعار | Plans & prices - FreeZone</title>
+<meta name="description" content="أسعار اشتراكات تطبيقات FreeZone المدفوعة بالجنيه المصري: رحّال 199 شهريًا أو 1,500 سنويًا، كاشير 299 أو 2,500، حضرتك 149 أو 1,490. الدفع فودافون كاش أو إنستا باي، والتفعيل يدوي بكود.">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.ico"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0a0920">
 <style>
 :root{--bg:#0a0920;--card:#171447;--line:#ffffff1f;--gold:#ffcf5c;--teal:#2dd4bf;--txt:#f6efdb;--mut:#b4aed6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -5%,#4a2fa0aa,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,Roboto,sans-serif;line-height:1.7}
-.w{max-width:720px;margin:0 auto;padding:18px}a{color:var(--gold)}
+.w{max-width:760px;margin:0 auto;padding:18px}a{color:var(--gold)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.top a{text-decoration:none;font-weight:800;color:var(--txt)}
 .lang{background:#ffffff10;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700}
 h1{margin:6px 0;font-size:1.7rem}.sub{color:var(--mut);margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.plan{border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:center;background:#ffffff08}
-.plan input{display:none}.plan.on{border-color:var(--gold);background:#ffcf5c14}
-.pr{font-size:1.7rem;font-weight:800;color:var(--gold)}.pr small{font-size:.9rem;color:var(--mut)}
-.tag{display:inline-block;background:#2dd4bf22;color:var(--teal);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700}
-h2{font-size:1.1rem;margin:0 0 8px}ol{padding-inline-start:20px;margin:6px 0}
+h2{font-size:1.1rem;margin:0 0 8px}ol{padding-inline-start:20px;margin:6px 0}li{margin:4px 0}
+.pick{display:block;text-decoration:none;color:var(--txt);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;background:#ffffff08}
+.pick:hover{border-color:var(--gold);background:#ffcf5c12}
+.pick .nm{font-size:1.2rem;font-weight:800}
+.pick .one{color:var(--mut);font-size:.95rem;margin:2px 0 10px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.price{border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#ffffff08}
+.price b{display:block;font-size:1.35rem;color:var(--gold)}
+.price span{font-size:.82rem;color:var(--mut)}
+.price .tag{display:inline-block;background:#2dd4bf22;color:var(--teal);border-radius:999px;padding:0 8px;font-size:.75rem;font-weight:700;margin-top:2px}
+.go{display:inline-block;padding:11px 18px;border-radius:12px;background:linear-gradient(90deg,var(--gold),#ffb02e);color:#241a00;font-weight:800;text-decoration:none}
+.trial{color:var(--teal);font-size:.88rem;font-weight:700}
+.note{color:var(--mut);font-size:.88rem}
 .pay{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#ffffff0c;border-radius:14px;padding:10px 12px;margin:8px 0}
 .pay b{display:block}.pay code{direction:ltr;unicode-bidi:embed;font-size:1.05rem;color:var(--teal)}
 button.cp{background:var(--gold);color:#241a00;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
-label{display:block;margin:10px 0 4px;font-weight:700;font-size:.92rem}
-input[type=text],input[type=email],select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0d0b2e;color:var(--txt);font:inherit}
-.go{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--gold),#ffb02e);color:#241a00;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
-.wa{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;border-radius:14px;background:#25d366;color:#062b12;font-weight:800}
-.note{color:var(--mut);font-size:.88rem}.ok{color:#5ee49a;font-weight:700}.err{color:#ff8a8a;font-weight:700}
-.soon{border-color:#ffcf5c66;background:#ffcf5c12}
-.soon h2{color:var(--gold)}
-.pick{display:block;text-decoration:none;color:var(--txt);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;background:#ffffff08}
-.pick:hover{border-color:var(--gold);background:#ffcf5c12}
-.pick b{font-size:1.15rem}.pick .ar{color:var(--mut);font-size:.9rem}
-.pick .pr2{color:var(--gold);font-weight:800;margin-top:4px}
 footer{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0}
 [data-en]{display:none}html.en [data-en]{display:inline}html.en [data-ar]{display:none}
-html.en .blk[data-en]{display:block}
+html.en .blk[data-en]{display:block}html.en .blk[data-ar]{display:none}
+@media (prefers-color-scheme: light){
+:root{--bg:#f7f4ec;--card:#ffffff;--line:#0000001a;--gold:#a86b00;--teal:#0f766e;--txt:#191533;--mut:#5d5773}
+body{background:radial-gradient(800px 500px at 90% -5%,#ffe6b0cc,transparent 60%),var(--bg)}
+.pick,.price,.pay{background:#00000005}.lang{background:#fff}
+button.cp{color:#241a00}
+.go{color:#241a00}
+}
 </style></head><body><div class="w">
 <div class="top"><a href="../">&larr; FreeZone</a><button class="lang" id="lg">EN / عربي</button></div>
-<h1><span data-ar>الاشتراكات</span><span data-en>Subscriptions</span></h1>
-<p class="sub"><span data-ar>كل تطبيق مدفوع له صفحة اشتراك خاصة به، بخططه وطلبه.</span><span data-en>Each paid app has its own subscription page with its own plans and order form.</span></p>
+<h1><span data-ar>الاشتراكات والأسعار</span><span data-en>Plans and prices</span></h1>
+<p class="sub"><span data-ar>أسعار واضحة بالجنيه المصري، وتفعيل يدوي بكود بعد الدفع. اختار التطبيق، حوّل المبلغ، وابعتلنا الطلب.</span><span data-en>Clear prices in Egyptian pounds, activated manually with a code after payment. Pick the app, transfer the amount, then send us the order.</span></p>
 
-<a class="pick" href="crm/"><b>رحّال / Rahhal</b>
-<div class="ar"><span data-ar>إدارة عملاء مكاتب السياحة والسفر</span><span data-en>Travel office clients</span></div>
-<div class="pr2"><span data-ar>من 199 جنيه شهريًا</span><span data-en>from 199 EGP / month</span></div></a>
+<a class="pick" href="crm/"><div class="nm">رحّال / Rahhal</div>
+<div class="one"><span data-ar>إدارة عملاء مكاتب السفر والتوظيف: العميل وجوازه ورحلته والدفعات والمستندات، أوفلاين.</span><span data-en>Client management for travel and recruitment offices: client, passport, trip, payments and documents, offline.</span></div>
+<div class="prices">
+<div class="price"><b>199 <small>EGP</small></b><span data-ar>شهريًا</span><span data-en>per month</span></div>
+<div class="price"><b>1,500 <small>EGP</small></b><span data-ar>سنويًا</span><span data-en>per year</span><span class="tag" style="display:block"><span data-ar>أوفر</span><span data-en>Better value</span></span></div>
+</div>
+<span class="trial"><span data-ar>تجربة مجانية: 8 عملاء</span><span data-en>Free trial: 8 clients</span></span>
+<div style="margin-top:10px"><span class="go"><span data-ar>اشترك في رحّال</span><span data-en>Subscribe to Rahhal</span></span></div></a>
 
-<a class="pick" href="pos/"><b>كاشير / Kashed</b>
-<div class="ar"><span data-ar>كاشير ونقطة بيع وإدارة متجر</span><span data-en>Cashier / point of sale for your shop</span></div>
-<div class="pr2"><span data-ar>من 299 جنيه شهريًا</span><span data-en>from 299 EGP / month</span></div></a>
+<a class="pick" href="pos/"><div class="nm">كاشير / Kashed</div>
+<div class="one"><span data-ar>كاشير ونقطة بيع وإدارة متجر: فواتير، مخزون، وورديات، على جهازك.</span><span data-en>Cashier and point of sale for your shop: invoices, stock and shifts, on your own device.</span></div>
+<div class="prices">
+<div class="price"><b>299 <small>EGP</small></b><span data-ar>شهريًا</span><span data-en>per month</span></div>
+<div class="price"><b>2,500 <small>EGP</small></b><span data-ar>سنويًا</span><span data-en>per year</span><span class="tag" style="display:block"><span data-ar>أوفر</span><span data-en>Better value</span></span></div>
+</div>
+<span class="trial"><span data-ar>تجربة مجانية: 50 فاتورة</span><span data-en>Free trial: 50 invoices</span></span>
+<div style="margin-top:10px"><span class="go"><span data-ar>اشترك في كاشير</span><span data-en>Subscribe to Kashed</span></span></div></a>
 
-<div class="pick" style="cursor:default"><b>حضرتك / Hadretak</b>
-<div class="ar"><span data-ar>مواعيد العيادة والكشف والتحصيل</span><span data-en>Clinic appointments, checkups and payments</span></div>
-<div class="pr2"><span data-ar>149 جنيه شهريًا أو 1,490 جنيه سنويًا</span><span data-en>149 EGP / month or 1,490 EGP / year</span></div></div>
+<a class="pick" href="clinic/"><div class="nm">حضرتك / Hadretak</div>
+<div class="one"><span data-ar>مواعيد العيادة والكشف والتحصيل، وتذكير المرضى.</span><span data-en>Clinic appointments, checkups and payments, plus patient reminders.</span></div>
+<div class="prices">
+<div class="price"><b>149 <small>EGP</small></b><span data-ar>شهريًا</span><span data-en>per month</span></div>
+<div class="price"><b>1,490 <small>EGP</small></b><span data-ar>سنويًا</span><span data-en>per year</span><span class="tag" style="display:block"><span data-ar>أوفر</span><span data-en>Better value</span></span></div>
+</div>
+<span class="trial"><span data-ar>تجربة مجانية: 30 مريض</span><span data-en>Free trial: 30 patients</span></span>
+<div style="margin-top:10px"><span class="go"><span data-ar>اشترك في حضرتك</span><span data-en>Subscribe to Hadretak</span></span></div></a>
 
-<div class="card soon"><h2><span data-ar>الاشتراك غير متاح حاليًا</span><span data-en>Subscriptions are paused</span></h2>
-<p class="note" style="margin:0"><span data-ar>لا تُحوّل أي مبلغ الآن: أوقفنا استقبال الطلبات الجديدة مؤقتًا وسيعود الاشتراك قريبًا. كل التطبيقات المجانية على الموقع تعمل كما هي.</span><span data-en>Do not transfer any money now: new orders are temporarily paused and subscriptions will be back soon. All free apps on the site keep working as usual.</span></p></div>
+<div class="card" id="paycard"><h2><span data-ar>بيانات الدفع</span><span data-en>Payment details</span></h2>
+<div class="pay"><div><b>Vodafone Cash / فودافون كاش</b><code>01099606525</code></div><button class="cp" type="button" data-c="01099606525"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
+<div class="pay"><div><b>InstaPay / إنستا باي</b><code>Mo7amedel3aidy@instapay</code></div><button class="cp" type="button" data-c="Mo7amedel3aidy@instapay"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
+<p class="note" style="margin:8px 0 0"><span data-ar>حوّل قيمة الخطة بالظبط، وبعد التحويل ابعت الطلب من صفحة التطبيق ومعاه رقم العملية أو صورة التحويل. بنراجع التحويل، وبعد التأكيد بنبعتلك كود التفعيل على واتساب أو الإيميل.</span><span data-en>Transfer the exact plan amount, then send the order from the app's page with the transaction reference or a screenshot. We check the transfer, and once it is confirmed we send your activation code on WhatsApp or email.</span></p></div>
+
+<div class="card"><h2><span data-ar>خطوات الاشتراك والتفعيل</span><span data-en>How subscribing works</span></h2>
+<ol>
+<li><span data-ar>اختار التطبيق والخطة: شهري أو سنوي.</span><span data-en>Pick the app and the plan: monthly or yearly.</span></li>
+<li><span data-ar>حوّل قيمة الخطة بالظبط من فودافون كاش أو إنستا باي. بيانات التحويل موجودة في صفحة التطبيق.</span><span data-en>Transfer the exact plan amount by Vodafone Cash or InstaPay. The transfer details are on the app's page.</span></li>
+<li><span data-ar>ابعت بيانات الطلب من نفس الصفحة: الاسم، وسيلة التواصل، ورقم العملية أو صورة التحويل.</span><span data-en>Send your order details on that page: your name, a way to reach you, and the transaction reference or a screenshot.</span></li>
+<li><span data-ar>نراجع التحويل ونبعتلك كود التفعيل على واتساب أو الإيميل، وتكتبه جوه التطبيق مرة واحدة.</span><span data-en>We check the transfer and send your activation code on WhatsApp or email; you enter it once inside the app.</span></li>
+</ol>
+<p class="note" style="margin:8px 0 0"><span data-ar>الدفع والتفعيل يدويان، مفيش تسليم تلقائي. المنتج رقمي، والاشتراك ينتهي بعد مدته والتجديد بدفع جديد.</span><span data-en>Payment and activation are manual, with no automatic delivery. This is a digital product; a subscription ends after its period and renewing means paying again.</span></p></div>
+
+<div class="card note"><span class="blk" data-ar>كل تطبيق مدفوع له صفحة اشتراك خاصة به بخططه وطلبه. كل التطبيقات والألعاب التانية على الموقع مجانية بالكامل.</span><span class="blk" data-en>Each paid app has its own subscription page with its own plans and order form. Every other app and game on the site is completely free.</span></div>
 
 <footer>Designed by Mohamed Elaidy / تصميم محمد العايدي</footer></div>
 <script>
@@ -61,7 +93,7 @@ var d=document;
 function lang(en){d.documentElement.classList.toggle("en",en);d.documentElement.lang=en?"en":"ar";d.documentElement.dir=en?"ltr":"rtl";try{localStorage.setItem("buyEn",en?"1":"")}catch(e){}}
 lang(!!(function(){try{return localStorage.getItem("buyEn")}catch(e){}})());
 var lg=d.getElementById("lg");if(lg)lg.onclick=function(){lang(!d.documentElement.classList.contains("en"))};
-
-var m=location.search.match(/[?&]p=(crm|pos)/);
+d.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){var x=b.getAttribute("data-c");(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).catch(function(){var y=d.createElement("textarea");y.value=x;d.body.appendChild(y);y.select();try{d.execCommand("copy")}catch(e){}y.remove()});b.textContent="✓";setTimeout(function(){b.textContent=d.documentElement.classList.contains("en")?"Copy":"نسخ"},1400)}});
+var m=location.search.match(/[?&]p=(crm|pos|clinic)/);
 if(m)location.replace(m[1]+"/"+location.hash);
 </script></body></html>
