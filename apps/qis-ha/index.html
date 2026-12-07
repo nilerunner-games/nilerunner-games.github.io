@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var h=location.hostname||"";if(!/nilerunner-games\.github\.io$/.test(h))return;if(navigator.standalone===true)return;var m=window.matchMedia;if(m&&(m("(display-mode: standalone)").matches||m("(display-mode: fullscreen)").matches))return;var k="nr_stay";if(sessionStorage.getItem(k))return;try{sessionStorage.setItem(k,"1")}catch(e){}location.replace("https://freezone-hub.pages.dev"+location.pathname+location.search+location.hash);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قيسها — دفتر الضغط والسكر</title>
+<meta name="description" content="قيسها: سجّل قراءات الضغط والسكر والنبض في ثانية، وشوف متوسط آخر ٧ أيام، وانسخ ملخص جاهز للدكتور. مجاني، أوفلاين، وكل حاجة على جهازك.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{var t=localStorage.getItem("qis-ha.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="name">قيسها</h1><p data-i18n="tag">دفتر الضغط والسكر — من غير حساب ولا نت</p></div></div>
+  <div class="tools">
+    <span class="ver" id="curVer"></span>
+    <button class="btn" id="checkUpdBtn" type="button" data-i18n="upd">التحديثات</button>
+    <button class="btn" id="langBtn" type="button">EN</button>
+    <button class="btn" id="themeBtn" type="button" data-i18n="theme">الوضع</button>
+  </div>
+</header>
+<main>
+  <section class="card" id="statsCard">
+    <div class="cardhead"><h2 data-i18n="avg">متوسط آخر ٧ أيام</h2><span class="best" id="cntPill"></span></div>
+    <div class="stats" id="statBox"></div>
+    <p class="hint" data-i18n="disclaim">الأرقام دي من قراءاتك إنت، والتطبيق مش بديل عن الدكتور.</p>
+  </section>
+
+  <section class="card" id="addCard">
+    <div class="cardhead"><h2 data-i18n="newRead">قراءة جديدة</h2><button class="btn" id="nowBtn" type="button" data-i18n="now">دلوقتي</button></div>
+    <div class="two">
+      <label class="field"><span data-i18n="sys">الضغط العالي</span><input id="fSys" type="number" inputmode="numeric" min="60" max="260" dir="ltr" placeholder="120"></label>
+      <label class="field"><span data-i18n="dia">الضغط الواطي</span><input id="fDia" type="number" inputmode="numeric" min="30" max="160" dir="ltr" placeholder="80"></label>
+    </div>
+    <div class="two">
+      <label class="field"><span data-i18n="pulse">النبض (اختياري)</span><input id="fPulse" type="number" inputmode="numeric" min="30" max="220" dir="ltr" placeholder="75"></label>
+      <label class="field"><span data-i18n="sugar">السكر (اختياري)</span><input id="fSugar" type="number" inputmode="numeric" min="30" max="600" dir="ltr" placeholder="mg/dL"></label>
+    </div>
+    <div class="two">
+      <label class="field"><span data-i18n="fdate">التاريخ</span><input id="fDate" type="date" dir="ltr"></label>
+      <label class="field"><span data-i18n="ftime">الوقت</span><input id="fTime" type="time" dir="ltr"></label>
+    </div>
+    <label class="field"><span data-i18n="note">ملاحظة (اختياري)</span><input id="fNote" type="text" maxlength="60" autocomplete="off"></label>
+    <p class="err" id="fErr"></p>
+    <button class="wide" id="saveBtn" type="button" data-i18n="save">سجّل القراءة</button>
+  </section>
+
+  <section id="listSec" hidden>
+    <div class="row"><button class="btn" id="copyBtn" type="button" data-i18n="copy">انسخ ملخص للدكتور</button><button class="btn danger" id="clrBtn" type="button" data-i18n="clear">امسح الكل</button></div>
+    <div id="entries"></div>
+    <p class="hint" data-i18n="saved">كل القراءات متخزنة على جهازك بس — مفيش حساب ولا نت.</p>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<footer><span>Designed by Mohamed Elaidy</span><div class="dl" id="dl"></div><span id="verFoot"></span></footer>
+<script src="app.js?v=1.0.0"></script>
+<script src="update.js?v=1.0.0"></script>
+</body>
+</html>
