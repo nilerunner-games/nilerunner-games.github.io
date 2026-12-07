@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-07",
+  "notes_ar": "أول إصدار: سجّل قراءات الضغط والسكر والنبض في ثانية، وشوف متوسط آخر ٧ أيام، وانسخ ملخص جاهز تبعته للدكتور على واتساب. مجاني، أوفلاين، وكل حاجة على جهازك.",
+  "notes_en": "First release: log blood pressure, sugar and pulse in seconds, see the last 7 days average, and copy a doctor-ready summary to send on WhatsApp. Free, offline, everything stays on your device.",
+  "page": "https://freezone-hub.pages.dev/apps/qis-ha/",
+  "web": "https://freezone-hub.pages.dev/apps/qis-ha/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qis-ha-v1.0.0/qis-ha-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qis-ha-v1.0.0/qis-ha-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qis-ha-v1.0.0/qis-ha-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/qis-ha-v1.0.0/QisHa-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/qis-ha/",
+    "web": "https://freezone-hub.pages.dev/apps/qis-ha/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/qis-ha-v1.0.0",
+  "sha256": {
+    "mac_intel": "1600c33c93d58d267e3e01f4c80ee797058c026b23ce94bcb55d3540f3bddf9d",
+    "mac_arm": "509c1d4a8db4c1a3421cd0f17d6b05a54496b1c364507c08f6d8dbe09df2bd03",
+    "windows": "9fc3cb08ebe6d83a6adc85752f6fce7c34b1df70ae456602bdc60cb5a1dd3731",
+    "android": "17dab24ad92cb527c28a7ea29a17f029fbe28e3c80eeb61d22dab3e40fee46be"
+  }
+}
