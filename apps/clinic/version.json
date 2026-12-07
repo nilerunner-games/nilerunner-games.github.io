@@ -1,18 +1,19 @@
 {
-  "version": "1.0.3",
-  "released": "2026-12-01",
-  "notes_ar": "إصلاح تفعيل الترخيص على سطح المكتب وبعض الموبايلات.",
-  "page": "https://nilerunner-games.github.io/apps/clinic/",
-  "web": "https://nilerunner-games.github.io/apps/clinic/",
+  "version": "1.0.4",
+  "released": "2026-12-07",
+  "notes_ar": "تحذير واضح في نسخة الاحتياطية: مسح بيانات المتصفح أو الموقع بيمسح كل المرضى والمواعيد، والملف المصدّر مش مشفّر.",
+  "page": "https://freezone-hub.pages.dev/apps/clinic/",
+  "web": "https://freezone-hub.pages.dev/apps/clinic/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Mac-Intel-1.0.3.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Mac-AppleSilicon-1.0.3.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Windows-1.0.3.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.3/Hadretak-Android-1.0.3.apk",
-    "ios": "https://nilerunner-games.github.io/apps/clinic/",
-    "web": "https://nilerunner-games.github.io/apps/clinic/",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-Intel-1.0.4.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-AppleSilicon-1.0.4.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Windows-1.0.4.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Android-1.0.4.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/clinic/",
+    "web": "https://freezone-hub.pages.dev/apps/clinic/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
-  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.3"
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.4",
+  "notes_en": "Clear warning in the backup area: clearing browser or site data wipes every patient and appointment, and the exported file is not encrypted."
 }
