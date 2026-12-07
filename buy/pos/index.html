@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>اشتراك كاشير | Kashed subscription - FreeZone</title>
 <meta name="description" content="اشترك في كاشير: كاشير ونقطة بيع لمتجرك. شهري 299 جنيه أو سنوي 2,500 جنيه. الدفع فودافون كاش أو إنستا باي، والتفعيل يدوي.">
-<meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../../apps/pos/favicon-32.png"><link rel="apple-touch-icon" href="../../apps/pos/icon-180.png"><meta name="theme-color" content="#0a0920">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="../../apps/pos/favicon-32.png"><link rel="apple-touch-icon" href="../../apps/pos/icon-180.png"><meta name="theme-color" content="#0a0920">
 <style>
 :root{--bg:#0a0920;--card:#171447;--line:#ffffff1f;--gold:#ffcf5c;--teal:#2dd4bf;--txt:#f6efdb;--mut:#b4aed6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -5%,#4a2fa0aa,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,Roboto,sans-serif;line-height:1.7}
@@ -35,6 +35,13 @@ input[type=text],input[type=email],select{width:100%;padding:12px;border-radius:
 footer{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0}
 [data-en]{display:none}html.en [data-en]{display:inline}html.en [data-ar]{display:none}
 html.en .blk[data-en]{display:block}
+@media (prefers-color-scheme: light){
+:root{--bg:#f7f4ec;--card:#ffffff;--line:#0000001a;--gold:#a86b00;--teal:#0f766e;--txt:#191533;--mut:#5d5773}
+body{background:radial-gradient(800px 500px at 90% -5%,#ffe6b0cc,transparent 60%),var(--bg)}
+.plan,.pay{background:#00000005}.lang{background:#fff}
+input[type=text],input[type=email],select{background:#fff;color:var(--txt)}
+button.cp,.go{color:#241a00}
+}
 </style></head><body><div class="w">
 <div class="top"><a href="../../">&larr; FreeZone</a><button class="lang" id="lg">EN / عربي</button></div>
 <h1><span data-ar>اشتراك كاشير</span><span data-en>Kashed subscription</span></h1>
@@ -47,15 +54,12 @@ html.en .blk[data-en]{display:block}
 </div>
 <p class="note"><span data-ar>الاشتراك ينتهي بعد مدته، والتجديد بإرسال كود جديد لك بعد الدفع مرة أخرى.</span><span data-en>The subscription ends after its period. To renew, pay again and we send a new code.</span></p></div>
 
-<div class="card soon" id="soon"><h2><span data-ar>الاشتراك غير متاح حاليًا</span><span data-en>Subscriptions are paused</span></h2>
-<p class="note" style="margin:0"><span data-ar>لا تُحوّل أي مبلغ الآن: أوقفنا استقبال الطلبات الجديدة مؤقتًا وسيعود اشتراك كاشير قريبًا. التطبيقات المجانية على الموقع تعمل كما هي.</span><span data-en>Do not transfer any money now: new orders are temporarily paused and Kashed subscriptions will be back soon. Free apps on the site keep working as usual.</span></p></div>
-
-<div class="card" id="pay" style="display:none"><h2><span data-ar>ادفع بإحدى الطريقتين</span><span data-en>Pay with one of these</span></h2>
+<div class="card" id="pay"><h2><span data-ar>ادفع بإحدى الطريقتين</span><span data-en>Pay with one of these</span></h2>
 <div class="pay"><div><b>Vodafone Cash / فودافون كاش</b><code>01099606525</code></div><button class="cp" data-c="01099606525"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
 <div class="pay"><div><b>InstaPay / إنستا باي</b><code>Mo7amedel3aidy@instapay</code></div><button class="cp" data-c="Mo7amedel3aidy@instapay"><span data-ar>نسخ</span><span data-en>Copy</span></button></div>
 <p class="note"><span data-ar>حوّل قيمة الخطة بالظبط، واحتفظ برقم العملية أو لقطة شاشة التحويل.</span><span data-en>Transfer the exact plan amount and keep the transaction number or a screenshot.</span></p></div>
 
-<div class="card" id="order" style="display:none"><h2><span data-ar>أرسل بيانات الطلب</span><span data-en>Send your order details</span></h2>
+<div class="card" id="order"><h2><span data-ar>أرسل بيانات الطلب</span><span data-en>Send your order details</span></h2>
 <form id="f">
 <label><span data-ar>الاسم (يظهر داخل التطبيق ومربوط بالكود)</span><span data-en>Name (shown in the app, bound to the code)</span></label><input type="text" name="name" required>
 <label><span data-ar>رقم واتساب أو بريدك</span><span data-en>WhatsApp number or your email</span></label><input type="text" name="contact" required>
