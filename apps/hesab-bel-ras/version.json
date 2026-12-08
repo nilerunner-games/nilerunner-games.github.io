@@ -17,9 +17,9 @@
   "credit": "Designed by Mohamed Elaidy",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/hesab-bel-ras-v1.0.1",
   "sha256": {
-    "mac_intel": "841f25a8c8643887dd65a7c2131ce7d589f2b375bec5f03e9141e070bb009b25",
-    "mac_arm": "2a2a498c6bd7527e95fcdaf6a0d39a9108abdabc1cceae7b7a2febf5043925a9",
-    "windows": "59fc6cfaa1b745638aa3ecb46a1b127c19540d356dd159ddfa3edcec243335ad",
+    "mac_intel": "4f00c19b0a1160e1ac8dad4e960b799ab0790f0a72c840ec8f261a4d898dc779",
+    "mac_arm": "165ce516b659604e71a362d7a701d44a7def737c06f255fc08caf73618a40319",
+    "windows": "fce0f31a895ea07cedc992a925f2406f4fc0241c83c2392d4652f921f3d300a4",
     "android": "599e41436f7fa6436622901abbd47f2a6ffe35fba57b4e092d2d5d8edd083298"
   }
 }
