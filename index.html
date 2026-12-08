@@ -628,21 +628,26 @@ function render(){
  reveal();
 }
 function renderTabs(){["game","program"].forEach(renderTabsK)}
-var PSTEPS={ar:["التطبيق ده لسه مالوش نسخة موبايل.","هنعمل تطبيق مرافق لما يجهز، وهيتضاف هنا."],en:["This app has no mobile version yet.","A companion app will be added here when it is ready."]};
+var PSTEPS={iphone:{ar:["افتح رابط التطبيق في Safari.","اضغط زر المشاركة.","اختر إضافة إلى الشاشة الرئيسية.","افتحه من الأيقونة، بيشتغل زي أي تطبيق، حتى بدون إنترنت."],en:["Open the app link in Safari.","Tap the Share button.","Choose Add to Home Screen.","Open it from the icon. It works like an app, even offline."]},android:{ar:["نزّل ملف APK، أو افتح رابط التطبيق في Chrome واختار «إضافة إلى الشاشة الرئيسية».","لو نزّلت APK: افتحه واسمح بالتثبيت من مصدر غير معروف لو طلب.","اضغط تثبيت."],en:["Download the APK, or open the app link in Chrome and choose Add to Home screen.","For the APK: open it and allow installing from unknown sources if asked.","Tap Install."]}};
+var PSOON={ar:"التطبيقات اللي مكتوب عليها «قريباً» أو «غير متاح» لسه من غير نسخة على المنصة دي.",en:"Apps marked Coming soon or Not available have no build for this platform yet."};
 function renderTabsK(K){
  var STT={ready:{ar:"متاح",en:"Available"},soon:{ar:"قريباً",en:"Coming soon"},na:{ar:"غير متاح",en:"Not available"}};
  var tb=document.getElementById("tabs-"+K);tb.innerHTML="";
  PLATS.forEach(function(p){var b=el('<button class="'+(p.id===TAB?"on":"")+'">'+p.ic+esc(T(p.name))+'</button>');b.onclick=function(){TAB=p.id;renderTabs()};tb.appendChild(b)});
  var p=PLATS.filter(function(x){return x.id===TAB})[0];
  var h='<div class="panel"><div class="ph"><h3>'+esc(T(p.name))+'</h3><p>'+esc(T(p.note))+'</p></div>';
+ var anySoon=false;
  APPS.forEach(function(a){
   if(a.kind!==K||!a.platforms)return;var x=a.platforms[p.id];if(!x)return;
+  if(x.s!=="ready")anySoon=true;
   var ico=a.icon?'<img src="'+a.icon+'" alt="">':'<div class="ico">'+(a.emoji||"")+'</div>';
   var btn=x.items?x.items.map(function(i){return '<a class="btn gold" href="'+i.href+'">'+esc(T(i.label))+'</a>'}).join(""):(x.s==="ready"?'<a class="btn gold" href="'+x.href+'">'+esc(T(x.label))+'</a>':'<span class="btn off">'+esc(T(x.note))+'</span>');
   var lab=x.beta?(L==="ar"?"تجريبي":"Beta"):STT[x.s][L];
   h+='<div class="prow">'+ico+'<div class="m"><b>'+esc(T(a.name))+'</b><span>'+esc(T(a.tagline))+'</span></div><span class="st '+x.s+'">'+lab+'</span>'+btn+'</div>';
  });
- h+='<div class="box"><b>'+(L==="ar"?"طريقة التثبيت":"How to install")+'</b><ol class="steps">'+(K==="program"&&(p.id==="iphone"||p.id==="android")?PSTEPS:p.steps)[L].map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol></div></div>';
+ var st=((K==="program"&&PSTEPS[p.id])?PSTEPS[p.id]:p.steps)[L];
+ if(anySoon)st=st.concat([PSOON[L]]);
+ h+='<div class="box"><b>'+(L==="ar"?"طريقة التثبيت":"How to install")+'</b><ol class="steps">'+st.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol></div></div>';
  document.getElementById("panel-"+K).innerHTML=h;
 }
 var io=null;function reveal(){
