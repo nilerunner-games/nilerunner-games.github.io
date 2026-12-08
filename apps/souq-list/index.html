@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){try{var h=location.hostname||"";if(!/nilerunner-games\.github\.io$/.test(h))return;if(navigator.standalone===true)return;var m=window.matchMedia;if(m&&(m("(display-mode: standalone)").matches||m("(display-mode: fullscreen)").matches))return;var k="nr_stay";if(sessionStorage.getItem(k))return;try{sessionStorage.setItem(k,"1")}catch(e){}location.replace("https://freezone-hub.pages.dev"+location.pathname+location.search+location.hash);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قايمة السوق — قايمة مشتريات بميزانية</title>
+<meta name="description" content="قايمة السوق: اكتب قايمة مشترياتك وحط ميزانية، والتطبيق يجمع لك التكلفة أول بأول ويقولك فاضل كام. بيسجّل trips السوق ويرجّعلك قايمة آخر مرة بأسعارها. مجاني وأوفلاين.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#15803d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<script>try{var t=localStorage.getItem("souq-list.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body>
+<div class="upd" id="updBar" hidden><span id="updTxt">فيه نسخة جديدة.</span><button id="updBtn" type="button">تحديث</button></div>
+<header class="top">
+  <div class="brand"><img src="icon-192.png" alt="" width="40" height="40"><div><h1 data-i18n="name">قايمة السوق</h1><p data-i18n="tag">قايمة السوق — بميزانية وتكلفة أول بأول</p></div></div>
+  <div class="tools">
+    <span class="ver" id="curVer"></span>
+    <button class="btn" id="checkUpdBtn" type="button" data-i18n="upd">التحديثات</button>
+    <button class="btn" id="langBtn" type="button">EN</button>
+    <button class="btn" id="themeBtn" type="button" data-i18n="theme">الوضع</button>
+  </div>
+</header>
+<main>
+  <section class="budget" id="budgetCard">
+    <div class="lab" data-i18n="thisTrip">مشتريات السوق</div>
+    <div class="amt"><span id="totalTxt">0</span> <small data-i18n="egp">ج.م</small></div>
+    <div class="bar2"><i id="barFill" style="width:0%"></i></div>
+    <div class="sub3"><span id="leftTxt" data-i18n="noBudget">حدّد ميزانية السوق</span>
+      <span><input id="fBudget" type="number" min="0" step="5" inputmode="numeric" dir="ltr" placeholder="0"> <span data-i18n="budgetLbl">ميزانية</span></span>
+    </div>
+  </section>
+
+  <section class="card" id="addCard">
+    <div class="cardhead"><h2 data-i18n="addItem">أضف حاجة</h2><span class="best" id="cntPill"></span></div>
+    <div class="freq" id="freq"></div>
+    <div class="addrow">
+      <label class="field"><span data-i18n="itemName">الحاجة</span><input id="fName" type="text" maxlength="40" autocomplete="off" placeholder=""></label>
+      <label class="field"><span data-i18n="qty">الكمية</span><input id="fQty" type="number" min="1" step="1" inputmode="numeric" dir="ltr" value="1"></label>
+      <label class="field"><span data-i18n="price">السعر</span><input id="fPrice" type="number" min="0" step="0.5" inputmode="decimal" dir="ltr" placeholder="0"></label>
+      <button class="wide" id="addBtn" type="button" data-i18n="add">أضف</button>
+    </div>
+    <p class="err" id="fErr"></p>
+  </section>
+
+  <section id="listSec" hidden>
+    <div class="row"><button class="btn" id="copyBtn" type="button" data-i18n="copyList">انسخ القايمة</button><button class="btn primary" id="doneBtn" type="button" data-i18n="finish">خلصت الشراء</button><button class="btn danger" id="clrBtn" type="button" data-i18n="clearList">امسح القايمة</button></div>
+    <div id="items"></div>
+    <p class="hint" data-i18n="savedHint">القايمة وميزانيتها متخزنين على جهازك بس. «خلصت الشراء» بيحفظ الجولة ويجهّز قايمة جديدة.</p>
+  </section>
+
+  <section id="histSec" hidden>
+    <div class="cardhead"><h2 data-i18n="lastTrips">آخر جولات السوق</h2></div>
+    <div id="trips"></div>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+<footer><span>Designed by Mohamed Elaidy</span><div class="dl" id="dl"></div><span id="verFoot"></span></footer>
+<script src="app.js?v=1.0.0"></script>
+<script src="update.js?v=1.0.0"></script>
+<script>
+/* Adsterra: Social Bar + Popunder once per session per page; Popunder again on the first download click. Web pages only. Never blocks a link. */
+(function(){if(!/^https?:$/.test(location.protocol))return;var S=window.sessionStorage,g=function(n){try{return S.getItem(n)}catch(e){return null}},w=function(n){try{S.setItem(n,"1")}catch(e){}};
+function add(u){var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");s.src=u;document.body.appendChild(s)}
+var SB="https://bellnewyork.org/14/4279b4ae405e714c64182d7c2bc6d2cb",PU="https://accountut.com/1/88b32c26badb11e833ce3bc91e46b084",K="fz_entry_"+location.pathname;
+if(!g(K)){w(K);setTimeout(function(){add(SB);add(PU)},1200)}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a||g("fz_dl"))return;
+if(/\/releases\/download\/|\.(apk|zip|dmg|exe)(\?|$)/i.test(a.getAttribute("href")||"")){w("fz_dl");setTimeout(function(){add(PU)},0)}},true)})();
+</script>
+</body>
+</html>
