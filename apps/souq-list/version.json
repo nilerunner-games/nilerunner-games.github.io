@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-08",
+  "notes_ar": "أول إصدار: اكتب قايمة السوق وحط ميزانية، والتطبيق يجمع التكلفة أول بأول ويقولك فاضل كام أو زادت كام. علّم اللي اتشترى، انسخ القايمة للواتساب، و«خلصت الشراء» بيحفظ الجولة ويرجّعلك قايمة آخر مرة بأسعارها.",
+  "notes_en": "First release: write your shopping list, set a budget, and the app adds up the cost as you go and tells you what is left or how far you went over. Tick what you bought, copy the list to WhatsApp, and Done shopping saves the trip and brings back last time's list with its prices.",
+  "page": "https://freezone-hub.pages.dev/apps/souq-list/",
+  "web": "https://freezone-hub.pages.dev/apps/souq-list/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/souq-list-v1.0.0/souq-list-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/souq-list-v1.0.0/souq-list-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/souq-list-v1.0.0/souq-list-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/souq-list-v1.0.0/SouqList-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/souq-list/",
+    "web": "https://freezone-hub.pages.dev/apps/souq-list/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/souq-list-v1.0.0",
+  "sha256": {
+    "mac_intel": "9242b7308fdbd496760b8502f2bb6193b1b07d3562f763a6c9f8bef64f68bd19",
+    "mac_arm": "6f12e74eb4449c9c050bbbefa23c3b614ae6fd8843d259c868139ada0439423d",
+    "windows": "3bb6bab8f764b6e9d927861c188a96bcb2c5343e890c1ec050a1ee060e3d5dd7",
+    "android": "63847713ce8be53f9fbbb2cdb22842bdcda25e490899f3e48c5e5547b18bc72b"
+  }
+}
