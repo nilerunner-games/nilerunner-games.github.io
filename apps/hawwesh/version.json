@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-09",
+  "notes_ar": "أول إصدار: حط هدفك ومبلغه، سجّل كل مبلغ بتحوشه، والتطبيق يقولك وصلت فين، وكام لازم تحوش في الشهر عشان تلحق التاريخ اللي انت عايزه، وهتوصل إمتى بنفس سرعتك. مجاني، أوفلاين، وكل حاجة على جهازك.",
+  "notes_en": "First release: set your goal and its amount, log every amount you save, and the app shows how far you are, what you must save each month to finish on your date, and when you will arrive at your current pace. Free, offline, everything on your device.",
+  "page": "https://freezone-hub.pages.dev/apps/hawwesh/",
+  "web": "https://freezone-hub.pages.dev/apps/hawwesh/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hawwesh-v1.0.0/hawwesh-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hawwesh-v1.0.0/hawwesh-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hawwesh-v1.0.0/hawwesh-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/hawwesh-v1.0.0/Hawwesh-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/hawwesh/",
+    "web": "https://freezone-hub.pages.dev/apps/hawwesh/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/hawwesh-v1.0.0",
+  "sha256": {
+    "hawwesh-Mac-AppleSilicon-1.0.0.zip": "99153c2c180a5117ea3ad1015f57b80a516672399e6a3bdc88ce96b553cad3aa",
+    "hawwesh-Mac-Intel-1.0.0.zip": "f55de4c9bef9863d97abb51bd0a42b6b38990c90b09c86007746ae35fe821e61",
+    "hawwesh-Windows-1.0.0.zip": "89a4e076972065487e23e25168bc1842051ac5d3b5714bd916d1c4447098ff52",
+    "Hawwesh-1.0.0.apk": "ca43f129caae51d62c4c4ba4c48168173a0e50812e949bea9044ef8bdfbff6ce"
+  }
+}
