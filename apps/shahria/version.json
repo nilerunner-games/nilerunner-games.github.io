@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-10",
+  "notes_ar": "أول إصدار: سجّل اشتراكاتك وباقاتك، والتطبيق يحوّل الأسبوعي والشهري والربع سنوي والسنوي لمبلغ واحد في الشهر وفي السنة، ويوريك اللي جاي في 30 يوم، وأغلى اشتراكاتك في السنة، وكام توفر لو وقفت واحد منهم. مجاني، أوفلاين، وكل حاجة على جهازك.",
+  "notes_en": "First release: log your subscriptions and plans, and the app turns weekly, monthly, quarterly and yearly into one monthly and yearly figure, shows what is due in the next 30 days, your most expensive subscriptions per year, and what you save by dropping one. Free, offline, everything on your device.",
+  "page": "https://freezone-hub.pages.dev/apps/shahria/",
+  "web": "https://freezone-hub.pages.dev/apps/shahria/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/shahria-v1.0.0/shahria-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/shahria-v1.0.0/shahria-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/shahria-v1.0.0/shahria-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/shahria-v1.0.0/Shahria-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/shahria/",
+    "web": "https://freezone-hub.pages.dev/apps/shahria/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/shahria-v1.0.0",
+  "sha256": {
+    "shahria-Mac-AppleSilicon-1.0.0.zip": "3c6465f57ef44c18e80c5aaf08704e46852186da73be7dbf7b096630910eb601",
+    "shahria-Mac-Intel-1.0.0.zip": "1f2df451bde1dff0ae3ee5ef63fe3858da29f608e80f631f22206546708b45b8",
+    "shahria-Windows-1.0.0.zip": "06e3e4fd85c32f9546f7d3ffa4835e31713f0149d5207f5c6ca09844decc72dd",
+    "Shahria-1.0.0.apk": "d95a925417cf35ec8dd3d7a008f24a0500e632fc5292a357e1432ac387bf410a"
+  }
+}
