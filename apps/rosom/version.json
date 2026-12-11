@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-11",
+  "notes_ar": "أول إصدار: سجّل مصاريف المدرسة لكل طالب — الأقساط والكتب واليونيفورم والباص — والتطبيق يجمعها شهر بشهر، ويوريك المدفوع والمتبقي واللي جاي في 60 يوم، وإجمالي كل طالب. مجاني، أوفلاين، وكل حاجة على جهازك.",
+  "notes_en": "First release: log school expenses per student, including installments, books, uniform and bus, and the app totals them month by month, shows paid and remaining, what is due in the next 60 days, and each student's total. Free, offline, everything on your device.",
+  "page": "https://freezone-hub.pages.dev/apps/rosom/",
+  "web": "https://freezone-hub.pages.dev/apps/rosom/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rosom-v1.0.0/rosom-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rosom-v1.0.0/rosom-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rosom-v1.0.0/rosom-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rosom-v1.0.0/Rosoom-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/rosom/",
+    "web": "https://freezone-hub.pages.dev/apps/rosom/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/rosom-v1.0.0",
+  "sha256": {
+    "rosom-Mac-AppleSilicon-1.0.0.zip": "95510c505c74b69985e35ccf7edf84b536bbfd77b60e5abc8e091c258b20a06f",
+    "rosom-Mac-Intel-1.0.0.zip": "19a75c9fb0b164e910b4e36c327dcdc599b9ac378583901c5fb7cf3a844de202",
+    "rosom-Windows-1.0.0.zip": "7c297e5af9aebbeb9b07dea338d8a3f18a582e3a00b9a3e9d1573fcf55d4f917",
+    "Rosoom-1.0.0.apk": "341eb81410f5311b8bf6622dd6b4b02442d2ff915c000b81b47484085462c67e"
+  }
+}
