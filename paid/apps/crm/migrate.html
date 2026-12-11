@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>نقل البيانات — رحّال</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1220;color:#e8edf6;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{display:grid;place-items:center;padding:22px}
+.b{max-width:420px;text-align:center}
+.b h1{font-size:19px;margin:0 0 8px}
+.b p{color:#9aa7bd;margin:0 0 16px}
+a{color:#d9a521}
+</style></head><body><div class="b" id="b">
+<h1>بننقل بيانات رحّال…</h1><p>لحظة واحدة، البيانات بتتنقل للمكان الجديد.</p>
+</div>
+<script>
+(function(){
+  var APP='crm', SLUG='crm', FROM='https://freezone-hub.pages.dev/apps/crm/';
+  var raw = window.name || '';
+  window.name = '';
+  var payload = null;
+  if (raw.indexOf('FZMIG1:') === 0) {
+    try { var p = JSON.parse(raw.slice(7)); if (p && p.app === APP) payload = p; } catch (e) {}
+  }
+  if (payload) {
+    try { sessionStorage.setItem('fz.migrate.' + APP, JSON.stringify(payload)); } catch (e) {}
+    location.replace('/apps/' + SLUG + '/?migrate=1');
+    return;
+  }
+  document.getElementById('b').innerHTML =
+    '<h1>مفيش بيانات للنقل</h1><p>افتح التطبيق من مكانه الجديد.</p>' +
+    '<p><a href="/apps/' + SLUG + '/">افتح رحّال</a></p>';
+})();
+</script></body></html>
