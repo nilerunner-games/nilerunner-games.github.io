@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'fz-clinic-v2';
+const CACHE = 'fz-clinic-v3';
 const ASSETS = [
   './', './index.html', './styles.css', '/shared/vault-core.js', '/shared/secure.js', '/shared/secure.css', './app.js', './update.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
