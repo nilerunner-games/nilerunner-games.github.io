@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0",
-  "released": "2026-12-11",
-  "notes_ar": "تحذير واضح في نسخة الاحتياطية: مسح بيانات المتصفح أو الموقع بيمسح كل المرضى والمواعيد، والملف المصدّر مش مشفّر.",
+  "version": "2.1.0",
+  "released": "2026-12-12",
+  "notes_ar": "قفل بكود، وتشفير للبيانات على الجهاز، ونسخة سطح مكتب محدّثة بنفس القفل.",
   "page": "https://freezone-apps.pages.dev/apps/clinic/",
   "web": "https://freezone-apps.pages.dev/apps/clinic/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-Intel-1.0.4.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-AppleSilicon-1.0.4.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Windows-1.0.4.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Android-1.0.4.apk",
-    "ios": "https://freezone-hub.pages.dev/apps/clinic/",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v2.1.0/Hadretak-Mac-Intel-2.1.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v2.1.0/Hadretak-Mac-AppleSilicon-2.1.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v2.1.0/Hadretak-Windows-2.1.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v2.1.0/Hadretak-Android-2.1.0.apk",
+    "ios": "https://freezone-apps.pages.dev/apps/clinic/",
     "web": "https://freezone-apps.pages.dev/apps/clinic/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
