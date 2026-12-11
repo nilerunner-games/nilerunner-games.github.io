@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تطبيقات الأعمال — FreeZone</title>
+<meta name="description" content="تطبيقات إدارة الأعمال من فري زون: كاشد لنقاط البيع، حضرتك لمواعيد العيادة، ورحّال لعملاء مكاتب السفر. بيانات مشفّرة على جهازك بكود قفل.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/apps/pos/favicon-32.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--mut:#5b6472;--line:#e3e6ec;--acc:#b8860b}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131b2b;--ink:#e8edf6;--mut:#9aa7bd;--line:#253148;--acc:#d9a521}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+header.top img{width:38px;height:38px;border-radius:10px}
+header.top h1{font-size:17px;margin:0}
+header.top p{margin:0;color:var(--mut);font-size:12.5px}
+main{max-width:820px;margin:0 auto;padding:26px 20px 60px}
+.lead{color:var(--mut);margin:0 0 22px;font-size:14.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .08s}
+a.card:active{transform:translateY(1px)}
+a.card h2{font-size:16px;margin:0 0 6px}
+a.card p{margin:0;color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.buy{display:inline-block;margin-top:14px;font-weight:600;color:var(--acc);font-size:13px}
+.note{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13.5px;color:var(--mut)}
+.note b{color:var(--ink)}
+footer{margin-top:28px;color:var(--mut);font-size:12.5px;text-align:center}
+footer a{color:var(--acc)}
+</style></head><body>
+<header class="top">
+  <img src="/apps/pos/icon-192.png" alt="">
+  <div><h1>تطبيقات الأعمال</h1><p>FreeZone — تطبيقات إدارة شغل حقيقية، على جهازك</p></div>
+</header>
+<main>
+  <p class="lead">التلات تطبيقات دي بتشتغل على جهازك بدون إنترنت، وبياناتها متخزّنة <b>مشفّرة</b> بكود قفل انت اللي بتختاره.</p>
+  <div class="grid">
+    <a class="card" href="/apps/pos/">
+      <h2>كاشد — نقطة بيع</h2>
+      <p>فواتير، مخزون، طرابيزات، ضريبة، وتقارير يومية.</p>
+      <div class="chips"><span class="chip">299 ج/شهر</span><span class="chip">2,500 ج/سنة</span><span class="chip">تجربة 50 فاتورة</span></div>
+      <span class="buy">التفاصيل والاشتراك ←</span>
+    </a>
+    <a class="card" href="/apps/clinic/">
+      <h2>حضرتك — مواعيد العيادة</h2>
+      <p>جدول اليوم، المرضى، الكشف والتحصيل، وتذكير واتساب.</p>
+      <div class="chips"><span class="chip">149 ج/شهر</span><span class="chip">1,490 ج/سنة</span><span class="chip">تجربة</span></div>
+      <span class="buy">التفاصيل والاشتراك ←</span>
+    </a>
+    <a class="card" href="/apps/crm/">
+      <h2>رحّال — عملاء السفر</h2>
+      <p>ملف كل عميل، الجواز والرحلة، الإجمالي والمقدم والباقي.</p>
+      <div class="chips"><span class="chip">199 ج/شهر</span><span class="chip">1,500 ج/سنة</span><span class="chip">تجربة 8 عملاء</span></div>
+      <span class="buy">التفاصيل والاشتراك ←</span>
+    </a>
+  </div>
+  <div class="note">
+    <b>الأمان:</b> كل تطبيق بيفتح بكود قفل، والبيانات على القرص مشفّرة (AES-256) — مفيش نسخة سحابية، ومفيش مزامنة بين الأجهزة.
+    <a href="/security/">اعرف بالظبط إيه المحمي وإيه اللي مش محمي</a>.
+  </div>
+  <footer>
+    <a href="https://freezone-hub.pages.dev/">فري زون — كل التطبيقات والألعاب</a><br>
+    Designed by Mohamed Elaidy
+  </footer>
+</main>
+</body></html>
