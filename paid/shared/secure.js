@@ -246,7 +246,7 @@
       var mig = readMig();
       V.create({ app: APP, pass: p1, text: (mig && mig.db) || '{}', recoveryCode: rec, hint: hint }).then(function (r) {
         if (mig && mig.dev) { try { ls('device.id', mig.dev); } catch (e) {} }
-        vault = r.vault; dek = r.dek; mem = '{}';
+        vault = r.vault; dek = r.dek; mem = (mig && mig.db) || '{}';
         meta = { created: new Date().toISOString(), hint: hint, exports: '', idle: 10 };
         writeMeta(); cookieSeen();
         sealNow().then(function () { busy = false; screenRecovery(rec, true); });
