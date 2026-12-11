@@ -1,5 +1,5 @@
 /* التحديثات: شريط «فيه نسخة جديدة» + زرار «تحقق من التحديثات» ظاهر دايماً */
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 const UPDATE_FEED = (typeof window !== 'undefined' && window.FZ_FEED) || 'version.json';
 
 (function () {
