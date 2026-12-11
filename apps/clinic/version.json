@@ -1,19 +1,20 @@
 {
-  "version": "1.0.4",
-  "released": "2026-12-07",
-  "notes_ar": "تحذير واضح في نسخة الاحتياطية: مسح بيانات المتصفح أو الموقع بيمسح كل المرضى والمواعيد، والملف المصدّر مش مشفّر.",
-  "page": "https://freezone-hub.pages.dev/apps/clinic/",
-  "web": "https://freezone-hub.pages.dev/apps/clinic/",
+  "version": "2.0.0",
+  "released": "2026-12-11",
+  "notes_ar": "نسخة جديدة: قفل بكود، وتشفير للبيانات على الجهاز، والتطبيق بقى على عنوان منفصل.",
+  "page": "https://freezone-apps.pages.dev/apps/clinic/",
+  "web": "https://freezone-apps.pages.dev/apps/clinic/",
   "downloads": {
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-Intel-1.0.4.zip",
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Mac-AppleSilicon-1.0.4.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Windows-1.0.4.zip",
     "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/clinic-v1.0.4/Hadretak-Android-1.0.4.apk",
-    "ios": "https://freezone-hub.pages.dev/apps/clinic/",
-    "web": "https://freezone-hub.pages.dev/apps/clinic/",
+    "ios": "https://freezone-apps.pages.dev/apps/clinic/",
+    "web": "https://freezone-apps.pages.dev/apps/clinic/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/clinic-v1.0.4",
-  "notes_en": "Clear warning in the backup area: clearing browser or site data wipes every patient and appointment, and the exported file is not encrypted."
+  "notes_en": "Clear warning in the backup area: clearing browser or site data wipes every patient and appointment, and the exported file is not encrypted.",
+  "buy": "https://freezone-apps.pages.dev/buy/clinic/"
 }
