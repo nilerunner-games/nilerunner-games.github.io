@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمان في تطبيقات الأعمال — FreeZone</title>
+<meta name="description" content="إيه اللي محمي في كاشد وحضرتك ورحّال، وإيه اللي مش محمي: تشفير البيانات على الجهاز، كود قفل، كود استرداد، ونسخ احتياطية.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/apps/pos/favicon-32.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--mut:#5b6472;--line:#e3e6ec;--acc:#b8860b;--ok:#0a7d43;--no:#b02a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131b2b;--ink:#e8edf6;--mut:#9aa7bd;--line:#253148;--acc:#d9a521;--ok:#4ade80;--no:#ff8080}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 26px;font-size:14px}
+h2{font-size:16px;margin:26px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-inline-start:20px}
+li{margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}
+.ok h2{color:var(--ok)} .no h2{color:var(--no)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 5px;border-radius:5px}
+a{color:var(--acc)}
+footer{margin-top:30px;color:var(--mut);font-size:12.5px;text-align:center}
+</style></head><body>
+<main>
+<h1>الأمان في كاشد وحضرتك ورحّال</h1>
+<p class="sub">النسخة 2.0.0 — 11 ديسمبر 2026. الكلام هنا عن اللي البرنامج بيعمله فعلاً، مش وعود.</p>
+
+<div class="box ok">
+<h2>إيه اللي محمي</h2>
+<ul>
+<li><b>البيانات مشفّرة على الجهاز.</b> كل حاجة بتتخزن جوه صندوق مشفّر بـ AES-256-GCM. لو حد فتح أدوات المطوّر في المتصفح وقرأ التخزين، هيلاقي نص مشفّر مش أسماء ولا أسعار ولا فواتير.</li>
+<li><b>مفتاح التشفير من كود القفل بتاعك.</b> المفتاح بيتولّد من الكود بـ PBKDF2-SHA256 (310,000 دورة) وملح عشوائي لكل تثبيت. الكود نفسه مش متخزّن في أي مكان.</li>
+<li><b>التطبيق مقفول.</b> بيفتح بكود القفل، وبيقفل لوحده بعد فترة من غير استخدام (تقدر تظبّطها).</li>
+<li><b>كود استرداد.</b> كود طويل بتطبعه وقت التثبيت، بيفتح البيانات لو نسيت الكود، وبيفتح النسخ الاحتياطية كمان.</li>
+<li><b>نسخ احتياطية:</b> نسخة تلقائية يومية على الجهاز (آخر 5 محفوظة)، وتنبيه كل أسبوع تنزّل نسخة مشفّرة على فلاشة أو درايف — الملف ده مفتوح ومقفول، ومحتواه مشفّر.</li>
+<li><b>عنوان منفصل.</b> التطبيقات بقت على نطاق لوحده، فمفيش صفحة أو إعلان على موقع فري زون يقدر يقرا تخزينها.</li>
+</ul>
+</div>
+
+<div class="box no">
+<h2>إيه اللي مش محمي</h2>
+<ul>
+<li><b>مفيش سحابة ولا مزامنة.</b> البيانات على الجهاز بس. لو الجهاز ضاع أو اتمسحت بيانات المتصفح ومفيش نسخة على فلاشة، البيانات راحت — مفيش سيرفر نرجّع منه.</li>
+<li><b>التطبيق مفتوح = البيانات مكشوفة.</b> لو سبت التطبيق مفتوح ومشيت، اللي قاعد على الجهاز بيشوف الشاشة. القفل التلقائي بيقلّل ده، بس مش بيمنعه لو الجهاز نفسه في إيد حد تاني.</li>
+<li><b>الجهاز المخترق مش محمي.</b> برنامج تجسس على الجهاز (keylogger مثلاً) بيشوف الكود وقت ما بتكتبه. التشفير بيحمي الملفات، مش الجهاز.</li>
+<li><b>كود القفل مش كلمة سر سحابية.</b> مفيش حد بيقدر يرجّعه لك، ومفيش «نسيت كلمة السر» — فيه كود الاسترداد اللي انت طبعتّه.</li>
+<li><b>نسخة الفلاشة نفسها.</b> الملف مشفّر، بس اللي معاه الكود أو كود الاسترداد يقدر يفتحه. خزّنهم في مكانين مختلفين.</li>
+</ul>
+</div>
+
+<h2>باختصار</h2>
+<table>
+<tr><th>السؤال</th><th>الإجابة</th></tr>
+<tr><td>البيانات فين؟</td><td>على جهازك، جوه المتصفح، مشفّرة.</td></tr>
+<tr><td>مين يقدر يفتحها؟</td><td>اللي معاه كود القفل، أو كود الاسترداد، أو نسخة احتياطية + واحد منهم.</td></tr>
+<tr><td>حد بيشوفها على النت؟</td><td>لأ. التطبيق مش بيرفع بياناتك ولا بيبعت تقارير. اللي بيخرج من الجهاز بس: طلب تفعيل الترخيص (كود الترخيص ورقم الجهاز) والتحقق من وجود تحديث.</td></tr>
+<tr><td>لو نسيت الكود؟</td><td>كود الاسترداد، أو نسخة احتياطية + كود الاسترداد بتاعها.</td></tr>
+<tr><td>لو الجهاز ضاع؟</td><td>النسخة اللي على فلاشة أو درايف هي اللي هتنقذك — من غيرها مفيش.</td></tr>
+</table>
+
+<p class="sub" style="margin-top:24px">ملاحظة: النسخ المكتبية (ويندوز/ماك) اللي نزلت قبل كده لسه النسخة القديمة من غير تشفير — نزّل نسخة الويب المثبّتة (PWA) عشان تدخل على النسخة المشفّرة.</p>
+
+<footer><a href="/">تطبيقات الأعمال</a> · <a href="https://freezone-hub.pages.dev/">فري زون</a><br>Designed by Mohamed Elaidy</footer>
+</main>
+</body></html>
