@@ -1,19 +1,19 @@
 {
-  "version": "1.0.22",
-  "released": "2026-12-01",
-  "notes_ar": "التفعيل من جوه البرنامج بقى بيفتح البرنامج مباشرة في المرة الجاية من غير شاشة الكود.",
-  "page": "https://nilerunner-games.github.io/apps/crm/",
-  "web": "https://nilerunner-games.github.io/apps/crm/",
+  "version": "2.0.0",
+  "released": "2026-12-11",
+  "notes_ar": "نسخة جديدة: قفل بكود، وتشفير للبيانات على الجهاز، والتطبيق بقى على عنوان منفصل.",
+  "page": "https://freezone-apps.pages.dev/apps/crm/",
+  "web": "https://freezone-apps.pages.dev/apps/crm/",
   "downloads": {
     "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-Intel-1.0.22.zip",
     "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-AppleSilicon-1.0.22.zip",
     "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Windows-1.0.22.zip",
     "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Android-1.0.22.apk",
-    "ios": "https://nilerunner-games.github.io/apps/crm/",
-    "web": "https://nilerunner-games.github.io/apps/crm/",
+    "ios": "https://freezone-apps.pages.dev/apps/crm/",
+    "web": "https://freezone-apps.pages.dev/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
   "credit": "Designed by Mohamed Elaidy",
   "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/crm-v1.0.22",
-  "buy": "https://nilerunner-games.github.io/buy/?p=crm"
+  "buy": "https://freezone-apps.pages.dev/buy/crm/"
 }
