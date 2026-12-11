@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freezone-apps.pages.dev/sitemap.xml
