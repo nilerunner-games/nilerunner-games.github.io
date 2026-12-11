@@ -1,5 +1,5 @@
 /* كاش التطبيق — بيشتغل أوفلاين بعد أول فتح، والنسخة الجديدة بتظهر شريط تحديث */
-const CACHE = 'fz-pos-v2';
+const CACHE = 'fz-pos-v3';
 const ASSETS = [
   './', './index.html', './styles.css', '/shared/vault-core.js', '/shared/secure.js', '/shared/secure.css', './app.js', './update.js', './theme.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
