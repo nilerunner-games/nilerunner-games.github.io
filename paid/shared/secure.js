@@ -16,7 +16,7 @@
 
   var L = {
     ar: {
-      app: NAME_AR, lockTitle: 'التطبيق مقفول', enterPin: 'اكتب كود القفل', pinPh: 'كود القفل',
+      app: NAME_AR, lockTitle: 'التطبيق مقفول', enterPin: 'اكتب كود القفل', pinPh: 'كود القفل', unlock: 'افتح',
       wrong: 'الكود غلط — جرّب تاني', wait: 'استنى {s} ثانية وحاول تاني', forgot: 'نسيت الكود؟',
       forgotHint: 'استخدم كود الاسترداد اللي طبعته وقت التثبيت.',
       recTitle: 'كود الاسترداد', recPh: 'كود الاسترداد', recOpen: 'افتح بالكود', recWrong: 'الكود مش صح',
@@ -718,6 +718,7 @@
     host.appendChild(b);
   }
   window.__fzAddHeader = addHeaderButton;
+  setTimeout(function () { try { addHeaderButton(); } catch (e) {} }, 400);
 
   document.documentElement.lang = lang;
   if (document.body) route();
