@@ -1,15 +1,15 @@
 {
-  "version": "2.0.0",
-  "released": "2026-12-11",
-  "notes_ar": "التفعيل من جوه البرنامج بقى بيفتح البرنامج مباشرة في المرة الجاية من غير شاشة الكود.",
+  "version": "2.1.0",
+  "released": "2026-12-12",
+  "notes_ar": "قفل بكود، وتشفير للبيانات على الجهاز، ونسخة سطح مكتب محدّثة بنفس القفل.",
   "page": "https://freezone-apps.pages.dev/apps/crm/",
   "web": "https://freezone-apps.pages.dev/apps/crm/",
   "downloads": {
-    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-Intel-1.0.22.zip",
-    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Mac-AppleSilicon-1.0.22.zip",
-    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Windows-1.0.22.zip",
-    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v1.0.22/Rahhal-Android-1.0.22.apk",
-    "ios": "https://nilerunner-games.github.io/apps/crm/",
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v2.1.0/Rahhal-Mac-Intel-2.1.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v2.1.0/Rahhal-Mac-AppleSilicon-2.1.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v2.1.0/Rahhal-Windows-2.1.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/crm-v2.1.0/Rahhal-Android-2.1.0.apk",
+    "ios": "https://freezone-apps.pages.dev/apps/crm/",
     "web": "https://freezone-apps.pages.dev/apps/crm/",
     "android_note": "APK حقيقي - ثبته من الملف مباشرة"
   },
