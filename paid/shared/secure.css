@@ -1,0 +1,111 @@
+/* FreeZone secure shell — lock screen, setup, security panel */
+:root {
+  --fz-bg: #f6f7f9; --fz-card: #ffffff; --fz-ink: #111827; --fz-mut: #5b6472;
+  --fz-line: #e3e6ec; --fz-acc: #b8860b; --fz-acc-ink: #ffffff; --fz-err: #c02626;
+  --fz-in: #fbfbfc; --fz-shadow: 0 24px 60px rgba(15, 23, 42, .16);
+}
+html[data-theme="dark"] {
+  --fz-bg: #0b1220; --fz-card: #131b2b; --fz-ink: #e8edf6; --fz-mut: #9aa7bd;
+  --fz-line: #253148; --fz-acc: #d9a521; --fz-acc-ink: #1a1300; --fz-err: #ff6b6b;
+  --fz-in: #0f1626; --fz-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --fz-bg: #0b1220; --fz-card: #131b2b; --fz-ink: #e8edf6; --fz-mut: #9aa7bd;
+    --fz-line: #253148; --fz-acc: #d9a521; --fz-acc-ink: #1a1300; --fz-err: #ff6b6b;
+    --fz-in: #0f1626; --fz-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  }
+}
+html.fzLocked body > *:not(.fzShell):not(.fzToast):not(#fzWeek):not(#fzQuota) { visibility: hidden !important; }
+html.fzLocked { overflow: hidden; }
+.fzShell {
+  position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: radial-gradient(120% 90% at 50% 0%, rgba(184,134,11,.10), transparent 60%), var(--fz-bg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; color: var(--fz-ink);
+  -webkit-tap-highlight-color: transparent; animation: fzIn .18s ease-out;
+}
+.fzShell.fzOut { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+@keyframes fzIn { from { opacity: 0 } to { opacity: 1 } }
+.fzShell.fzShake .fzCard { animation: fzShake .4s }
+@keyframes fzShake { 10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)} 30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)} }
+.fzCard {
+  width: 100%; max-width: 430px; max-height: calc(100dvh - 36px); overflow: auto; background: var(--fz-card);
+  border: 1px solid var(--fz-line); border-radius: 20px; box-shadow: var(--fz-shadow); padding: 26px 22px 18px;
+}
+.fzHead { text-align: center; margin-bottom: 16px }
+.fzHead h1 { font-size: 20px; margin: 10px 0 4px; letter-spacing: -.2px }
+.fzSub { margin: 0; color: var(--fz-mut); font-size: 13.5px }
+.fzLogo {
+  width: 52px; height: 52px; border-radius: 15px; margin: 0 auto; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--fz-acc), color-mix(in srgb, var(--fz-acc) 62%, #000));
+  color: var(--fz-acc-ink);
+}
+.fzForm { display: grid; gap: 12px }
+.fzF { display: grid; gap: 6px; font-size: 13px; color: var(--fz-mut) }
+.fzF input, .fzF select {
+  font: inherit; font-size: 16px; color: var(--fz-ink); background: var(--fz-in);
+  border: 1px solid var(--fz-line); border-radius: 12px; padding: 12px 13px; width: 100%; box-sizing: border-box;
+}
+.fzF input:focus, .fzF select:focus { outline: 2px solid color-mix(in srgb, var(--fz-acc) 55%, transparent); outline-offset: 1px; border-color: var(--fz-acc) }
+.fzCode { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .1em; text-align: center }
+.fzBtn, .fzBtn2 {
+  font: inherit; font-weight: 600; border-radius: 12px; padding: 12px 16px; cursor: pointer; border: 1px solid transparent;
+  min-height: 46px; transition: transform .06s ease, filter .15s ease;
+}
+.fzBtn { background: var(--fz-acc); color: var(--fz-acc-ink) }
+.fzBtn2 { background: transparent; color: var(--fz-ink); border-color: var(--fz-line) }
+.fzBtn:active, .fzBtn2:active { transform: translateY(1px) }
+.fzBtn[disabled], .fzBtn2[disabled] { opacity: .6; cursor: default }
+.fzErr { min-height: 18px; margin: 2px 0 0; color: var(--fz-err); font-size: 13px; text-align: center }
+.fzNote { color: var(--fz-mut); font-size: 13.5px; margin: 0 0 12px }
+.fzMini { color: var(--fz-mut); font-size: 12.5px; margin: 8px 0 0 }
+.fzFoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--fz-line) }
+.fzLink { background: none; border: 0; color: var(--fz-acc); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 2px }
+.fzLang { background: none; border: 1px solid var(--fz-line); border-radius: 999px; color: var(--fz-mut); font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer }
+.fzRow { display: flex; gap: 10px; margin-top: 10px }
+.fzRow > * { flex: 1 }
+.fzCodeBox {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17px; font-weight: 600; letter-spacing: .12em;
+  text-align: center; padding: 16px 10px; border: 2px dashed color-mix(in srgb, var(--fz-acc) 60%, var(--fz-line));
+  border-radius: 14px; margin: 6px 0 14px; direction: ltr; word-break: break-all; background: var(--fz-in);
+}
+.fzTabs { display: flex; gap: 6px; overflow: auto; margin: 4px -4px 14px; padding: 0 4px; scrollbar-width: none }
+.fzTabs::-webkit-scrollbar { display: none }
+.fzTab { flex: 0 0 auto; font: inherit; font-size: 12.5px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--fz-line); background: transparent; color: var(--fz-mut); cursor: pointer }
+.fzTab.on { background: var(--fz-acc); border-color: var(--fz-acc); color: var(--fz-acc-ink); font-weight: 600 }
+.fzSecBody { min-height: 120px }
+.fzSecHead h1 { font-size: 18px }
+.fzSep { height: 1px; background: var(--fz-line); margin: 16px 0 }
+.fzList { display: grid; gap: 8px; margin-bottom: 12px }
+.fzSnapRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; border: 1px solid var(--fz-line); border-radius: 12px; padding: 10px 12px }
+.fzSnapRow button { font: inherit; font-size: 12.5px; border-radius: 9px; border: 1px solid var(--fz-line); background: transparent; color: var(--fz-ink); padding: 6px 10px; cursor: pointer }
+.fzDl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 13px; margin: 0 }
+.fzDl dt { color: var(--fz-mut) } .fzDl dd { margin: 0; text-align: end; word-break: break-word }
+.fzToast {
+  position: fixed; inset-inline: 0; bottom: 22px; margin: auto; width: max-content; max-width: 88vw; z-index: 2147483600;
+  background: #111827; color: #fff; font: 13.5px/1.4 system-ui, sans-serif; padding: 11px 16px; border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3); transition: opacity .25s;
+}
+.fzToast.fzOut { opacity: 0 }
+.fzBanner {
+  position: fixed; inset-inline: 10px; bottom: 10px; z-index: 2147483400; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--fz-card, #fff); color: var(--fz-ink, #111); border: 1px solid var(--fz-line, #e3e6ec);
+  border-radius: 14px; padding: 11px 13px; font: 13px/1.45 system-ui, sans-serif; box-shadow: var(--fz-shadow, 0 12px 30px rgba(0,0,0,.15));
+}
+.fzBanner span { flex: 1 1 220px }
+.fzBanner button { font: inherit; font-weight: 600; border-radius: 10px; border: 1px solid var(--fz-line, #e3e6ec); background: transparent; color: inherit; padding: 7px 12px; cursor: pointer }
+.fzBanner #fzWeekGo { background: var(--fz-acc, #b8860b); border-color: var(--fz-acc, #b8860b); color: var(--fz-acc-ink, #fff) }
+.fzBanner #fzWeekX { border: 0; padding: 4px 8px; font-size: 18px; line-height: 1 }
+.fzQuota { position: fixed; inset: 0; z-index: 2147483500; display: grid; place-items: center; background: rgba(9, 12, 20, .55); padding: 18px }
+.fzQuota > div { background: var(--fz-card, #fff); color: var(--fz-ink, #111); border-radius: 16px; padding: 20px; max-width: 420px; font: 14px/1.55 system-ui, sans-serif; box-shadow: var(--fz-shadow) }
+.fzSecBtn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 10px; padding: 6px 10px; opacity: .82;
+}
+.fzSecBtn:hover { opacity: 1 }
+@media (max-width: 420px) {
+  .fzCard { padding: 20px 16px 14px; border-radius: 16px; max-height: calc(100dvh - 20px) }
+  .fzShell { padding: 10px }
+  .fzHead h1 { font-size: 18px }
+}
+@media print { .fzShell, .fzBanner, .fzToast, .fzQuota, .fzSecBtn { display: none !important } }
