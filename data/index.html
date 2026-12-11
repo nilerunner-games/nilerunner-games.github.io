@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البيانات والأمان — كاشد وحضرتك | FreeZone</title>
+<meta name="description" content="فين بتتخزن بيانات كاشد وحضرتك، إيه اللي بيتحفظ، إيه اللي مابيخرجش من جهازك، وإيه اللي محمي وإيه اللي مش محمي — بصراحة.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="../brand/freezone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#0a0920">
+<style>
+:root{--bg:#0a0920;--card:#171447;--line:#ffffff1f;--gold:#ffcf5c;--teal:#2dd4bf;--txt:#f6efdb;--mut:#b4aed6;--warn:#ffb4b4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 500px at 90% -5%,#4a2fa0aa,transparent 60%),var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic","Segoe UI","Noto Naskh Arabic",Tahoma,Roboto,sans-serif;line-height:1.8}
+.w{max-width:720px;margin:0 auto;padding:18px}a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.top a{text-decoration:none;font-weight:800;color:var(--txt)}
+.lang{background:#ffffff10;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:700}
+h1{margin:6px 0;font-size:1.65rem}.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+h2{font-size:1.1rem;margin:0 0 10px}
+h3{font-size:.98rem;margin:14px 0 4px;color:var(--gold)}
+ul{margin:6px 0;padding-inline-start:22px}li{margin:5px 0}
+code{direction:ltr;unicode-bidi:embed;font-size:.9em;background:#ffffff12;border-radius:6px;padding:1px 6px}
+.note{color:var(--mut);font-size:.92rem}
+.honest{border-color:#ffcf5c55;background:#ffcf5c10}
+.honest h2{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:6px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--mut);font-weight:700;font-size:.88rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;margin:24px 0}
+[data-en]{display:none}html.en [data-en]{display:inline}html.en [data-ar]{display:none}
+html.en .blk[data-en]{display:block}
+@media (prefers-color-scheme: light){
+:root{--bg:#f7f4ec;--card:#ffffff;--line:#0000001a;--gold:#a86b00;--teal:#0f766e;--txt:#191533;--mut:#5d5773;--warn:#a11}
+body{background:radial-gradient(800px 500px at 90% -5%,#ffe6b0cc,transparent 60%),var(--bg)}
+code{background:#00000008}.lang{background:#fff}.honest{background:#fff6e0}
+}
+</style></head><body><div class="w">
+<div class="top"><a href="../">&larr; FreeZone</a><button class="lang" id="lg">EN / عربي</button></div>
+<h1><span data-ar>البيانات والأمان</span><span data-en>Data and security</span></h1>
+<p class="sub"><span data-ar>دي صفحة عن برنامجين مدفوعين: كاشد (كاشير ونقطة بيع) وحضرتك (مواعيد العيادة). بتقول ببساطة فين بياناتك، وإيه اللي محمي وإيه اللي مش محمي.</span><span data-en>This page is about two paid apps: Kashed (shop cashier) and Hadretak (clinic appointments). It says plainly where your data lives, and what is and is not protected.</span></p>
+
+<div class="card">
+<h2><span data-ar>١. فين بتتخزن البيانات</span><span data-en>1. Where the data lives</span></h2>
+<p class="note"><span data-ar>جوه جهازك بس، في مساحة التخزين اللي المتصفح بيديها للموقع. مفيش سيرفر بيستقبل بياناتك ومفيش حساب بتعمل عليه دخول.</span><span data-en>Only on your device, in the storage the browser gives the site. No server receives your data, and there is no account to log into.</span></p>
+<ul>
+<li><span data-ar>كاشد: مفتاح واحد اسمه</span><span data-en>Kashed: one key named</span> <code>pos.db.v1</code></li>
+<li><span data-ar>حضرتك: مفتاح واحد اسمه</span><span data-en>Hadretak: one key named</span> <code>hadretak.db.v1</code></li>
+</ul>
+<p class="note"><span data-ar>لو بتستخدم نسخة الماك أو ويندوز، نفس البيانات بتتخزن جوه فولدر البرنامج نفسه على اللابتوب، بعيد عن المتصفح.</span><span data-en>In the Mac or Windows build the same data is stored inside that app's own folder on the laptop, away from the browser.</span></p>
+</div>
+
+<div class="card">
+<h2><span data-ar>٢. إيه اللي بيتحفظ بالظبط</span><span data-en>2. What is actually stored</span></h2>
+<h3><span data-ar>كاشد</span><span data-en>Kashed</span></h3>
+<ul>
+<li><span data-ar>المنتجات: الاسم، القسم، الباركود، سعر البيع، سعر التكلفة، الكمية، حد التنبيه.</span><span data-en>Products: name, category, barcode, selling price, cost price, quantity, low-stock threshold.</span></li>
+<li><span data-ar>الفواتير: رقم الفاتورة، وقتها، الطربيزة، سطور الفاتورة وأسعارها، الخصم، الضريبة، الإجمالي، طريقة الدفع، المدفوع والباقي.</span><span data-en>Invoices: number, time, table, the lines and their prices, discount, tax, total, payment method, paid and change.</span></li>
+<li><span data-ar>الطرابيزات المفتوحة، وإعدادات المتجر (الاسم، التليفون، العنوان، العملة، نص أسفل الإيصال، الضريبة).</span><span data-en>Open tables, and shop settings (name, phone, address, currency, receipt footer, tax).</span></li>
+<li><span data-ar>بيانات الترخيص: الاسم والكود وحالته.</span><span data-en>License details: name, code, its state.</span></li>
+<li><span data-ar>مهم: كاشد مابيسجّلش أي بيانات عن العميل. الفاتورة مافيهاش اسم ولا رقم تليفون لأي مشتري.</span><span data-en>Important: Kashed keeps no customer details at all. An invoice has no buyer name or phone number.</span></li>
+</ul>
+<h3><span data-ar>حضرتك</span><span data-en>Hadretak</span></h3>
+<ul>
+<li><span data-ar>المرضى: الاسم، الموبايل، السن، وملاحظات حرة بتكتبها انت.</span><span data-en>Patients: name, mobile, age, and free-text notes you type.</span></li>
+<li><span data-ar>المواعيد: المريض، التاريخ، الساعة، نوع الزيارة (كشف / استشارة / متابعة)، الكشف، المدفوع، الحالة، وملاحظات.</span><span data-en>Appointments: patient, date, time, visit type (exam / consultation / follow-up), fee, paid, status, notes.</span></li>
+<li><span data-ar>إعدادات العيادة (الاسم، الدكتور، مواعيد الشغل، مدة الكشف، أسعار الزيارات، نص رسالة التذكير).</span><span data-en>Clinic settings (name, doctor, working hours, visit length, visit fees, reminder text).</span></li>
+<li><span data-ar>مهم: مفيش أي خانة للتشخيص أو الروشتة أو التاريخ المرضي. البرنامج بيدير المواعيد والحساب، مش الملف الطبي.</span><span data-en>Important: there is no field for a diagnosis, a prescription or medical history. The app manages appointments and money, not the medical file.</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2><span data-ar>٣. إيه اللي مابيخرجش من جهازك</span><span data-en>3. What never leaves your device</span></h2>
+<p><span data-ar>مفيش مزامنة، ومفيش نسخة على السحابة، ومفيش تحليلات ولا تتبّع. مفيش أي حاجة من شغل يومك بتتبعت لأي مكان. الحاجتين الوحيدين اللي بيستخدموا النت:</span><span data-en>There is no sync, no cloud copy, no analytics and no tracking. Nothing from your working day is sent anywhere. Only two things use the internet:</span></p>
+<ul>
+<li><span data-ar>تفعيل الترخيص: لما تدخل الكود، البرنامج بيبعت الكود ومعرّف عشوائي للجهاز ونوع البرنامج، عشان يتأكد إن الكود صح ومش مستخدم على جهاز تاني. مابيبعتش أي بيانات شغل.</span><span data-en>License activation: when you enter the code, the app sends the code, a random device id and which app it is, to check the code is real and not used on another device. It sends none of your business data.</span></li>
+<li><span data-ar>تذكير واتساب في حضرتك: الرسالة بتتفتح في واتساب وانت اللي بتدوس إرسال. لو مادوستش، مابتتبعتش.</span><span data-en>The WhatsApp reminder in Hadretak: the message opens in WhatsApp and you press send. If you do not, nothing is sent.</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h2><span data-ar>٤. النسخة الاحتياطية والاسترجاع</span><span data-en>4. Backup and restore</span></h2>
+<ul>
+<li><span data-ar>كاشد: زر «نسخة احتياطية» بينزّل ملف <code>kashed-backup-التاريخ.json</code> فيه كل حاجة، والاسترجاع بيقرأ الملف ده ويرجّع كل البيانات.</span><span data-en>Kashed: the Backup button downloads <code>kashed-backup-DATE.json</code> with everything in it, and Restore reads that file back.</span></li>
+<li><span data-ar>حضرتك: زر «تنزيل نسخة احتياطية» بينزّل ملف JSON بالمرضى والمواعيد والإعدادات، وفيه كمان تصدير المرضى CSV. الاسترجاع بيستبدل كل اللي موجود بالنسخة.</span><span data-en>Hadretak: Download backup gives a JSON file of patients, appointments and settings, plus a patients CSV export. Restore replaces everything with the backup.</span></li>
+<li><span data-ar>مفيش نسخة احتياطية تلقائية. لو الجهاز ضاع، أو مسحت بيانات المتصفح أو بيانات الموقع، البيانات بتروح ومفيش نسخة في أي مكان تاني.</span><span data-en>There is no automatic backup. If the device is lost, or the browser or site data is cleared, the data is gone and no other copy exists.</span></li>
+<li><span data-ar>ملفات النسخ الاحتياطية مش مشفّرة. اللي يفتحها بيقراها. خزّنها في مكان انت واثق فيه، ومتشاركهاش على واتساب أو جروبات.</span><span data-en>Backup files are not encrypted. Anyone who opens one can read it. Keep them somewhere you trust and do not pass them around on WhatsApp or in groups.</span></li>
+</ul>
+</div>
+
+<div class="card honest">
+<h2><span data-ar>٥. الأمان بصراحة</span><span data-en>5. The security, honestly</span></h2>
+<table>
+<tr><th><span data-ar>السؤال</span><span data-en>Question</span></th><th><span data-ar>الإجابة</span><span data-en>Answer</span></th></tr>
+<tr><td><span data-ar>البيانات مشفّرة؟</span><span data-en>Is the data encrypted?</span></td><td><span data-ar>لأ. متخزنة نص عادي، زي أي ملف نصي.</span><span data-en>No. It is stored as plain text, like any text file.</span></td></tr>
+<tr><td><span data-ar>فيه باسورد أو PIN على البرنامج؟</span><span data-en>Is there a password or PIN on the app?</span></td><td><span data-ar>لأ. مفيش شاشة دخول ولا قفل.</span><span data-en>No. There is no login screen and no lock.</span></td></tr>
+<tr><td><span data-ar>مين يقدر يشوف البيانات؟</span><span data-en>Who can see the data?</span></td><td><span data-ar>أي حد يفتح البرنامج على الجهاز ده. صاحب المحل، الموظف، حد من البيت، أو أي حد بيستخدم الجهاز.</span><span data-en>Anyone who opens the app on that device: the owner, an employee, a family member, anyone using it.</span></td></tr>
+<tr><td><span data-ar>حد يقدر يقراها من بره البرنامج؟</span><span data-en>Can it be read from outside the app?</span></td><td><span data-ar>أيوه. أدوات المطوّر في المتصفح بتعرض التخزين كنص، وأي حد يوصل لملف البروفايل على الجهاز يقراه من غير باسورد. كمان، على الويب، الصفحات التانية على نفس الموقع بتقدر تقرا التخزين ده نظريًا، فالأفضل تخلي المتصفح اللي فيه الشغل منفصل عن تصفح باقي الموقع.</span><span data-en>Yes. The browser's developer tools show the storage as text, and anyone who can reach the profile folder on the device can read it without a password. Also, on the web, other pages on the same site can in principle read that storage, so keep the browser you work in separate from browsing the rest of the site.</span></td></tr>
+<tr><td><span data-ar>الترخيص بيحمي البيانات؟</span><span data-en>Does the license protect the data?</span></td><td><span data-ar>لأ. الترخيص بيحدد النسخة التجريبية بس. مابيشفّرش ومابيقفلش.</span><span data-en>No. The license only limits the trial. It does not encrypt or lock anything.</span></td></tr>
+</table>
+<p class="note" style="margin-top:12px"><span data-ar>اللي بيحمي بياناتك فعليًا حاجتين بس: قفل الجهاز نفسه (باسورد أو بصمة)، وإنك تاخد نسخة احتياطية بانتظام وتحطها في مكان أمين.</span><span data-en>Two things actually protect your data: the device's own lock (password or fingerprint), and taking a backup regularly and keeping it somewhere safe.</span></p>
+</div>
+
+<div class="card">
+<h2><span data-ar>٦. نصايح عملية</span><span data-en>6. Practical tips</span></h2>
+<ul>
+<li><span data-ar>حطّ باسورد أو بصمة على الموبايل واللابتوب اللي شغال عليه.</span><span data-en>Put a password or fingerprint on the phone and laptop you work on.</span></li>
+<li><span data-ar>نزّل نسخة احتياطية كل يوم أو كل أسبوع، حسب حجم الشغل، وخزّنها في مكانين.</span><span data-en>Download a backup daily or weekly depending on your volume, and keep it in two places.</span></li>
+<li><span data-ar>قبل ما تمسح بيانات المتصفح أو تغيّر جهاز، اعمل نسخة الأول.</span><span data-en>Before clearing browser data or changing device, take a backup first.</span></li>
+<li><span data-ar>في حضرتك، خلي الملاحظات عن المواعيد والدفع بس، وبلاش تشخيص أو تفاصيل طبية.</span><span data-en>In Hadretak, keep notes to appointments and payment only, not diagnoses or medical details.</span></li>
+<li><span data-ar>لو عايز عزل أقوى للبيانات عن تصفح باقي الموقع، استخدم نسخة الماك أو ويندوز، لأنها بتخزن في فولدرها لوحدها.</span><span data-en>If you want stronger separation from the rest of the site, use the Mac or Windows build, which stores in its own folder.</span></li>
+</ul>
+</div>
+
+<p class="note"><span data-ar>الصفحة دي بتوصف البرنامجين زي ما هما دلوقتي. لو حصل تغيير في طريقة التخزين أو الأمان، هيتكتب هنا.</span><span data-en>This page describes the two apps as they are today. If storage or security changes, it will be written here.</span></p>
+
+<footer><span data-ar>تصميم محمد العايدي</span><span data-en>Designed by Mohamed Elaidy</span> · FreeZone</footer>
+</div>
+<script>
+(function(){var k='fz_lang',h=document.documentElement;
+function set(l){h.classList.toggle('en',l==='en');h.lang=l;h.dir=l==='en'?'ltr':'rtl';try{localStorage.setItem(k,l)}catch(e){}}
+var s='ar';try{s=localStorage.getItem(k)||'ar'}catch(e){}
+set(s);
+document.getElementById('lg').addEventListener('click',function(){set(h.classList.contains('en')?'ar':'en')});
+})();
+</script>
+</body></html>
