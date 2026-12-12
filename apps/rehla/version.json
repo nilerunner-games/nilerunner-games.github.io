@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "released": "2026-12-12",
+  "notes_ar": "أول إصدار: اكتب بنود السفر — طيران، فندق، أكل، مواصلات، تأشيرة — والتطبيق يجمعها ويوريك التكلفة الكلية، والمتبقي من ميزانيتك، والتكلفة للفرد لو كنتم مجموعة، وكام في اليوم، والتكلفة بالتصنيف. مجاني، أوفلاين، وكل حاجة على جهازك.",
+  "notes_en": "First release: add your trip items — flight, hotel, food, transport, visa — and the app totals them, shows what is left of your budget, the cost per person for a group, the cost per day, and the split by category. Free, offline, everything on your device.",
+  "page": "https://freezone-hub.pages.dev/apps/rehla/",
+  "web": "https://freezone-hub.pages.dev/apps/rehla/",
+  "downloads": {
+    "mac_intel": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rehla-v1.0.0/rehla-Mac-Intel-1.0.0.zip",
+    "mac_arm": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rehla-v1.0.0/rehla-Mac-AppleSilicon-1.0.0.zip",
+    "windows": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rehla-v1.0.0/rehla-Windows-1.0.0.zip",
+    "android": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/download/rehla-v1.0.0/Rehla-1.0.0.apk",
+    "ios": "https://freezone-hub.pages.dev/apps/rehla/",
+    "web": "https://freezone-hub.pages.dev/apps/rehla/",
+    "android_note": "APK حقيقي - ثبته من الملف مباشرة"
+  },
+  "credit": "Designed by Mohamed Elaidy",
+  "release": "https://github.com/nilerunner-games/nilerunner-games.github.io/releases/tag/rehla-v1.0.0",
+  "sha256": {
+    "rehla-Mac-AppleSilicon-1.0.0.zip": "48ffe7b4abd35b5864e7b94ebdceaf9ab2691b18dcf3302a18032c5aac5b4a98",
+    "rehla-Mac-Intel-1.0.0.zip": "614eb2bb9bd7f008296111838287bd0bb1db67889f85a46b288820dd3e243b3c",
+    "rehla-Windows-1.0.0.zip": "bb2f1e3bb1a8f575caafaef754851d5c68d97375abb001a42b06def81cee7662",
+    "Rehla-1.0.0.apk": "ff1712904cf1d8694dcfc076c01a08cb3351ea33d9fe27970825bf91cdb52fd4"
+  }
+}
